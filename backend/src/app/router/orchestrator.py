@@ -327,6 +327,12 @@ async def _buscar_candidatos_com_historico(
     """Retorna (candidatos, termos, termos_historico). Candidatos da mensagem
     atual vêm primeiro; os do histórico completam até SALES_CANDIDATOS_LIMITE."""
     termos = extrair_termos_busca(message)
+    # Termos das mensagens anteriores entram só como complemento: numa mensagem
+    # de acompanhamento ("E se eu levar 3 unidades?") o produto foi citado
+    # antes, e sem isso a busca não achava nada — ou achava o produto errado por
+    # coincidência (o "5" de "5 unidades" casando com "GD-15"; teste local de
+    # 2026-09-25, cenário V8). O LLM da etapa 2 já recebe o histórico e escolhe
+    # entre os candidatos das duas buscas.
     termos_historico = [
         t for t in extrair_termos_busca(" ".join(recent_messages)) if t not in termos
     ]
@@ -348,6 +354,10 @@ async def _resolver_sem_produto_especifico(
     diagnostico: dict,
 ) -> DadosCatalogoVendas | DadosCatalogoCategoria | None:
     """Resolve consultas sem produto_id: por categoria ou listagem completa."""
+    # Sem produto específico, mas com categoria genérica → lista os produtos
+    # daquela categoria com estoque ("quais geradores vocês têm?"). Corrige o
+    # caso em que a busca genérica caía em `llm_sem_produto` e o chat respondia
+    # "não tenho informações".
     if slots.categoria is not None:
         dados_categoria = await sales_catalog_client.consultar_categoria(slots.categoria)
         if dados_categoria is None:
@@ -355,6 +365,8 @@ async def _resolver_sem_produto_especifico(
         diagnostico["bloco"] = _formatar_dados_catalogo_categoria(dados_categoria)
         _logar_consulta_vendas(diagnostico, "ok_categoria")
         return dados_categoria
+    # Sem produto nem categoria, mas pedido genérico de "ver tudo" (correção de
+    # 2026-09-29) → lista o catálogo completo.
     if slots.listar_tudo:
         dados_todos = await sales_catalog_client.listar_todos_produtos()
         if dados_todos is None:
@@ -376,6 +388,11 @@ async def _consultar_vendas(
     para uma mensagem de Vendas. Nunca levanta exceção — falhas logam e
     devolvem `None` (mesmo espírito de `analyze_tone`)."""
     diagnostico: dict = {"event": "vendas_catalogo_consulta"}
+    # "possui detalhes?" depois da imagem: o produto está na última resposta
+    # (ex.: "Identifiquei: Rádio … RC 4102g2."), que entra no histórico da busca
+    # e da escolha pelo LLM. Sempre, não só com "acima"/"esse": o histórico já é
+    # só complemento (candidatos da mensagem atual vêm primeiro) e o LLM escolhe
+    # (correções de 2026-09-27/28).
     if ultima_resposta:
         recent_messages = [*recent_messages, ultima_resposta[:_ULTIMA_RESPOSTA_MAX_CHARS]]
     try:
@@ -388,7 +405,12 @@ async def _consultar_vendas(
             return _logar_consulta_vendas(diagnostico, "sem_termos")
         diagnostico["candidatos"] = [c.nome for c in candidatos]
         # Sempre segue para o LLM mesmo sem candidatos — ele decide entre
-        # produto/categoria/listar_tudo (correção de 2026-09-29).
+        # produto/categoria/listar_tudo (correção de 2026-09-29,
+        # docs/ARCHITECTURE.md §5). Antes, nenhum candidato por palavra-chave
+        # (`buscar_candidatos`) interrompia a consulta aqui (`sem_candidatos`)
+        # sem chamar o LLM: uma pergunta genérica ("quais produtos vocês têm
+        # em estoque?") não casa nome/categoria nenhum por ILIKE e nunca tinha
+        # chance de virar `listar_tudo`.
         categorias_disponiveis = await sales_catalog_client.listar_categorias()
         slots = await extract_sales_slots(
             message, recent_messages, candidatos, local_client, categorias_disponiveis
