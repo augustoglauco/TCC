@@ -117,9 +117,9 @@ avaliação do TCC continua em eval/ (docs/EVALUATION.md).`
 
 Percurso único pela interface completa (site + widget), na ordem em que
 mostra cada requisito. Subir tudo com `./g.sh` (ver `goup.md`). Os passos 3 e 4
-usam o corpus e os preços — **pendentes da nova rodada de ingestão** (`.md`
-tratados, fotos pelas telas e preços reais); rever as perguntas de exemplo
-depois dela.
+foram conferidos em 2026-11-07, depois da nova ingestão (`DocsGeral` 349
+pontos, `catalogo_imagens` 157, 89 produtos com foto); as ressalvas de cada um
+estão nos próprios passos.
 
 1. **Site e catálogo** (`/`, produtos): mostrar a apresentação da empresa e o
    catálogo; abrir o widget de chat.
@@ -128,10 +128,18 @@ depois dela.
    mostra a intenção e, no menu ⚙️ > Métricas, o modelo local x externo.
 3. **RAG de documentos (R4):** pergunta de suporte técnico respondida sem
    `[Fonte:]` no texto (a fonte aparece no painel ⚙️ de métricas) e com o card de
-   download do manual. *(depende da nova ingestão)*
+   download do manual. Use uma pergunta cujo trecho de maior score venha de um
+   arquivo (ex.: `idbox-guia.md`); "primeiros passos do IDBox" cai numa página
+   do crawler e o card mostra a URL como título.
 4. **Imagem (R6):** enviar a foto de um produto (identificação) e, depois de o
-   assistente pedir, um comprovante (OCR + conversão de reserva).
-   *(identificação depende das fotos da nova ingestão)*
+   assistente pedir, um comprovante (OCR + conversão de reserva). Várias
+   variantes do mesmo modelo compartilham a mesma foto (ex.: iDFace Max FP/A e
+   FP/M), então a foto não separa as variantes: use um produto de foto única.
+   O comprovante exige uma reserva pendente do mesmo valor (o chat só propõe,
+   quem grava a reserva é o MCP B2B). Se o valor não aparecer no texto lido
+   (imagem pequena ou comprimida, fonte grande sobre fundo texturizado), o
+   sistema nega e pede um comprovante legível; use o arquivo original, não uma
+   cópia reduzida.
 5. **Áudio (R2, R5):** gravar uma pergunta e ver a transcrição entrar no chat.
 6. **Agendamento (R11):** pedir uma visita; conferir o evento no Google
    Calendar (roteiro detalhado na seção anterior).

@@ -2390,7 +2390,10 @@ revisar editando JSON na mão é o cenário de 12 h que ela existe para evitar.
       o estado final do protótipo
 - [~] Preparar demonstração cobrindo os quatro domínios + agendamento + MCP
       B2B, usando a interface completa (site + widget de chat) — roteiro em
-      `docs/TESTE_LOCAL.md`; passos 3 e 4 aguardam a nova ingestão
+      `docs/TESTE_LOCAL.md`; passos 3 e 4 conferidos em 2026-11-07 após a
+      nova ingestão. Comprovante: sem o valor no texto do OCR o sistema nega e
+      pede um comprovante legível (comportamento desejado); a leitura depende
+      da qualidade da imagem enviada
 - [x] `/avaliacao`: botão “Prompts e mecânica do roteador” (2026-10-30), ao lado
       da trajetória completa. Modal com a mecânica do roteador (regras, LLM
       local e TypeSafe Jev, monitor de tom, decisão local × externo) e todos
