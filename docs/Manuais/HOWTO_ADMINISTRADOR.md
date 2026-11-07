@@ -525,7 +525,7 @@ diferentes.
 
 ## 🧾 Pedidos e Conversão de Reservas (`/admin/pedidos`)
 
-Painel de **Gestão de Pedidos & Conversão** (menu ⚙️, só Admin). Mostra os KPIs de faturamento, filtros por status (`reservado`, `venda_concluida`, `pagamento_divergente`) e busca rápida. Cada reserva pode virar venda enviando o comprovante (imagem, PDF ou TXT): você escolhe entre efetivar manualmente (com ou sem parecer da IA) ou deixar a venda ser efetivada automaticamente quando o valor pago confere. Desenho dos cinco modos de conversão: `docs/ARCHITECTURE.md` §5 (decisão de 2026-10-05).
+Painel de **Gestão de Pedidos & Conversão** (menu ⚙️, só Admin). Mostra os KPIs de faturamento, filtros por status (`reservado`, `venda_concluida`, `pagamento_divergente`) e busca rápida. Cada reserva pode virar venda enviando o comprovante (imagem, PDF ou TXT): você escolhe entre efetivar manualmente (com ou sem parecer da IA) ou deixar a venda ser efetivada automaticamente quando o valor pago confere. Um comprovante recusado deixa a reserva em `pagamento_divergente`; nesse status você ainda pode enviar outro arquivo ou converter manualmente (só pedidos já `venda_concluida` ou cancelados são recusados). Desenho dos cinco modos de conversão: `docs/ARCHITECTURE.md` §5 (decisão de 2026-10-05).
 
 ---
 

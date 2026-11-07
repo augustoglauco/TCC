@@ -192,6 +192,46 @@ async def test_admin_converter_auto_admin_divergente(
 
 
 @pytest.mark.asyncio
+async def test_admin_reenvia_comprovante_de_pedido_com_pagamento_divergente(
+    test_app, admin_headers, pedido_reservado, db_session
+):
+    pedido_reservado.status = "pagamento_divergente"
+    await db_session.commit()
+
+    transport = ASGITransport(app=test_app)
+    async with AsyncClient(transport=transport, base_url="http://test") as client:
+        comprovante_content = b"COMPROVANTE TRANSFERENCIA\nValor: R$ 500,00\nAutenticacao: ABC-777"
+        files = {"comprovante": ("recibo.txt", io.BytesIO(comprovante_content), "text/plain")}
+
+        res = await client.post(
+            f"/api/admin/pedidos/{pedido_reservado.id}/converter-auto-admin",
+            files=files,
+            headers=admin_headers,
+        )
+
+    assert res.status_code == 200
+    assert res.json()["status"] == "venda_concluida"
+
+
+@pytest.mark.asyncio
+async def test_admin_nao_converte_pedido_ja_concluido(
+    test_app, admin_headers, pedido_reservado, db_session
+):
+    pedido_reservado.status = "venda_concluida"
+    await db_session.commit()
+
+    transport = ASGITransport(app=test_app)
+    async with AsyncClient(transport=transport, base_url="http://test") as client:
+        res = await client.post(
+            f"/api/admin/pedidos/{pedido_reservado.id}/converter-manual-simples",
+            headers=admin_headers,
+        )
+
+    assert res.status_code == 400
+    assert "venda_concluida" in res.json()["detail"]
+
+
+@pytest.mark.asyncio
 async def test_baixar_comprovante_serve_arquivo_ou_404(
     test_app, admin_headers, pedido_reservado, db_session, tmp_path, monkeypatch
 ):

@@ -40,6 +40,11 @@ router = APIRouter(
 
 COMPROVANTES_DIR = Path("uploads/comprovantes")
 
+# Mesmos status que o chat aceita ao procurar a reserva ativa (`buscar_reserva_ativa`): um
+# comprovante recusado deixa o pedido em `pagamento_divergente`, e o admin precisa poder
+# enviar outro arquivo ou converter à mão sem recriar a reserva.
+_STATUS_CONVERTIVEIS = ("reservado", "pagamento_divergente")
+
 
 def _salvar_arquivo_comprovante(pedido_id: str, filename: str, conteudo: bytes) -> str:
     """Salva o comprovante em disco e retorna o caminho relativo do arquivo."""
@@ -167,7 +172,7 @@ async def post_converter_manual_simples(
     if not pedido:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Pedido não encontrado.")
 
-    if pedido.status != "reservado":
+    if pedido.status not in _STATUS_CONVERTIVEIS:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail=f"Pedido em status '{pedido.status}' não pode ser convertido.",
@@ -206,7 +211,7 @@ async def post_analisar_comprovante(
     if not pedido:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Pedido não encontrado.")
 
-    if pedido.status != "reservado":
+    if pedido.status not in _STATUS_CONVERTIVEIS:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail=f"Pedido em status '{pedido.status}' não pode ser analisado para conversão.",
@@ -258,7 +263,7 @@ async def post_confirmar_conversao(
     if not pedido:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Pedido não encontrado.")
 
-    if pedido.status != "reservado":
+    if pedido.status not in _STATUS_CONVERTIVEIS:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail=f"Pedido em status '{pedido.status}' não pode ser convertido.",
@@ -294,7 +299,7 @@ async def post_converter_auto_admin(
     if not pedido:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Pedido não encontrado.")
 
-    if pedido.status != "reservado":
+    if pedido.status not in _STATUS_CONVERTIVEIS:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail=f"Pedido em status '{pedido.status}' não pode ser convertido.",
