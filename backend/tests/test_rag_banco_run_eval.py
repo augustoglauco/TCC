@@ -85,6 +85,13 @@ def test_categoria_aceita_nome_ou_sku_de_todos_os_produtos(executor):
     assert not executor.pontuar(caso, "Só temos o Cartão A (RFID/A).")
 
 
+def test_categoria_aceita_o_nome_sem_o_sku_final(executor):
+    caso = _caso("categoria", {"produtos": ["Fonte 12V 2A (FONTE12V/2A)"]})
+
+    assert executor.pontuar(caso, "- Fonte 12V 2A: R$ 50,00 (20 unidades)")
+    assert not executor.pontuar(caso, "- Fonte 24V: R$ 60,00")
+
+
 def test_tipo_desconhecido_levanta(executor):
     with pytest.raises(ValueError):
         executor.pontuar(_caso("prazo", {"dias": 10}), "10 dias")

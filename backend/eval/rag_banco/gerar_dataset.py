@@ -154,10 +154,24 @@ def _specs_comparacao(ordenados: list[dict]) -> list[Especificacao]:
     return specs
 
 
+def _ids_ambiguos(produtos: list[dict]) -> set[int]:
+    """Produtos cujo nome é trecho do nome de outro (ex.: "... ASK" e
+    "... ASK (IDFACE/MAX/FP/A)", preços diferentes): a pergunta pelo nome não
+    diz de qual se fala, então o gabarito não é exato."""
+    nomes = [(p["id"], p["nome"].lower()) for p in produtos]
+    return {i for i, nome in nomes if any(outro != i and nome in n for outro, n in nomes)}
+
+
+# Listar uma categoria inteira só é uma pergunta exata quando a lista cabe numa
+# resposta de chat: "Controle de Acesso" tem 67 produtos (2026-11-07).
+MAX_PRODUTOS_POR_CATEGORIA = 12
+
+
 def _specs_categoria(ordenados: list[dict]) -> list[Especificacao]:
     categorias: dict[str, list[str]] = {}
     for p in ordenados:
         categorias.setdefault(p["categoria"], []).append(p["nome"])
+    categorias = {c: n for c, n in categorias.items() if len(n) <= MAX_PRODUTOS_POR_CATEGORIA}
     return [
         (
             "categoria",
@@ -189,14 +203,16 @@ def montar(produtos: list[dict], estoques: dict[int, dict[str, int]]) -> list[di
     """Monta os casos de forma determinística: a ordem é a do nome do produto,
     e cada cota consome a lista em rodízio. Rodar duas vezes dá o mesmo
     conjunto."""
-    ordenados = sorted(produtos, key=lambda p: p["nome"])
+    todos = sorted(produtos, key=lambda p: p["nome"])
+    ambiguos = _ids_ambiguos(todos)
+    ordenados = [p for p in todos if p["id"] not in ambiguos]
     # Produto sem preço (zero ou nulo) não tem gabarito de preço nem de comparação.
     com_preco = [p for p in ordenados if p["preco"] and p["preco"] > 0]
     specs: list[Especificacao] = [_spec_preco(p) for p in _girar(com_preco, COTAS["preco"], 0)]
     specs += _specs_estoque_total(ordenados, estoques)
     specs += _specs_estoque_cd(ordenados, estoques)
     specs += _specs_comparacao(com_preco)
-    specs += _specs_categoria(ordenados)
+    specs += _specs_categoria(todos)
     _completar_com_preco(com_preco, specs)
     return [caso(i, spec) for i, spec in enumerate(specs, start=1)]
 

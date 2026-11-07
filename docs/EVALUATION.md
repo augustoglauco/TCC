@@ -296,6 +296,56 @@ estoque, prazo, comparação e categoria, exercitando o caminho de Vendas,
 `app.router.sales_catalog`, não o conector de banco do RAG) e o conjunto de
 imagem de `eval/model_benchmark/imagens/` (72 casos).
 
+### Resultado do conjunto de banco (2026-11-07)
+
+Executor: `eval/rag_banco/run_eval.py`, que manda cada pergunta ao chat de produção
+(`POST /api/chat/messages`, conversa nova por pergunta, modelo local `gemma4:12b-it-q4_K_M`) e
+confere a resposta final contra o gabarito exato, sem juiz. Resultados em
+`eval/rag_banco/results.json` (80 casos sobre os 89 produtos da nova ingestão).
+
+| Tipo | Acertos | IC 95% (Wilson) |
+| --- | --- | --- |
+| Preço | 28 de 37 | 59,9% a 86,6% |
+| Estoque total | 12 de 12 | 75,8% a 100% |
+| Estoque por CD | 9 de 12 | 46,8% a 91,1% |
+| Categoria | 7 de 7 | 64,6% a 100% |
+| **Subtotal (68 casos)** | **56 de 68 (82,4%)** | |
+| Comparação de preço entre dois produtos | 0 de 12 | 0% a 24,3% |
+| **Total (80 casos)** | **56 de 80 (70,0%)** | 59,2% a 78,9% |
+
+Como ler: a **comparação é lacuna conhecida do MVP**, não erro de RAG. O chat de Vendas resolve
+um produto por mensagem (mais um "produto relacionado" só para compatibilidade); numa pergunta
+"o X é mais caro que o Y?" ele dá o preço de X e diz que não tem o de Y. Por isso o subtotal sem
+comparação é o número que mede o que o chat se propõe a fazer.
+
+**Falhas reais encontradas (11 dos 12 erros do subtotal):** todas as perguntas sobre controladores
+iDAccess (Biométrico, Nano, Pro) foram para **suporte**, e o assistente pediu e-mail em vez de dar
+preço ou estoque. Causa, em `app/router/classifier.py`: "biometria" é palavra-chave de suporte, e
+"Quanto custa…" não casa nenhuma palavra-chave de vendas (a lista tem "preço"); como casa um só
+domínio, o atalho decide e o LLM não é consultado. O 12º erro é um dígito trocado pelo modelo
+(R$ 1387.76 no bloco, R$ 1.387,16 na resposta).
+
+**Defeito de produção achado e corrigido antes da rodada:** sem quantidade não havia cotação, o
+bloco do catálogo ia sem preço e o modelo inventava o valor (R$ 45,00 em vez de R$ 42,45).
+Agora o bloco traz "Preço unitário" quando não há cotação (`_formatar_dados_catalogo_vendas`).
+
+**Decisões sobre o conjunto, tomadas ao ler a primeira rodada (56 de 80 também, mas com falhas do
+instrumento) e guardada em `results_rodada1_dataset_com_ambiguidade.json`:**
+
+- **Prazo de reposição fora do conjunto** (dono, 2026-11-07): `dias_alerta_estoque`, com 10 dias
+  como padrão quando vazio, só alimenta o alerta do agente de estoque ao administrador; não é
+  consultado pelo chat nem pelo RAG.
+- **Produto sem preço (zero ou nulo) não entra** em perguntas de preço nem de comparação.
+- **Nome ambíguo não entra:** os produtos 72 e 73 do catálogo têm o nome dos produtos 1 e 2 sem o
+  SKU, com preços diferentes (ex.: R$ 1.220,67 e R$ 1.855,55); a pergunta pelo nome não diz de qual se
+  fala. É também um defeito do catálogo, a corrigir no cadastro.
+- **Categoria só até 12 produtos:** "Controle de Acesso" tem 67, e exigir os 67 nomes não é uma
+  pergunta exata de chat.
+- O corretor de categoria aceita o nome sem o SKU final entre parênteses.
+
+Efeito colateral do executor: cada caso grava uma conversa `eval-banco-<id>-<ts>` no banco; elas
+podem ser apagadas depois da rodada.
+
 ## 2.1 Otimização dos parâmetros de ingestão (modelo de embedding, chunking, distância, índices)
 
 Decisão de 2026-10-17. A Seção 2 mede a **qualidade da resposta** de uma

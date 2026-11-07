@@ -97,11 +97,16 @@ def _sku(nome: str) -> str | None:
     return achado.group(1) if achado else None
 
 
+def _nome_sem_sku(nome: str) -> str:
+    return re.sub(r"\s*\([^()]+\)\s*$", "", nome)
+
+
 def _acerta_categoria(resposta: str, bruto: dict) -> bool:
     texto = _normalizar(resposta)
     for nome in bruto["produtos"]:
         sku = _sku(nome)
-        if _normalizar(nome) not in texto and not (sku and _normalizar(sku) in texto):
+        citado = _normalizar(_nome_sem_sku(nome)) in texto
+        if not citado and not (sku and _normalizar(sku) in texto):
             return False
     return True
 

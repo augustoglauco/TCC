@@ -173,6 +173,50 @@ def test_banco_nao_tem_prazo_e_deixa_produto_sem_preco_de_fora(banco):
     assert all("Tag sem preço" not in c["produto"] for c in de_preco)
 
 
+def test_banco_nao_pergunta_por_nome_que_e_trecho_do_nome_de_outro(banco):
+    # "iDFace Max ... ASK" (72) e "iDFace Max ... ASK (IDFACE/MAX/FP/A)" (1): a
+    # pergunta pelo primeiro também descreve o segundo, com outro preço.
+    produtos = [
+        {
+            "id": 1,
+            "nome": "iDFace Max ASK (IDFACE/MAX)",
+            "preco": Decimal("1220.67"),
+            "categoria": "Acesso",
+            "dias_alerta_estoque": None,
+        },
+        {
+            "id": 72,
+            "nome": "iDFace Max ASK",
+            "preco": Decimal("1855.55"),
+            "categoria": "Acesso",
+            "dias_alerta_estoque": None,
+        },
+    ]
+
+    casos = banco.montar(produtos, {1: {"CD-SP": 1}, 72: {"CD-SP": 2}})
+
+    por_produto = [c for c in casos if c["tipo"] != "categoria"]
+    assert por_produto
+    assert all(c["produto"] != "iDFace Max ASK" for c in por_produto)
+
+
+def test_banco_nao_lista_categoria_grande_demais(banco):
+    produtos = [
+        {
+            "id": i,
+            "nome": f"Produto {i:02d}",
+            "preco": Decimal("10.00"),
+            "categoria": "Enorme",
+            "dias_alerta_estoque": None,
+        }
+        for i in range(1, banco.MAX_PRODUTOS_POR_CATEGORIA + 3)
+    ]
+
+    casos = banco.montar(produtos, {p["id"]: {"CD-SP": 1} for p in produtos})
+
+    assert not [c for c in casos if c["tipo"] == "categoria"]
+
+
 def test_conjunto_do_banco_e_deterministico(banco):
     estoques = {1: {"CD-SP": 11}, 2: {"CD-SP": 3}}
 
