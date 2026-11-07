@@ -29,18 +29,18 @@ classificada como vendas e respondida por `app.router.sales_catalog`
 (`extract_sales_slots` → `consultar_detalhes`). O `app.rag.db_connector` é a
 outra feature do R4 — ingerir uma tabela como texto — e tem outro propósito.
 
-## Composição (2026-10-17, 47 produtos no catálogo)
+## Composição (2026-11-07, 89 produtos no catálogo)
 
 | Tipo | n | O que mede |
 | --- | --- | --- |
-| `preco` | 22 | leitura direta de um campo |
+| `preco` | 24 | leitura direta de um campo |
 | `estoque_total` | 12 | soma dos CDs, incluindo os 8 produtos zerados (resposta negativa) |
 | `estoque_cd` | 12 | leitura por centro de distribuição |
 | `prazo` | 12 | `dias_alerta_estoque` |
 | `comparacao_preco` | 12 | exige trazer dois produtos e comparar, não repetir um campo |
-| `categoria` | 10 | listagem — limitado pelas 10 categorias distintas do catálogo |
+| `categoria` | 8 | listagem — limitado pelas categorias distintas do catálogo |
 
-A cota de `categoria` fecha em 10 porque só existem 10 categorias; o total é
+A cota de `categoria` fecha em 8 porque só existem 8 categorias com produtos; o total é
 completado com perguntas de preço sobre produtos que ainda não entraram, para
 o conjunto ter exatamente 80 itens.
 

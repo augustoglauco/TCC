@@ -1739,8 +1739,11 @@ benchmark por modelo):**
   222 respondíveis + 26 sem resposta, imagem 72, banco 80, injeção 95);
   triagem feita (4 sobreviventes: Gemma 4 12B, Gemma 4 E4B, Qwen2.5-VL 3B e
   7B); rodada completa dos 4, latência local x externo e avaliações de
-  produção feitas em 2026-10-28. Pendente: o conjunto de banco (depende dos
-  preços reais) e a comparação com a nova ingestão. Detalhe e números em
+  produção feitas em 2026-10-28. Em 2026-11-07 a nova ingestão terminou (`DocsGeral` 349
+  pontos, `catalogo_imagens` 157, 89 produtos com preço e foto) e o conjunto de
+  banco foi regenerado sobre ela (80 casos). Pendente: executor do conjunto de
+  banco e a comparação dos conjuntos de RAG de documentos e de imagem com a nova
+  ingestão. Detalhe e números em
   `docs/EVALUATION.md`.
 - **Benchmark:** um orquestrador (`eval/model_benchmark/`) repete os
   harnesses existentes (`router_intents`, `rag_quality`, `prompt_injection`)

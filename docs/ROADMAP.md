@@ -2386,8 +2386,16 @@ revisar editando JSON na mão é o cenário de 12 h que ela existe para evitar.
 - [x] Revisar todos os 12 requisitos funcionais contra o que foi de fato
       implementado (checklist final) — feito em 2026-10-29 (13 requisitos,
       todos atendidos; tabela em `docs/ARCHITECTURE.md` §3)
-- [ ] Atualizar `docs/ARCHITECTURE.md`, `docs/FRONTEND.md` e este roadmap com
-      o estado final do protótipo
+- [x] Atualizar `docs/ARCHITECTURE.md`, `docs/FRONTEND.md` e este roadmap com
+      o estado final do protótipo — conferido em 2026-11-07: `repowise
+      doc-drift` (path, link, anchor, command e symbol) sem deriva nova, a
+      Seção 9 e o `EVALUATION.md` com o estado da nova ingestão e os
+      comportamentos corrigidos em `docs/TESTE_LOCAL.md`
+- [ ] Avaliação sobre a nova ingestão (2026-11-07): conjunto de banco
+      regenerado (80 casos, 89 produtos); falta o **executor** do caminho de
+      Vendas (`app.router.sales_catalog`) e a comparação dos conjuntos de RAG
+      de documentos e de imagem com a nova ingestão, numa rodada única, fora de
+      outras cargas na GPU (ver `docs/EVALUATION.md`)
 - [~] Preparar demonstração cobrindo os quatro domínios + agendamento + MCP
       B2B, usando a interface completa (site + widget de chat) — roteiro em
       `docs/TESTE_LOCAL.md`; passos 3 e 4 conferidos em 2026-11-07 após a

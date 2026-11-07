@@ -18,7 +18,7 @@ execuções. Os caminhos `eval/...` deste documento são relativos a `backend/`.
 | Roteador | 311 válidos (229 não ambíguos + 82 ambíguos) | revisado; rodado na triagem, na rodada completa dos 4 modelos e em produção (3 provedores) |
 | RAG documentos | 252 válidos (226 com resposta + 26 sem resposta; as rodadas usam 222 + 26) | revisado; Etapas 1–6 feitas, parâmetros de produção fechados (bge-m3 768/115, `top_k` 5, limiar 0,35); Etapa 7 feita (nota 2,74 → 4,14) |
 | RAG imagem | 72 casos (23 positivos + 49 negativos) | gabarito exato por construção; rodado na triagem e na rodada completa dos 4 modelos |
-| RAG banco | 80 perguntas | gabarito exato por construção; **não rodado** (precisa dos preços reais; ver nova ingestão) |
+| RAG banco | 80 perguntas | gabarito exato por construção; **regenerado em 2026-11-07 sobre os 89 produtos** com os preços da nova ingestão; **ainda não rodado** (só existe o gerador, falta o executor do caminho de Vendas) |
 | Injeção de prompt | 95 válidos (45 diretos + 50 indiretos) | revisado; rodado na rodada completa dos 4 modelos e em produção (local x externo) |
 | Latência | — | 60 mensagens do roteador × 3 repetições, local x externo (`eval/latency/run_eval.py`, executado em 2026-10-28) |
 | Triagem de modelos | 9 candidatos (Llama 3.2 Vision descartado) | **feita**; 4 sobreviventes (ver "Benchmark comparativo") |
