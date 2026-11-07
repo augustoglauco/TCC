@@ -1,0 +1,1686 @@
+{
+  "resumo": {
+    "condensado_e_suspeito": 58,
+    "ok": 15,
+    "pdf_sem_texto": 11,
+    "condensado": 2,
+    "numeros_suspeitos": 8
+  },
+  "documentos": [
+    {
+      "documento": "IDBlock/idblock-bqc.md",
+      "chars_md": 2034,
+      "chars_pdf": 2492,
+      "razao_chars": 0.816,
+      "numeros_pdf": 27,
+      "numeros_md": 19,
+      "cobertura_numeros": 0.296,
+      "numeros_so_no_md": 11,
+      "exemplos_so_no_md": [
+        "0",
+        "115200",
+        "15",
+        "20",
+        "26",
+        "3",
+        "34",
+        "4"
+      ],
+      "veredito": "condensado_e_suspeito"
+    },
+    {
+      "documento": "IDBlock/idblock-diagramas.md",
+      "chars_md": 1097,
+      "chars_pdf": 1463,
+      "razao_chars": 0.75,
+      "numeros_pdf": 18,
+      "numeros_md": 19,
+      "cobertura_numeros": 1.0,
+      "numeros_so_no_md": 1,
+      "exemplos_so_no_md": [
+        "3"
+      ],
+      "veredito": "ok"
+    },
+    {
+      "documento": "IDBlock/idblock-pcd-datasheet.md",
+      "chars_md": 2657,
+      "chars_pdf": 2508,
+      "razao_chars": 1.059,
+      "numeros_pdf": 27,
+      "numeros_md": 26,
+      "cobertura_numeros": 0.333,
+      "numeros_so_no_md": 17,
+      "exemplos_so_no_md": [
+        "0",
+        "115200",
+        "1356",
+        "20",
+        "26",
+        "3",
+        "3000",
+        "34"
+      ],
+      "veredito": "condensado_e_suspeito"
+    },
+    {
+      "documento": "IDBlock/idblock.md",
+      "chars_md": 1908,
+      "chars_pdf": 2394,
+      "razao_chars": 0.797,
+      "numeros_pdf": 28,
+      "numeros_md": 15,
+      "cobertura_numeros": 0.25,
+      "numeros_so_no_md": 8,
+      "exemplos_so_no_md": [
+        "1000",
+        "1356",
+        "20",
+        "3000",
+        "5",
+        "55",
+        "60601",
+        "70"
+      ],
+      "veredito": "condensado_e_suspeito"
+    },
+    {
+      "documento": "IDBlock Facial/idblock-balcao-facial-idface-datasheet-pt.md",
+      "chars_md": 1647,
+      "chars_pdf": 2690,
+      "razao_chars": 0.612,
+      "numeros_pdf": 23,
+      "numeros_md": 21,
+      "cobertura_numeros": 0.217,
+      "numeros_so_no_md": 16,
+      "exemplos_so_no_md": [
+        "0",
+        "01",
+        "115200",
+        "1280",
+        "15",
+        "20",
+        "26",
+        "3"
+      ],
+      "veredito": "condensado_e_suspeito"
+    },
+    {
+      "documento": "IDBlock Facial/idblock-balcao-facial-idface-max-datasheet-pt.md",
+      "chars_md": 1813,
+      "chars_pdf": 2712,
+      "razao_chars": 0.669,
+      "numeros_pdf": 23,
+      "numeros_md": 22,
+      "cobertura_numeros": 0.261,
+      "numeros_so_no_md": 16,
+      "exemplos_so_no_md": [
+        "0",
+        "000",
+        "005",
+        "115200",
+        "18",
+        "1920",
+        "20",
+        "26"
+      ],
+      "veredito": "condensado_e_suspeito"
+    },
+    {
+      "documento": "IDBlock Facial/idblock-facial-datasheet.md",
+      "chars_md": 2000,
+      "chars_pdf": 2754,
+      "razao_chars": 0.726,
+      "numeros_pdf": 28,
+      "numeros_md": 21,
+      "cobertura_numeros": 0.179,
+      "numeros_so_no_md": 16,
+      "exemplos_so_no_md": [
+        "0",
+        "02",
+        "115200",
+        "1280",
+        "16",
+        "26",
+        "3",
+        "34"
+      ],
+      "veredito": "condensado_e_suspeito"
+    },
+    {
+      "documento": "IDBlock Facial/idblock-facial-mini-datasheet.md",
+      "chars_md": 1782,
+      "chars_pdf": 2720,
+      "razao_chars": 0.655,
+      "numeros_pdf": 28,
+      "numeros_md": 21,
+      "cobertura_numeros": 0.321,
+      "numeros_so_no_md": 12,
+      "exemplos_so_no_md": [
+        "0",
+        "02",
+        "115200",
+        "1280",
+        "26",
+        "3",
+        "34",
+        "4"
+      ],
+      "veredito": "condensado_e_suspeito"
+    },
+    {
+      "documento": "IDBlock Facial/idblock-facial-mini-idface-max-datasheet.md",
+      "chars_md": 1739,
+      "chars_pdf": 2948,
+      "razao_chars": 0.59,
+      "numeros_pdf": 30,
+      "numeros_md": 22,
+      "cobertura_numeros": 0.2,
+      "numeros_so_no_md": 16,
+      "exemplos_so_no_md": [
+        "0",
+        "005",
+        "115200",
+        "13",
+        "1920",
+        "26",
+        "3",
+        "34"
+      ],
+      "veredito": "condensado_e_suspeito"
+    },
+    {
+      "documento": "IDBlock Facial/idblock-next-bqc-datasheet.md",
+      "chars_md": 1601,
+      "chars_pdf": 2868,
+      "razao_chars": 0.558,
+      "numeros_pdf": 20,
+      "numeros_md": 19,
+      "cobertura_numeros": 0.3,
+      "numeros_so_no_md": 13,
+      "exemplos_so_no_md": [
+        "0",
+        "115200",
+        "15",
+        "2000",
+        "26",
+        "3",
+        "300",
+        "34"
+      ],
+      "veredito": "condensado_e_suspeito"
+    },
+    {
+      "documento": "IDBlock Facial/idblock-next-bqc-idface-max-datasheet.md",
+      "chars_md": 1934,
+      "chars_pdf": 2884,
+      "razao_chars": 0.671,
+      "numeros_pdf": 25,
+      "numeros_md": 22,
+      "cobertura_numeros": 0.28,
+      "numeros_so_no_md": 15,
+      "exemplos_so_no_md": [
+        "0",
+        "000",
+        "005",
+        "115200",
+        "18",
+        "1920",
+        "26",
+        "3"
+      ],
+      "veredito": "condensado_e_suspeito"
+    },
+    {
+      "documento": "IDBlock Facial/idblock-next-idface-max-datasheet.md",
+      "chars_md": 1942,
+      "chars_pdf": 2816,
+      "razao_chars": 0.69,
+      "numeros_pdf": 28,
+      "numeros_md": 22,
+      "cobertura_numeros": 0.25,
+      "numeros_so_no_md": 15,
+      "exemplos_so_no_md": [
+        "0",
+        "000",
+        "005",
+        "115200",
+        "18",
+        "1920",
+        "26",
+        "3"
+      ],
+      "veredito": "condensado_e_suspeito"
+    },
+    {
+      "documento": "IDBlock Facial/idblock-pcd-facial-datasheet.md",
+      "chars_md": 2021,
+      "chars_pdf": 3329,
+      "razao_chars": 0.607,
+      "numeros_pdf": 30,
+      "numeros_md": 21,
+      "cobertura_numeros": 0.167,
+      "numeros_so_no_md": 16,
+      "exemplos_so_no_md": [
+        "0",
+        "02",
+        "115200",
+        "1280",
+        "16",
+        "20",
+        "26",
+        "3"
+      ],
+      "veredito": "condensado_e_suspeito"
+    },
+    {
+      "documento": "IDBlock Facial/idblock-pcd-facial-idface-max-datasheet.md",
+      "chars_md": 2603,
+      "chars_pdf": 3422,
+      "razao_chars": 0.761,
+      "numeros_pdf": 30,
+      "numeros_md": 28,
+      "cobertura_numeros": 0.3,
+      "numeros_so_no_md": 19,
+      "exemplos_so_no_md": [
+        "0",
+        "000",
+        "005",
+        "115200",
+        "120",
+        "1356",
+        "1920",
+        "26"
+      ],
+      "veredito": "condensado_e_suspeito"
+    },
+    {
+      "documento": "IDFit/idfit-guia.md",
+      "chars_md": 2546,
+      "chars_pdf": 8424,
+      "razao_chars": 0.302,
+      "numeros_pdf": 27,
+      "numeros_md": 23,
+      "cobertura_numeros": 0.37,
+      "numeros_so_no_md": 13,
+      "exemplos_so_no_md": [
+        "115200",
+        "120",
+        "125",
+        "1356",
+        "15",
+        "20",
+        "34",
+        "400"
+      ],
+      "veredito": "condensado_e_suspeito"
+    },
+    {
+      "documento": "IDFit/idfit.md",
+      "chars_md": 2600,
+      "chars_pdf": 1,
+      "veredito": "pdf_sem_texto"
+    },
+    {
+      "documento": "IDFit/idfit_V2-guia.md",
+      "chars_md": 2722,
+      "chars_pdf": 7921,
+      "razao_chars": 0.344,
+      "numeros_pdf": 23,
+      "numeros_md": 27,
+      "cobertura_numeros": 0.435,
+      "numeros_so_no_md": 17,
+      "exemplos_so_no_md": [
+        "100",
+        "115200",
+        "120",
+        "125",
+        "1356",
+        "18",
+        "20",
+        "3000"
+      ],
+      "veredito": "condensado_e_suspeito"
+    },
+    {
+      "documento": "IDPower/idpower-datasheet.md",
+      "chars_md": 2619,
+      "chars_pdf": 1983,
+      "razao_chars": 1.321,
+      "numeros_pdf": 20,
+      "numeros_md": 22,
+      "cobertura_numeros": 0.25,
+      "numeros_so_no_md": 17,
+      "exemplos_so_no_md": [
+        "1",
+        "115200",
+        "120",
+        "18",
+        "2",
+        "20",
+        "24",
+        "26"
+      ],
+      "veredito": "condensado_e_suspeito"
+    },
+    {
+      "documento": "IDPower/idpower-guia.md",
+      "chars_md": 2722,
+      "chars_pdf": 5397,
+      "razao_chars": 0.504,
+      "numeros_pdf": 34,
+      "numeros_md": 22,
+      "cobertura_numeros": 0.324,
+      "numeros_so_no_md": 11,
+      "exemplos_so_no_md": [
+        "115200",
+        "120",
+        "18",
+        "20",
+        "24",
+        "26",
+        "34",
+        "485"
+      ],
+      "veredito": "condensado_e_suspeito"
+    },
+    {
+      "documento": "Leitor  QR Code/leitor-qr-code-usb-guia.md",
+      "chars_md": 3054,
+      "chars_pdf": 4018,
+      "razao_chars": 0.76,
+      "numeros_pdf": 30,
+      "numeros_md": 17,
+      "cobertura_numeros": 0.3,
+      "numeros_so_no_md": 8,
+      "exemplos_so_no_md": [
+        "10",
+        "100",
+        "15",
+        "250",
+        "30",
+        "480",
+        "640",
+        "70"
+      ],
+      "veredito": "condensado_e_suspeito"
+    },
+    {
+      "documento": "Print iD/printid-folder.md",
+      "chars_md": 1984,
+      "chars_pdf": 2837,
+      "razao_chars": 0.699,
+      "numeros_pdf": 42,
+      "numeros_md": 6,
+      "cobertura_numeros": 0.119,
+      "numeros_so_no_md": 1,
+      "exemplos_so_no_md": [
+        "3"
+      ],
+      "veredito": "condensado"
+    },
+    {
+      "documento": "Print iD/printid-guia-rapido.md",
+      "chars_md": 3220,
+      "chars_pdf": 8282,
+      "razao_chars": 0.389,
+      "numeros_pdf": 32,
+      "numeros_md": 26,
+      "cobertura_numeros": 0.438,
+      "numeros_so_no_md": 12,
+      "exemplos_so_no_md": [
+        "0",
+        "120",
+        "150",
+        "180",
+        "203",
+        "232",
+        "30",
+        "485"
+      ],
+      "veredito": "condensado_e_suspeito"
+    },
+    {
+      "documento": "Print iD Touch/printid-touch-folder.md",
+      "chars_md": 7112,
+      "chars_pdf": 2923,
+      "razao_chars": 2.433,
+      "numeros_pdf": 44,
+      "numeros_md": 40,
+      "cobertura_numeros": 0.909,
+      "numeros_so_no_md": 0,
+      "exemplos_so_no_md": [],
+      "veredito": "ok"
+    },
+    {
+      "documento": "Print iD Touch/printid_touch-guia.md",
+      "chars_md": 3374,
+      "chars_pdf": 7420,
+      "razao_chars": 0.455,
+      "numeros_pdf": 32,
+      "numeros_md": 27,
+      "cobertura_numeros": 0.375,
+      "numeros_so_no_md": 15,
+      "exemplos_so_no_md": [
+        "0",
+        "120",
+        "128",
+        "150",
+        "200",
+        "203",
+        "232",
+        "30"
+      ],
+      "veredito": "condensado_e_suspeito"
+    },
+    {
+      "documento": "REP iDClass/rep-idclass-1510.md",
+      "chars_md": 3291,
+      "chars_pdf": 1,
+      "veredito": "pdf_sem_texto"
+    },
+    {
+      "documento": "REP iDClass/rep-idclass-671.md",
+      "chars_md": 2714,
+      "chars_pdf": 557,
+      "razao_chars": 4.873,
+      "numeros_pdf": 4,
+      "numeros_md": 23,
+      "cobertura_numeros": 0.5,
+      "numeros_so_no_md": 21,
+      "exemplos_so_no_md": [
+        "0",
+        "1",
+        "115200",
+        "12",
+        "120",
+        "125",
+        "1356",
+        "2"
+      ],
+      "veredito": "numeros_suspeitos"
+    },
+    {
+      "documento": "REP iDClass/rep-idclass-manual.md",
+      "chars_md": 3310,
+      "chars_pdf": 69262,
+      "razao_chars": 0.048,
+      "numeros_pdf": 195,
+      "numeros_md": 23,
+      "cobertura_numeros": 0.087,
+      "numeros_so_no_md": 6,
+      "exemplos_so_no_md": [
+        "123",
+        "1510",
+        "19216811",
+        "1921681120",
+        "2552552550",
+        "485"
+      ],
+      "veredito": "condensado_e_suspeito"
+    },
+    {
+      "documento": "REP iDClass Facial/rep-idclass-facial-datasheet.md",
+      "chars_md": 3343,
+      "chars_pdf": 1196,
+      "razao_chars": 2.795,
+      "numeros_pdf": 10,
+      "numeros_md": 30,
+      "cobertura_numeros": 0.1,
+      "numeros_so_no_md": 29,
+      "exemplos_so_no_md": [
+        "0",
+        "1",
+        "10",
+        "100",
+        "115200",
+        "120",
+        "13",
+        "1356"
+      ],
+      "veredito": "condensado_e_suspeito"
+    },
+    {
+      "documento": "RHiD/rhid-datasheet.md",
+      "chars_md": 3284,
+      "chars_pdf": 2933,
+      "razao_chars": 1.12,
+      "numeros_pdf": 5,
+      "numeros_md": 23,
+      "cobertura_numeros": 0.2,
+      "numeros_so_no_md": 22,
+      "exemplos_so_no_md": [
+        "1",
+        "10",
+        "1080",
+        "12",
+        "120",
+        "13",
+        "1920",
+        "2"
+      ],
+      "veredito": "condensado_e_suspeito"
+    },
+    {
+      "documento": "SAT iD/satid-folder.md",
+      "chars_md": 2295,
+      "chars_pdf": 3172,
+      "razao_chars": 0.724,
+      "numeros_pdf": 17,
+      "numeros_md": 6,
+      "cobertura_numeros": 0.118,
+      "numeros_so_no_md": 4,
+      "exemplos_so_no_md": [
+        "12",
+        "13",
+        "3",
+        "70"
+      ],
+      "veredito": "condensado_e_suspeito"
+    },
+    {
+      "documento": "SAT iD/satid-guia-rapido.md",
+      "chars_md": 1814,
+      "chars_pdf": 3280,
+      "razao_chars": 0.553,
+      "numeros_pdf": 6,
+      "numeros_md": 13,
+      "cobertura_numeros": 0.5,
+      "numeros_so_no_md": 10,
+      "exemplos_so_no_md": [
+        "115200",
+        "12",
+        "13",
+        "1450",
+        "15",
+        "4",
+        "5",
+        "60601"
+      ],
+      "veredito": "numeros_suspeitos"
+    },
+    {
+      "documento": "SAT iD/satid-manual.md",
+      "chars_md": 5614,
+      "chars_pdf": 27095,
+      "razao_chars": 0.207,
+      "numeros_pdf": 110,
+      "numeros_md": 35,
+      "cobertura_numeros": 0.182,
+      "numeros_so_no_md": 15,
+      "exemplos_so_no_md": [
+        "03",
+        "05",
+        "115200",
+        "123",
+        "128",
+        "1450",
+        "235",
+        "235505"
+      ],
+      "veredito": "condensado_e_suspeito"
+    },
+    {
+      "documento": "Suporte/suporte-em-cunha-datasheet-pt.md",
+      "chars_md": 3036,
+      "chars_pdf": 1091,
+      "razao_chars": 2.783,
+      "numeros_pdf": 13,
+      "numeros_md": 18,
+      "cobertura_numeros": 0.462,
+      "numeros_so_no_md": 12,
+      "exemplos_so_no_md": [
+        "0",
+        "07",
+        "08",
+        "15",
+        "20",
+        "45",
+        "50",
+        "6"
+      ],
+      "veredito": "condensado_e_suspeito"
+    },
+    {
+      "documento": "Tags/tag-uhf-abs-datasheet.md",
+      "chars_md": 2092,
+      "chars_pdf": 475,
+      "razao_chars": 4.404,
+      "numeros_pdf": 17,
+      "numeros_md": 15,
+      "cobertura_numeros": 0.294,
+      "numeros_so_no_md": 10,
+      "exemplos_so_no_md": [
+        "05",
+        "25",
+        "3",
+        "4",
+        "40",
+        "5",
+        "50",
+        "85"
+      ],
+      "veredito": "condensado_e_suspeito"
+    },
+    {
+      "documento": "Tags/tag-uhf-pet-datasheet.md",
+      "chars_md": 2175,
+      "chars_pdf": 458,
+      "razao_chars": 4.749,
+      "numeros_pdf": 15,
+      "numeros_md": 15,
+      "cobertura_numeros": 0.333,
+      "numeros_so_no_md": 10,
+      "exemplos_so_no_md": [
+        "03",
+        "20",
+        "3",
+        "30",
+        "4",
+        "45",
+        "8",
+        "80"
+      ],
+      "veredito": "condensado_e_suspeito"
+    },
+    {
+      "documento": "Torniquetes/torniquete-facial-datasheet.md",
+      "chars_md": 3246,
+      "chars_pdf": 2807,
+      "razao_chars": 1.156,
+      "numeros_pdf": 30,
+      "numeros_md": 28,
+      "cobertura_numeros": 0.2,
+      "numeros_so_no_md": 22,
+      "exemplos_so_no_md": [
+        "0",
+        "115200",
+        "120",
+        "1200",
+        "13",
+        "15",
+        "2",
+        "24"
+      ],
+      "veredito": "condensado_e_suspeito"
+    },
+    {
+      "documento": "Torniquetes/torniquete-facial-id-datasheet.md",
+      "chars_md": 3432,
+      "chars_pdf": 2807,
+      "razao_chars": 1.223,
+      "numeros_pdf": 30,
+      "numeros_md": 31,
+      "cobertura_numeros": 0.233,
+      "numeros_so_no_md": 24,
+      "exemplos_so_no_md": [
+        "0",
+        "115200",
+        "120",
+        "1200",
+        "13",
+        "1356",
+        "14443",
+        "16"
+      ],
+      "veredito": "condensado_e_suspeito"
+    },
+    {
+      "documento": "Torniquetes/torniquetes-datasheet.md",
+      "chars_md": 8337,
+      "chars_pdf": 1976,
+      "razao_chars": 4.219,
+      "numeros_pdf": 22,
+      "numeros_md": 20,
+      "cobertura_numeros": 0.818,
+      "numeros_so_no_md": 2,
+      "exemplos_so_no_md": [
+        "1",
+        "3"
+      ],
+      "veredito": "ok"
+    },
+    {
+      "documento": "iDAccess/idaccess-guia.md",
+      "chars_md": 6784,
+      "chars_pdf": 7767,
+      "razao_chars": 0.873,
+      "numeros_pdf": 26,
+      "numeros_md": 23,
+      "cobertura_numeros": 0.885,
+      "numeros_so_no_md": 0,
+      "exemplos_so_no_md": [],
+      "veredito": "ok"
+    },
+    {
+      "documento": "iDAccess/idaccess.md",
+      "chars_md": 5214,
+      "chars_pdf": 1,
+      "veredito": "pdf_sem_texto"
+    },
+    {
+      "documento": "iDAccess Nano/idaccess-nano.md",
+      "chars_md": 5046,
+      "chars_pdf": 2701,
+      "razao_chars": 1.868,
+      "numeros_pdf": 30,
+      "numeros_md": 27,
+      "cobertura_numeros": 0.867,
+      "numeros_so_no_md": 1,
+      "exemplos_so_no_md": [
+        "2"
+      ],
+      "veredito": "ok"
+    },
+    {
+      "documento": "iDAccess Nano/idaccess_nano_guia.md",
+      "chars_md": 10091,
+      "chars_pdf": 7606,
+      "razao_chars": 1.327,
+      "numeros_pdf": 24,
+      "numeros_md": 22,
+      "cobertura_numeros": 0.875,
+      "numeros_so_no_md": 1,
+      "exemplos_so_no_md": [
+        "729"
+      ],
+      "veredito": "ok"
+    },
+    {
+      "documento": "iDAccess Nano Prox/idaccess-nano-prox.md",
+      "chars_md": 4477,
+      "chars_pdf": 2542,
+      "razao_chars": 1.761,
+      "numeros_pdf": 25,
+      "numeros_md": 22,
+      "cobertura_numeros": 0.84,
+      "numeros_so_no_md": 1,
+      "exemplos_so_no_md": [
+        "2"
+      ],
+      "veredito": "ok"
+    },
+    {
+      "documento": "iDAccess Pro/changelog_Acesso_v5_pt-br.md",
+      "chars_md": 70036,
+      "chars_pdf": 65309,
+      "razao_chars": 1.072,
+      "numeros_pdf": 207,
+      "numeros_md": 207,
+      "cobertura_numeros": 1.0,
+      "numeros_so_no_md": 0,
+      "exemplos_so_no_md": [],
+      "veredito": "ok"
+    },
+    {
+      "documento": "iDAccess Pro/idaccess-pro.md",
+      "chars_md": 5038,
+      "chars_pdf": 2657,
+      "razao_chars": 1.896,
+      "numeros_pdf": 30,
+      "numeros_md": 27,
+      "cobertura_numeros": 0.867,
+      "numeros_so_no_md": 1,
+      "exemplos_so_no_md": [
+        "2"
+      ],
+      "veredito": "ok"
+    },
+    {
+      "documento": "iDAccess Pro/idaccess_pro_guia.md",
+      "chars_md": 10046,
+      "chars_pdf": 7569,
+      "razao_chars": 1.327,
+      "numeros_pdf": 23,
+      "numeros_md": 21,
+      "cobertura_numeros": 0.87,
+      "numeros_so_no_md": 1,
+      "exemplos_so_no_md": [
+        "100"
+      ],
+      "veredito": "ok"
+    },
+    {
+      "documento": "iDAccess Pro Prox/idaccess-pro-prox.md",
+      "chars_md": 4578,
+      "chars_pdf": 2455,
+      "razao_chars": 1.865,
+      "numeros_pdf": 25,
+      "numeros_md": 22,
+      "cobertura_numeros": 0.84,
+      "numeros_so_no_md": 1,
+      "exemplos_so_no_md": [
+        "2"
+      ],
+      "veredito": "ok"
+    },
+    {
+      "documento": "iDBell/idbell-datasheet-pt.md",
+      "chars_md": 5364,
+      "chars_pdf": 2723,
+      "razao_chars": 1.97,
+      "numeros_pdf": 22,
+      "numeros_md": 18,
+      "cobertura_numeros": 0.818,
+      "numeros_so_no_md": 0,
+      "exemplos_so_no_md": [],
+      "veredito": "ok"
+    },
+    {
+      "documento": "iDBio/idbio-folder.md",
+      "chars_md": 2005,
+      "chars_pdf": 674,
+      "razao_chars": 2.975,
+      "numeros_pdf": 4,
+      "numeros_md": 19,
+      "cobertura_numeros": 0.75,
+      "numeros_so_no_md": 16,
+      "exemplos_so_no_md": [
+        "0",
+        "10",
+        "115200",
+        "12",
+        "125",
+        "1356",
+        "2",
+        "250"
+      ],
+      "veredito": "numeros_suspeitos"
+    },
+    {
+      "documento": "iDBio/idbio-guia-rapido.md",
+      "chars_md": 1895,
+      "chars_pdf": 2367,
+      "razao_chars": 0.801,
+      "numeros_pdf": 17,
+      "numeros_md": 16,
+      "cobertura_numeros": 0.294,
+      "numeros_so_no_md": 11,
+      "exemplos_so_no_md": [
+        "0",
+        "115200",
+        "125",
+        "1356",
+        "2",
+        "250",
+        "26",
+        "3"
+      ],
+      "veredito": "condensado_e_suspeito"
+    },
+    {
+      "documento": "iDBio/idbio-montagem-oem.md",
+      "chars_md": 2864,
+      "chars_pdf": 2406,
+      "razao_chars": 1.19,
+      "numeros_pdf": 11,
+      "numeros_md": 21,
+      "cobertura_numeros": 0.636,
+      "numeros_so_no_md": 14,
+      "exemplos_so_no_md": [
+        "0",
+        "08",
+        "115200",
+        "12",
+        "22",
+        "250",
+        "26",
+        "30"
+      ],
+      "veredito": "numeros_suspeitos"
+    },
+    {
+      "documento": "iDBio/idbio-rs232.md",
+      "chars_md": 2781,
+      "chars_pdf": 19277,
+      "razao_chars": 0.144,
+      "numeros_pdf": 75,
+      "numeros_md": 12,
+      "cobertura_numeros": 0.147,
+      "numeros_so_no_md": 1,
+      "exemplos_so_no_md": [
+        "55"
+      ],
+      "veredito": "condensado"
+    },
+    {
+      "documento": "iDBlock Next/idblock-next-contador-giros-datasheet.md",
+      "chars_md": 2162,
+      "chars_pdf": 1708,
+      "razao_chars": 1.266,
+      "numeros_pdf": 17,
+      "numeros_md": 20,
+      "cobertura_numeros": 0.235,
+      "numeros_so_no_md": 16,
+      "exemplos_so_no_md": [
+        "0",
+        "05",
+        "115200",
+        "2000",
+        "26",
+        "3",
+        "34",
+        "360"
+      ],
+      "veredito": "condensado_e_suspeito"
+    },
+    {
+      "documento": "iDBlock Next/idblock-next-datasheet.md",
+      "chars_md": 2146,
+      "chars_pdf": 2776,
+      "razao_chars": 0.773,
+      "numeros_pdf": 23,
+      "numeros_md": 23,
+      "cobertura_numeros": 0.304,
+      "numeros_so_no_md": 16,
+      "exemplos_so_no_md": [
+        "0",
+        "115200",
+        "120",
+        "2000",
+        "26",
+        "3",
+        "34",
+        "4"
+      ],
+      "veredito": "condensado_e_suspeito"
+    },
+    {
+      "documento": "iDBlock Next/idblock-next-guia.md",
+      "chars_md": 2607,
+      "chars_pdf": 16877,
+      "razao_chars": 0.154,
+      "numeros_pdf": 50,
+      "numeros_md": 21,
+      "cobertura_numeros": 0.22,
+      "numeros_so_no_md": 10,
+      "exemplos_so_no_md": [
+        "100",
+        "115200",
+        "120",
+        "2000",
+        "26",
+        "400",
+        "45",
+        "485"
+      ],
+      "veredito": "condensado_e_suspeito"
+    },
+    {
+      "documento": "iDBox/idbox-datasheet.md",
+      "chars_md": 2110,
+      "chars_pdf": 1,
+      "veredito": "pdf_sem_texto"
+    },
+    {
+      "documento": "iDBox/idbox-guia.md",
+      "chars_md": 4142,
+      "chars_pdf": 7290,
+      "razao_chars": 0.568,
+      "numeros_pdf": 23,
+      "numeros_md": 30,
+      "cobertura_numeros": 0.435,
+      "numeros_so_no_md": 20,
+      "exemplos_so_no_md": [
+        "01",
+        "08",
+        "10",
+        "100",
+        "115200",
+        "120",
+        "125",
+        "1356"
+      ],
+      "veredito": "condensado_e_suspeito"
+    },
+    {
+      "documento": "iDBox/idbox-v2-datasheet.md",
+      "chars_md": 2914,
+      "chars_pdf": 1444,
+      "razao_chars": 2.018,
+      "numeros_pdf": 11,
+      "numeros_md": 28,
+      "cobertura_numeros": 0.636,
+      "numeros_so_no_md": 21,
+      "exemplos_so_no_md": [
+        "0",
+        "10",
+        "100",
+        "115200",
+        "120",
+        "125",
+        "1356",
+        "23"
+      ],
+      "veredito": "numeros_suspeitos"
+    },
+    {
+      "documento": "iDBox/idbox-v2-userguide.md",
+      "chars_md": 4621,
+      "chars_pdf": 7884,
+      "razao_chars": 0.586,
+      "numeros_pdf": 28,
+      "numeros_md": 31,
+      "cobertura_numeros": 0.429,
+      "numeros_so_no_md": 19,
+      "exemplos_so_no_md": [
+        "01",
+        "08",
+        "100",
+        "115200",
+        "120",
+        "125",
+        "1356",
+        "1921681150255255255019216811"
+      ],
+      "veredito": "condensado_e_suspeito"
+    },
+    {
+      "documento": "iDClass Portaria 373/idclass373.md",
+      "chars_md": 2606,
+      "chars_pdf": 1,
+      "veredito": "pdf_sem_texto"
+    },
+    {
+      "documento": "iDConnect/idconnect-datasheet-pt.md",
+      "chars_md": 6984,
+      "chars_pdf": 2415,
+      "razao_chars": 2.892,
+      "numeros_pdf": 19,
+      "numeros_md": 16,
+      "cobertura_numeros": 0.789,
+      "numeros_so_no_md": 1,
+      "exemplos_so_no_md": [
+        "45"
+      ],
+      "veredito": "ok"
+    },
+    {
+      "documento": "iDConnect/idconnect-userguide-pt.md",
+      "chars_md": 3767,
+      "chars_pdf": 9930,
+      "razao_chars": 0.379,
+      "numeros_pdf": 19,
+      "numeros_md": 21,
+      "cobertura_numeros": 0.421,
+      "numeros_so_no_md": 13,
+      "exemplos_so_no_md": [
+        "08",
+        "115200",
+        "125",
+        "1356",
+        "1500",
+        "20",
+        "26",
+        "34"
+      ],
+      "veredito": "condensado_e_suspeito"
+    },
+    {
+      "documento": "iDConnect/idconnect-v2-datasheet-pt.md",
+      "chars_md": 2720,
+      "chars_pdf": 2073,
+      "razao_chars": 1.312,
+      "numeros_pdf": 19,
+      "numeros_md": 27,
+      "cobertura_numeros": 0.368,
+      "numeros_so_no_md": 20,
+      "exemplos_so_no_md": [
+        "0",
+        "115200",
+        "12",
+        "120",
+        "125",
+        "1356",
+        "18",
+        "20"
+      ],
+      "veredito": "condensado_e_suspeito"
+    },
+    {
+      "documento": "iDConnect/idconnect-v2-userguide-pt.md",
+      "chars_md": 4923,
+      "chars_pdf": 10148,
+      "razao_chars": 0.485,
+      "numeros_pdf": 20,
+      "numeros_md": 32,
+      "cobertura_numeros": 0.5,
+      "numeros_so_no_md": 22,
+      "exemplos_so_no_md": [
+        "01",
+        "08",
+        "100",
+        "115200",
+        "120",
+        "125",
+        "1356",
+        "1921681200255255255019216811"
+      ],
+      "veredito": "condensado_e_suspeito"
+    },
+    {
+      "documento": "iDFace/changelog_pt-br.md",
+      "chars_md": 1383,
+      "chars_pdf": 98443,
+      "razao_chars": 0.014,
+      "numeros_pdf": 181,
+      "numeros_md": 21,
+      "cobertura_numeros": 0.072,
+      "numeros_so_no_md": 8,
+      "exemplos_so_no_md": [
+        "005",
+        "100",
+        "110",
+        "113",
+        "115200",
+        "120",
+        "125",
+        "1356"
+      ],
+      "veredito": "condensado_e_suspeito"
+    },
+    {
+      "documento": "iDFace/idface-datasheet.md",
+      "chars_md": 2677,
+      "chars_pdf": 3340,
+      "razao_chars": 0.801,
+      "numeros_pdf": 31,
+      "numeros_md": 30,
+      "cobertura_numeros": 0.387,
+      "numeros_so_no_md": 18,
+      "exemplos_so_no_md": [
+        "0",
+        "000",
+        "005",
+        "115200",
+        "120",
+        "1356",
+        "18",
+        "1920"
+      ],
+      "veredito": "condensado_e_suspeito"
+    },
+    {
+      "documento": "iDFace/idface-guia.md",
+      "chars_md": 4669,
+      "chars_pdf": 9091,
+      "razao_chars": 0.514,
+      "numeros_pdf": 36,
+      "numeros_md": 33,
+      "cobertura_numeros": 0.361,
+      "numeros_so_no_md": 20,
+      "exemplos_so_no_md": [
+        "000",
+        "005",
+        "01",
+        "100",
+        "1080",
+        "115200",
+        "125",
+        "1356"
+      ],
+      "veredito": "condensado_e_suspeito"
+    },
+    {
+      "documento": "iDFace Max/idface-cadastramento-de-foto.md",
+      "chars_md": 1966,
+      "chars_pdf": 6379,
+      "razao_chars": 0.308,
+      "numeros_pdf": 24,
+      "numeros_md": 9,
+      "cobertura_numeros": 0.0,
+      "numeros_so_no_md": 9,
+      "exemplos_so_no_md": [
+        "1",
+        "10",
+        "2",
+        "3",
+        "30",
+        "4",
+        "40",
+        "5"
+      ],
+      "veredito": "condensado_e_suspeito"
+    },
+    {
+      "documento": "iDFace Max/idface-max-datasheet-pt.md",
+      "chars_md": 2813,
+      "chars_pdf": 3460,
+      "razao_chars": 0.813,
+      "numeros_pdf": 34,
+      "numeros_md": 30,
+      "cobertura_numeros": 0.265,
+      "numeros_so_no_md": 21,
+      "exemplos_so_no_md": [
+        "0",
+        "000",
+        "002",
+        "115200",
+        "120",
+        "1356",
+        "1440",
+        "23"
+      ],
+      "veredito": "condensado_e_suspeito"
+    },
+    {
+      "documento": "iDFace Max/idface-max-userguide.md",
+      "chars_md": 4573,
+      "chars_pdf": 142,
+      "veredito": "pdf_sem_texto"
+    },
+    {
+      "documento": "iDFlexIp65/idflex_ip65-guia.md",
+      "chars_md": 2944,
+      "chars_pdf": 7806,
+      "razao_chars": 0.377,
+      "numeros_pdf": 24,
+      "numeros_md": 25,
+      "cobertura_numeros": 0.375,
+      "numeros_so_no_md": 16,
+      "exemplos_so_no_md": [
+        "100",
+        "115200",
+        "120",
+        "125",
+        "1356",
+        "20",
+        "2000",
+        "26"
+      ],
+      "veredito": "condensado_e_suspeito"
+    },
+    {
+      "documento": "iDFlexIp65/idflex_ip65.md",
+      "chars_md": 3021,
+      "chars_pdf": 2502,
+      "razao_chars": 1.207,
+      "numeros_pdf": 27,
+      "numeros_md": 25,
+      "cobertura_numeros": 0.407,
+      "numeros_so_no_md": 14,
+      "exemplos_so_no_md": [
+        "0",
+        "115200",
+        "120",
+        "1356",
+        "2",
+        "2000",
+        "26",
+        "3"
+      ],
+      "veredito": "condensado_e_suspeito"
+    },
+    {
+      "documento": "iDFlexLite/idflex-guia.md",
+      "chars_md": 2553,
+      "chars_pdf": 7360,
+      "razao_chars": 0.347,
+      "numeros_pdf": 24,
+      "numeros_md": 19,
+      "cobertura_numeros": 0.333,
+      "numeros_so_no_md": 11,
+      "exemplos_so_no_md": [
+        "115200",
+        "125",
+        "1356",
+        "20",
+        "26",
+        "34",
+        "40",
+        "400"
+      ],
+      "veredito": "condensado_e_suspeito"
+    },
+    {
+      "documento": "iDFlexLite/idflexlite.md",
+      "chars_md": 2522,
+      "chars_pdf": 1,
+      "veredito": "pdf_sem_texto"
+    },
+    {
+      "documento": "iDLock/idlock-datasheet.md",
+      "chars_md": 2591,
+      "chars_pdf": 2296,
+      "razao_chars": 1.128,
+      "numeros_pdf": 28,
+      "numeros_md": 27,
+      "cobertura_numeros": 0.25,
+      "numeros_so_no_md": 20,
+      "exemplos_so_no_md": [
+        "100",
+        "115200",
+        "120",
+        "125",
+        "1356",
+        "2",
+        "20",
+        "2000"
+      ],
+      "veredito": "condensado_e_suspeito"
+    },
+    {
+      "documento": "iDLock/idlock-guia.md",
+      "chars_md": 4658,
+      "chars_pdf": 1586,
+      "razao_chars": 2.937,
+      "numeros_pdf": 4,
+      "numeros_md": 31,
+      "cobertura_numeros": 1.0,
+      "numeros_so_no_md": 27,
+      "exemplos_so_no_md": [
+        "0",
+        "01",
+        "08",
+        "10",
+        "100",
+        "115200",
+        "12",
+        "120"
+      ],
+      "veredito": "numeros_suspeitos"
+    },
+    {
+      "documento": "iDLockBio/idlock-bio-datasheet.md",
+      "chars_md": 1694,
+      "chars_pdf": 1,
+      "veredito": "pdf_sem_texto"
+    },
+    {
+      "documento": "iDLockBio/idlock-bio-guia.md",
+      "chars_md": 2367,
+      "chars_pdf": 1890,
+      "razao_chars": 1.252,
+      "numeros_pdf": 5,
+      "numeros_md": 15,
+      "cobertura_numeros": 1.0,
+      "numeros_so_no_md": 10,
+      "exemplos_so_no_md": [
+        "0",
+        "01",
+        "115200",
+        "12",
+        "1921681100",
+        "26",
+        "34",
+        "485"
+      ],
+      "veredito": "numeros_suspeitos"
+    },
+    {
+      "documento": "iDLockBio/idlock-bio-manual.md",
+      "chars_md": 6360,
+      "chars_pdf": 28829,
+      "razao_chars": 0.221,
+      "numeros_pdf": 109,
+      "numeros_md": 37,
+      "cobertura_numeros": 0.193,
+      "numeros_so_no_md": 16,
+      "exemplos_so_no_md": [
+        "08",
+        "100",
+        "115200",
+        "120",
+        "125",
+        "192168150255255255019216811",
+        "2000",
+        "24"
+      ],
+      "veredito": "condensado_e_suspeito"
+    },
+    {
+      "documento": "iDLockBio/idlock_bio_guia_instalação.md",
+      "chars_md": 2122,
+      "chars_pdf": 6618,
+      "razao_chars": 0.321,
+      "numeros_pdf": 31,
+      "numeros_md": 22,
+      "cobertura_numeros": 0.258,
+      "numeros_so_no_md": 14,
+      "exemplos_so_no_md": [
+        "100",
+        "115200",
+        "12",
+        "120",
+        "125",
+        "20",
+        "2000",
+        "26"
+      ],
+      "veredito": "condensado_e_suspeito"
+    },
+    {
+      "documento": "iDProx/idprox-datasheet.md",
+      "chars_md": 1584,
+      "chars_pdf": 59,
+      "veredito": "pdf_sem_texto"
+    },
+    {
+      "documento": "iDProx/idprox-guia.md",
+      "chars_md": 2468,
+      "chars_pdf": 6344,
+      "razao_chars": 0.389,
+      "numeros_pdf": 28,
+      "numeros_md": 24,
+      "cobertura_numeros": 0.393,
+      "numeros_so_no_md": 13,
+      "exemplos_so_no_md": [
+        "115200",
+        "120",
+        "125",
+        "1356",
+        "14443",
+        "30",
+        "350",
+        "400"
+      ],
+      "veredito": "condensado_e_suspeito"
+    },
+    {
+      "documento": "iDProx/idprox-slim-datasheet.md",
+      "chars_md": 2125,
+      "chars_pdf": 59,
+      "veredito": "pdf_sem_texto"
+    },
+    {
+      "documento": "iDProx/idprox-usb-folder.md",
+      "chars_md": 5100,
+      "chars_pdf": 1852,
+      "razao_chars": 2.754,
+      "numeros_pdf": 17,
+      "numeros_md": 13,
+      "cobertura_numeros": 0.647,
+      "numeros_so_no_md": 2,
+      "exemplos_so_no_md": [
+        "120",
+        "1356"
+      ],
+      "veredito": "ok"
+    },
+    {
+      "documento": "iDProx/idprox_usb-guia.md",
+      "chars_md": 2175,
+      "chars_pdf": 7111,
+      "razao_chars": 0.306,
+      "numeros_pdf": 40,
+      "numeros_md": 15,
+      "cobertura_numeros": 0.25,
+      "numeros_so_no_md": 5,
+      "exemplos_so_no_md": [
+        "1356",
+        "14443",
+        "30",
+        "300",
+        "70"
+      ],
+      "veredito": "condensado_e_suspeito"
+    },
+    {
+      "documento": "iDSecure Cloud/idsecure-cloud.md",
+      "chars_md": 2701,
+      "chars_pdf": 2415,
+      "razao_chars": 1.118,
+      "numeros_pdf": 5,
+      "numeros_md": 9,
+      "cobertura_numeros": 0.0,
+      "numeros_so_no_md": 9,
+      "exemplos_so_no_md": [
+        "1",
+        "13",
+        "2",
+        "20",
+        "200",
+        "27001",
+        "3",
+        "4"
+      ],
+      "veredito": "condensado_e_suspeito"
+    },
+    {
+      "documento": "iDSecure Cloud/idsecure.md",
+      "chars_md": 2802,
+      "chars_pdf": 2919,
+      "razao_chars": 0.96,
+      "numeros_pdf": 8,
+      "numeros_md": 21,
+      "cobertura_numeros": 0.25,
+      "numeros_so_no_md": 19,
+      "exemplos_so_no_md": [
+        "000",
+        "1",
+        "10",
+        "110",
+        "12",
+        "13",
+        "15",
+        "150"
+      ],
+      "veredito": "condensado_e_suspeito"
+    },
+    {
+      "documento": "iDTouch/idtouch-folder.md",
+      "chars_md": 5181,
+      "chars_pdf": 2194,
+      "razao_chars": 2.361,
+      "numeros_pdf": 22,
+      "numeros_md": 20,
+      "cobertura_numeros": 0.818,
+      "numeros_so_no_md": 2,
+      "exemplos_so_no_md": [
+        "1356",
+        "2"
+      ],
+      "veredito": "ok"
+    },
+    {
+      "documento": "iDTouch/idtouch-guia.md",
+      "chars_md": 2164,
+      "chars_pdf": 8672,
+      "razao_chars": 0.25,
+      "numeros_pdf": 44,
+      "numeros_md": 18,
+      "cobertura_numeros": 0.227,
+      "numeros_so_no_md": 8,
+      "exemplos_so_no_md": [
+        "1000",
+        "115200",
+        "35",
+        "400",
+        "45",
+        "50",
+        "500",
+        "70"
+      ],
+      "veredito": "condensado_e_suspeito"
+    },
+    {
+      "documento": "iDTouch/idtouch-manual.md",
+      "chars_md": 3887,
+      "chars_pdf": 30004,
+      "razao_chars": 0.13,
+      "numeros_pdf": 112,
+      "numeros_md": 19,
+      "cobertura_numeros": 0.107,
+      "numeros_so_no_md": 7,
+      "exemplos_so_no_md": [
+        "115200",
+        "35",
+        "400",
+        "45",
+        "50",
+        "500",
+        "70"
+      ],
+      "veredito": "condensado_e_suspeito"
+    },
+    {
+      "documento": "iDUHF/iduhf-datasheet.md",
+      "chars_md": 2852,
+      "chars_pdf": 2358,
+      "razao_chars": 1.209,
+      "numeros_pdf": 23,
+      "numeros_md": 27,
+      "cobertura_numeros": 0.391,
+      "numeros_so_no_md": 18,
+      "exemplos_so_no_md": [
+        "0",
+        "115200",
+        "18000",
+        "2",
+        "20",
+        "26",
+        "3",
+        "34"
+      ],
+      "veredito": "condensado_e_suspeito"
+    },
+    {
+      "documento": "iDUHF Lite/iduhf-lite-datasheet.md",
+      "chars_md": 2780,
+      "chars_pdf": 2496,
+      "razao_chars": 1.114,
+      "numeros_pdf": 22,
+      "numeros_md": 29,
+      "cobertura_numeros": 0.5,
+      "numeros_so_no_md": 18,
+      "exemplos_so_no_md": [
+        "0",
+        "115200",
+        "18000",
+        "2",
+        "20",
+        "26",
+        "3",
+        "34"
+      ],
+      "veredito": "numeros_suspeitos"
+    },
+    {
+      "documento": "iDUHF Lite/iduhf-lite-guia.md",
+      "chars_md": 2868,
+      "chars_pdf": 9302,
+      "razao_chars": 0.308,
+      "numeros_pdf": 44,
+      "numeros_md": 29,
+      "cobertura_numeros": 0.318,
+      "numeros_so_no_md": 15,
+      "exemplos_so_no_md": [
+        "10",
+        "100",
+        "120",
+        "18000",
+        "300",
+        "400",
+        "450",
+        "500"
+      ],
+      "veredito": "condensado_e_suspeito"
+    },
+    {
+      "documento": "iDflexpro/idflexpro.md",
+      "chars_md": 3300,
+      "chars_pdf": 1,
+      "veredito": "pdf_sem_texto"
+    }
+  ]
+}
