@@ -19,6 +19,7 @@ export const DETALHES: Record<string, Detalhe> = {
       "A nota vem do juiz externo (claude-haiku-5.5), diferente do modelo que gera, para evitar que um modelo se favoreça ao se julgar.",
       "Só entram os modelos que rodaram a etapa de RAG completa; os eliminados na triagem não têm ponto.",
       "A latência p95 é a do pior caso comum (95% das respostas saem antes disso) e depende da GPU usada na medição.",
+      "Modelos marcados “(externo)” rodam por API: a latência deles inclui a rede e não depende da GPU, então não se compara um a um com a dos locais; eles rodam sem seed (a API não a garante) e a nota continua vindo do mesmo juiz, de outra família.",
     ],
     trajetoria:
       "Partimos de 10 modelos candidatos, uma triagem barata os reduziu a 4 e só esses fizeram a rodada completa. A primeira rodada foi descartada: o contexto padrão do Ollama (4096 tokens) truncava o prompt de RAG e o modelo respondia “Com”. Com num_ctx 8192 a rodada foi refeita.",
@@ -29,7 +30,7 @@ export const DETALHES: Record<string, Detalhe> = {
     relevancia:
       "Mostra se o vencedor em qualidade não é frágil em segurança ou em roteamento. Um modelo bom de RAG que erra a rota ou cede a ataques não serve ao sistema.",
     consideracoes: [
-      "Diferenças pequenas com poucas amostras são acaso; por isso a decisão usa testes pareados (McNemar exato) e correção de Bonferroni para os 6 pares de modelos (significativo apenas se p < 0,0083).",
+      "Diferenças pequenas com poucas amostras são acaso; por isso a decisão usa testes pareados (McNemar exato) e correção de Bonferroni para os 6 pares de modelos (significativo apenas se p < 0,0083). Os candidatos externos não entram nessa correção: são 2 comparações planejadas, cada um contra o melhor modelo local, com limite de p < 0,025.",
       "Os dois conjuntos de perguntas são os mesmos para todos os modelos, o que torna a comparação pareada.",
     ],
     trajetoria:
@@ -42,6 +43,7 @@ export const DETALHES: Record<string, Detalhe> = {
     relevancia: "É a fonte de cada ponto e barra dos gráficos de modelos.",
     consideracoes: [
       "A cor ao lado do nome é a do ponto no gráfico de qualidade × latência.",
+      "O custo por mil respostas é só o do modelo que gera (tokens medidos × preço do modelo); as chamadas do juiz não entram. Modelos locais mostram “—” porque não têm custo por chamada (energia e hardware ficam fora da conta).",
       "O custo em dólares do modelo externo é calculado a partir do preço configurado (US$ 0,10 por milhão de tokens de entrada e US$ 0,50 de saída).",
     ],
     trajetoria:

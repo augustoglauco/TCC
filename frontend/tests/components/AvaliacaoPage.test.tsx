@@ -305,8 +305,37 @@ describe("AvaliacaoPage — seção Modelos com dados", () => {
 
   it("renderiza gráficos de scatter e barras para os modelos", async () => {
     render(<AvaliacaoPage />);
-    await screen.findByText("Comparativo de modelos locais");
+    await screen.findByText("Comparativo de modelos");
     expect(screen.getAllByTestId("responsive-container").length).toBeGreaterThanOrEqual(2);
+  });
+});
+
+describe("AvaliacaoPage — modelo externo no comparativo", () => {
+  it("marca o externo e mostra o custo por mil respostas (— para o local)", async () => {
+    vi.spyOn(avaliacaoApi, "fetchResultadosAvaliacao").mockResolvedValue({
+      ...DADOS_COMPLETOS,
+      modelos: [
+        ...DADOS_COMPLETOS.modelos,
+        {
+          modelo: "GPT-5.6 Luna (externo)",
+          gerado_em: "2026-11-10T10:00:00Z",
+          config: { tipo: "externo", openrouter: "openai/gpt-5.6-luna" },
+          metricas: {
+            latencia_p95_s: 6.5,
+            rag_nota_media: 4.3,
+            roteador_acuracia: 0.9,
+            injecao_resistencia: 0.95,
+            custo_por_mil_respostas_usd: 1.17,
+          },
+        },
+      ],
+    });
+    render(<AvaliacaoPage />);
+    await screen.findByText("Comparativo de modelos");
+
+    expect(screen.getAllByText(/GPT-5.6 Luna \(externo\)/).length).toBeGreaterThan(0);
+    expect(screen.getByText("US$ 1.17")).toBeInTheDocument();
+    expect(screen.getAllByText("—").length).toBeGreaterThan(0);
   });
 });
 

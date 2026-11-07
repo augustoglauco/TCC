@@ -183,7 +183,7 @@ export const TRAJETORIA: Capitulo[] = [
     titulo: "9. A rodada final",
     paragrafos: [
       "Os 4 sobreviventes rodaram as quatro etapas (roteador, RAG, injeção e imagem) com o sistema completo, resumida por eval/model_benchmark/consolidar.py com os testes pareados e a correção de Bonferroni. Em seguida foram medidas a latência (60 mensagens × 3 repetições, local × externo, com custo em dólar do externo) e as avaliações de produção que alimentam esta página.",
-      "A comparação entre os modelos aparece nos gráficos da seção “Comparativo de modelos locais”. Os melhores pontos da qualidade × latência são os dois Gemma 4; os Qwen2.5-VL ficam bem abaixo em nota de RAG.",
+      "A comparação entre os modelos aparece nos gráficos da seção “Comparativo de modelos”. Os melhores pontos da qualidade × latência são os dois Gemma 4; os Qwen2.5-VL ficam bem abaixo em nota de RAG.",
     ],
   },
   {

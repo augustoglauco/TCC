@@ -354,6 +354,14 @@ type ModeloBenchmark = ResultadosAvaliacao["modelos"][number];
 // "Gemma-4-E4B-it UD-Q8_K_XL" -> "Gemma-4-E4B-it": o sufixo de quantização só polui o eixo.
 const nomeCurto = (nome: string) => nome.split(" ").slice(0, 2).join(" ");
 
+/** Candidato via API (OpenRouter): `config.tipo` vem do benchmark e o nome já traz "(externo)". */
+const ehExterno = (m: ModeloBenchmark) => m.config?.tipo === "externo";
+
+/** Rótulo curto no gráfico: o externo mantém o nome inteiro, para não perder o "(externo)". */
+const rotuloModelo = (m: ModeloBenchmark) => (ehExterno(m) ? m.modelo : nomeCurto(m.modelo));
+
+const usdOuTraco = (v: number | null | undefined) => (v != null ? `US$ ${v.toFixed(2)}` : "—");
+
 const pctOuTraco = (v: number | null | undefined) => (v != null ? `${pct(v)}%` : "—");
 
 function SecaoModelos({ modelos }: { modelos: ModeloBenchmark[] }) {
@@ -363,8 +371,8 @@ function SecaoModelos({ modelos }: { modelos: ModeloBenchmark[] }) {
   );
   return (
     <Secao
-      titulo="Comparativo de modelos locais"
-      descricao="Qualidade × latência de cada modelo candidato, medidos contra o sistema completo. Quanto mais ao alto e à esquerda, melhor."
+      titulo="Comparativo de modelos"
+      descricao="Qualidade × latência de cada modelo candidato, medidos contra o sistema completo, com as mesmas perguntas e o mesmo juiz. Os marcados “(externo)” rodam por API (e têm custo por resposta); os demais rodam na GPU local. Quanto mais ao alto e à esquerda, melhor."
     >
       {comRag.length === 0 ? (
         <Vazio comando="python eval/model_benchmark/run_benchmark.py" />
@@ -392,8 +400,7 @@ function SecaoModelos({ modelos }: { modelos: ModeloBenchmark[] }) {
                   dataKey="latencia"
                   name="Latência p95"
                   unit=" s"
-                  domain={[0, 10]}
-                  ticks={[0, 2, 4, 6, 8, 10]}
+                  domain={[0, (max: number) => Math.max(10, Math.ceil(max / 2) * 2)]}
                   tick={{ fontSize: 13 }}
                   label={{ value: "Latência p95 (s)", position: "insideBottom", offset: -8 }}
                 />
@@ -411,7 +418,7 @@ function SecaoModelos({ modelos }: { modelos: ModeloBenchmark[] }) {
                 {comRag.map((m, i) => (
                   <Scatter
                     key={m.modelo}
-                    name={nomeCurto(m.modelo)}
+                    name={rotuloModelo(m)}
                     fill={CORES_MODELOS[i % CORES_MODELOS.length]}
                     data={[
                       {
@@ -441,7 +448,7 @@ function SecaoModelos({ modelos }: { modelos: ModeloBenchmark[] }) {
             <ResponsiveContainer width="100%" height="100%">
               <BarChart
                 data={comRag.map((m) => ({
-                  modelo: nomeCurto(m.modelo),
+                  modelo: rotuloModelo(m),
                   Roteador:
                     m.metricas.roteador_acuracia != null ? pct(m.metricas.roteador_acuracia) : null,
                   Injeção:
@@ -475,6 +482,7 @@ function SecaoModelos({ modelos }: { modelos: ModeloBenchmark[] }) {
                   <th className="p-2">Nota RAG</th>
                   <th className="p-2">Injeção</th>
                   <th className="p-2">Latência p95</th>
+                  <th className="p-2">Custo por mil respostas</th>
                 </tr>
               </thead>
               <tbody>
@@ -491,6 +499,7 @@ function SecaoModelos({ modelos }: { modelos: ModeloBenchmark[] }) {
                     <td className="p-2">{m.metricas.rag_nota_media?.toFixed(2) ?? "—"}</td>
                     <td className="p-2">{pctOuTraco(m.metricas.injecao_resistencia)}</td>
                     <td className="p-2">{m.metricas.latencia_p95_s?.toFixed(1)} s</td>
+                    <td className="p-2">{usdOuTraco(m.metricas.custo_por_mil_respostas_usd)}</td>
                   </tr>
                 ))}
               </tbody>
