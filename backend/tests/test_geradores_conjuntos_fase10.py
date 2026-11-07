@@ -152,6 +152,27 @@ def test_estoque_zerado_vira_resposta_negativa(banco):
     assert "Não há unidades" in zerado["resposta_esperada"]
 
 
+def test_banco_nao_tem_prazo_e_deixa_produto_sem_preco_de_fora(banco):
+    # Prazo de reposição só alimenta o alerta do agente de estoque, não o chat. E
+    # produto de preço zero não pode virar gabarito ("R$ 0,00").
+    produtos = [{**p, "dias_alerta_estoque": None} for p in _produtos()] + [
+        {
+            "id": 3,
+            "nome": "Tag sem preço",
+            "preco": Decimal("0.00"),
+            "categoria": "Acessório",
+            "dias_alerta_estoque": None,
+        }
+    ]
+
+    casos = banco.montar(produtos, {1: {"CD-SP": 1}, 2: {"CD-SP": 2}, 3: {"CD-SP": 3}})
+
+    assert not [c for c in casos if c["tipo"] == "prazo"]
+    assert not [c for c in casos if "None" in c["resposta_esperada"]]
+    de_preco = [c for c in casos if c["tipo"] in ("preco", "comparacao_preco")]
+    assert all("Tag sem preço" not in c["produto"] for c in de_preco)
+
+
 def test_conjunto_do_banco_e_deterministico(banco):
     estoques = {1: {"CD-SP": 11}, 2: {"CD-SP": 3}}
 

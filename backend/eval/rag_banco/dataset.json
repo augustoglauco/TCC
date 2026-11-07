@@ -1,12 +1,11 @@
 {
-  "descricao": "Conjunto de banco da Estratégia A (Fase 10): perguntas de preço, estoque, prazo, comparação e categoria montadas a partir das linhas de `produtos`/`produto_estoque`.",
+  "descricao": "Conjunto de banco da Estratégia A (Fase 10): perguntas de preço, estoque, comparação e categoria montadas a partir das linhas de `produtos`/`produto_estoque`.",
   "observacao": "Gerado por template, sem LLM: o gabarito é exato por construção e o conjunto não passa por revisão humana. Exercita o caminho de produção do domínio de Vendas (`app.router.sales_catalog`), não o conector de banco do RAG. `gabarito_bruto` guarda o valor cru de cada afirmação. Base: 89 produtos no catálogo.",
   "total": 80,
   "por_tipo": {
-    "preco": 24,
+    "preco": 36,
     "estoque_total": 12,
     "estoque_cd": 12,
-    "prazo": 12,
     "comparacao_preco": 12,
     "categoria": 8
   },
@@ -70,20 +69,6 @@
     {
       "id": 5,
       "tipo": "preco",
-      "pergunta": "Quanto custa o Cataraca IdDBlock BQC?",
-      "resposta_esperada": "R$ 0,00",
-      "gabarito_bruto": {
-        "preco": "0.00"
-      },
-      "produto": "Cataraca IdDBlock BQC",
-      "revisao": {
-        "status": "aprovado",
-        "em": null
-      }
-    },
-    {
-      "id": 6,
-      "tipo": "preco",
       "pergunta": "Quanto custa o Cataraca IdDBlock PcD (IDBLOCK/PNE)?",
       "resposta_esperada": "R$ 2880,00",
       "gabarito_bruto": {
@@ -96,7 +81,7 @@
       }
     },
     {
-      "id": 7,
+      "id": 6,
       "tipo": "preco",
       "pergunta": "Quanto custa o Catraca iDBlock Facial (IDBLOCK/F)?",
       "resposta_esperada": "R$ 3811,50",
@@ -110,7 +95,7 @@
       }
     },
     {
-      "id": 8,
+      "id": 7,
       "tipo": "preco",
       "pergunta": "Quanto custa o Catraca iDBlock Facial Inox - Prox 125 kHz (IDBLOCK/IN/2FP/A)?",
       "resposta_esperada": "R$ 5204,54",
@@ -124,7 +109,7 @@
       }
     },
     {
-      "id": 9,
+      "id": 8,
       "tipo": "preco",
       "pergunta": "Quanto custa o Catraca iDBlock Facial Mini (IDBLOCK/F/MIN)?",
       "resposta_esperada": "R$ 3915,00",
@@ -138,7 +123,7 @@
       }
     },
     {
-      "id": 10,
+      "id": 9,
       "tipo": "preco",
       "pergunta": "Quanto custa o Catraca iDBlock Facial PcD - Prox 125 kHz (IDBLOCK/PNE)?",
       "resposta_esperada": "R$ 3555,00",
@@ -152,7 +137,7 @@
       }
     },
     {
-      "id": 11,
+      "id": 10,
       "tipo": "preco",
       "pergunta": "Quanto custa o Catraca iDBlock Facial PcD iDFace Max?",
       "resposta_esperada": "R$ 3645,00",
@@ -166,7 +151,7 @@
       }
     },
     {
-      "id": 12,
+      "id": 11,
       "tipo": "preco",
       "pergunta": "Quanto custa o Catraca iDBlock Facial iDFace Max (IDBLOCK/F/IDMAX)?",
       "resposta_esperada": "R$ 4320,00",
@@ -180,7 +165,7 @@
       }
     },
     {
-      "id": 13,
+      "id": 12,
       "tipo": "preco",
       "pergunta": "Quanto custa o Catraca iDBlock Inox Balcão - Prox 125 kHz (IDBLOCK/BAL/IN/BP/A)?",
       "resposta_esperada": "R$ 13377,01",
@@ -194,7 +179,7 @@
       }
     },
     {
-      "id": 14,
+      "id": 13,
       "tipo": "preco",
       "pergunta": "Quanto custa o Catraca iDBlock Next BCQ iDFace Max (IDBLOCKNEXT/BQC/IDMAX)?",
       "resposta_esperada": "R$ 4186,80",
@@ -208,7 +193,7 @@
       }
     },
     {
-      "id": 15,
+      "id": 14,
       "tipo": "preco",
       "pergunta": "Quanto custa o Catraca iDBlock Next BQC (IDBLOCKNEXT/BQC)?",
       "resposta_esperada": "R$ 3510,00",
@@ -222,7 +207,7 @@
       }
     },
     {
-      "id": 16,
+      "id": 15,
       "tipo": "preco",
       "pergunta": "Quanto custa o Catraca iDBlock Next Facial Inox - Prox 125 kHz?",
       "resposta_esperada": "R$ 4056,02",
@@ -236,7 +221,7 @@
       }
     },
     {
-      "id": 17,
+      "id": 16,
       "tipo": "preco",
       "pergunta": "Quanto custa o Catraca iDBlock Next Facial Pintada - Prox 125 kHz?",
       "resposta_esperada": "R$ 3510,00",
@@ -250,7 +235,7 @@
       }
     },
     {
-      "id": 18,
+      "id": 17,
       "tipo": "preco",
       "pergunta": "Quanto custa o Catraca iDBlock Next Inox + Prox - Prox 125 kHz?",
       "resposta_esperada": "R$ 2256,02",
@@ -264,7 +249,7 @@
       }
     },
     {
-      "id": 19,
+      "id": 18,
       "tipo": "preco",
       "pergunta": "Quanto custa o Catraca iDBlock Next iDFace Max (IDBLOCKNEXT/IDMAX)?",
       "resposta_esperada": "R$ 3585,60",
@@ -278,7 +263,7 @@
       }
     },
     {
-      "id": 20,
+      "id": 19,
       "tipo": "preco",
       "pergunta": "Quanto custa o Catraca iDBlock PcD Facial (IDBLOCK/PNE/IN/2FP/A)?",
       "resposta_esperada": "R$ 7227,23",
@@ -286,6 +271,20 @@
         "preco": "7227.23"
       },
       "produto": "Catraca iDBlock PcD Facial (IDBLOCK/PNE/IN/2FP/A)",
+      "revisao": {
+        "status": "aprovado",
+        "em": null
+      }
+    },
+    {
+      "id": 20,
+      "tipo": "preco",
+      "pergunta": "Quanto custa o Chaveiro de Proximidade - MIFARE (RFID/CHAV/125 / MIF)?",
+      "resposta_esperada": "R$ 3,56",
+      "gabarito_bruto": {
+        "preco": "3.56"
+      },
+      "produto": "Chaveiro de Proximidade - MIFARE (RFID/CHAV/125 / MIF)",
       "revisao": {
         "status": "aprovado",
         "em": null
@@ -677,13 +676,15 @@
     },
     {
       "id": 45,
-      "tipo": "prazo",
-      "pergunta": "Qual o prazo de reposição do Controlador iDAccess Biométrico - BP/ASK + Proximidade 125 kHz + Biometria?",
-      "resposta_esperada": "None dias.",
+      "tipo": "comparacao_preco",
+      "pergunta": "O Catraca iDBlock Facial (IDBLOCK/F) é mais caro que o Controlador iDFlex PRO IP65 -AC/BP/M - Prox 13.56 MHz MIFARE + Bio + TCP/IP?",
+      "resposta_esperada": "Sim: Catraca iDBlock Facial (IDBLOCK/F) custa R$ 3811,50 e Controlador iDFlex PRO IP65 -AC/BP/M - Prox 13.56 MHz MIFARE + Bio + TCP/IP custa R$ 1103,76.",
       "gabarito_bruto": {
-        "dias": null
+        "preco_a": "3811.50",
+        "preco_b": "1103.76",
+        "mais_caro": "Catraca iDBlock Facial (IDBLOCK/F)"
       },
-      "produto": "Controlador iDAccess Biométrico - BP/ASK + Proximidade 125 kHz + Biometria",
+      "produto": "Catraca iDBlock Facial (IDBLOCK/F) x Controlador iDFlex PRO IP65 -AC/BP/M - Prox 13.56 MHz MIFARE + Bio + TCP/IP",
       "revisao": {
         "status": "aprovado",
         "em": null
@@ -691,13 +692,15 @@
     },
     {
       "id": 46,
-      "tipo": "prazo",
-      "pergunta": "Qual o prazo de reposição do Controlador iDAccess Biométrico - BP/MIF - Proximidade 13.56 MHz MIFARE + Biometria (IDA/BP/MIF)?",
-      "resposta_esperada": "None dias.",
+      "tipo": "comparacao_preco",
+      "pergunta": "O Catraca iDBlock Facial Inox - Prox 125 kHz (IDBLOCK/IN/2FP/A) é mais caro que o Controlador iDTouch - ASK / MIF (IDTOUCH/ASK / MIF)?",
+      "resposta_esperada": "Sim: Catraca iDBlock Facial Inox - Prox 125 kHz (IDBLOCK/IN/2FP/A) custa R$ 5204,54 e Controlador iDTouch - ASK / MIF (IDTOUCH/ASK / MIF) custa R$ 332,20.",
       "gabarito_bruto": {
-        "dias": null
+        "preco_a": "5204.54",
+        "preco_b": "332.20",
+        "mais_caro": "Catraca iDBlock Facial Inox - Prox 125 kHz (IDBLOCK/IN/2FP/A)"
       },
-      "produto": "Controlador iDAccess Biométrico - BP/MIF - Proximidade 13.56 MHz MIFARE + Biometria (IDA/BP/MIF)",
+      "produto": "Catraca iDBlock Facial Inox - Prox 125 kHz (IDBLOCK/IN/2FP/A) x Controlador iDTouch - ASK / MIF (IDTOUCH/ASK / MIF)",
       "revisao": {
         "status": "aprovado",
         "em": null
@@ -705,13 +708,15 @@
     },
     {
       "id": 47,
-      "tipo": "prazo",
-      "pergunta": "Qual o prazo de reposição do Controlador iDAccess Nano - BP/M - Biometria (IDANANO/BIO)?",
-      "resposta_esperada": "None dias.",
+      "tipo": "comparacao_preco",
+      "pergunta": "O Catraca iDBlock Facial Mini (IDBLOCK/F/MIN) é mais caro que o Fechadura Digital Biométrica iDLock Bio (IDLOCK/BIO)?",
+      "resposta_esperada": "Sim: Catraca iDBlock Facial Mini (IDBLOCK/F/MIN) custa R$ 3915,00 e Fechadura Digital Biométrica iDLock Bio (IDLOCK/BIO) custa R$ 556,61.",
       "gabarito_bruto": {
-        "dias": null
+        "preco_a": "3915.00",
+        "preco_b": "556.61",
+        "mais_caro": "Catraca iDBlock Facial Mini (IDBLOCK/F/MIN)"
       },
-      "produto": "Controlador iDAccess Nano - BP/M - Biometria (IDANANO/BIO)",
+      "produto": "Catraca iDBlock Facial Mini (IDBLOCK/F/MIN) x Fechadura Digital Biométrica iDLock Bio (IDLOCK/BIO)",
       "revisao": {
         "status": "aprovado",
         "em": null
@@ -719,13 +724,15 @@
     },
     {
       "id": 48,
-      "tipo": "prazo",
-      "pergunta": "Qual o prazo de reposição do Controlador iDAccess Nano Prox - BP/A - Biometria + Proximidade 125 kHz ASK (IDANANO/BP/A)?",
-      "resposta_esperada": "None dias.",
+      "tipo": "comparacao_preco",
+      "pergunta": "O Catraca iDBlock Facial PcD - Prox 125 kHz (IDBLOCK/PNE) é mais caro que o Fechadura Digital por Senha iDLock (IDLOCK)?",
+      "resposta_esperada": "Sim: Catraca iDBlock Facial PcD - Prox 125 kHz (IDBLOCK/PNE) custa R$ 3555,00 e Fechadura Digital por Senha iDLock (IDLOCK) custa R$ 377,06.",
       "gabarito_bruto": {
-        "dias": null
+        "preco_a": "3555.00",
+        "preco_b": "377.06",
+        "mais_caro": "Catraca iDBlock Facial PcD - Prox 125 kHz (IDBLOCK/PNE)"
       },
-      "produto": "Controlador iDAccess Nano Prox - BP/A - Biometria + Proximidade 125 kHz ASK (IDANANO/BP/A)",
+      "produto": "Catraca iDBlock Facial PcD - Prox 125 kHz (IDBLOCK/PNE) x Fechadura Digital por Senha iDLock (IDLOCK)",
       "revisao": {
         "status": "aprovado",
         "em": null
@@ -733,13 +740,15 @@
     },
     {
       "id": 49,
-      "tipo": "prazo",
-      "pergunta": "Qual o prazo de reposição do Controlador iDAccess Nano Prox - BP/M - Biometria + Proximidade MIFARE (IDANANO/BP/M)?",
-      "resposta_esperada": "None dias.",
+      "tipo": "comparacao_preco",
+      "pergunta": "O Catraca iDBlock Facial PcD iDFace Max é mais caro que o Fonte 12V 2A (FONTE12V/2A)?",
+      "resposta_esperada": "Sim: Catraca iDBlock Facial PcD iDFace Max custa R$ 3645,00 e Fonte 12V 2A (FONTE12V/2A) custa R$ 50,01.",
       "gabarito_bruto": {
-        "dias": null
+        "preco_a": "3645.00",
+        "preco_b": "50.01",
+        "mais_caro": "Catraca iDBlock Facial PcD iDFace Max"
       },
-      "produto": "Controlador iDAccess Nano Prox - BP/M - Biometria + Proximidade MIFARE (IDANANO/BP/M)",
+      "produto": "Catraca iDBlock Facial PcD iDFace Max x Fonte 12V 2A (FONTE12V/2A)",
       "revisao": {
         "status": "aprovado",
         "em": null
@@ -747,13 +756,15 @@
     },
     {
       "id": 50,
-      "tipo": "prazo",
-      "pergunta": "Qual o prazo de reposição do Controlador iDAccess Nano Prox - P/A - Proximidade 125 kHz ASK?",
-      "resposta_esperada": "None dias.",
+      "tipo": "comparacao_preco",
+      "pergunta": "O Catraca iDBlock Facial iDFace Max (IDBLOCK/F/IDMAX) é mais caro que o Fonte Carregador iDPower?",
+      "resposta_esperada": "Sim: Catraca iDBlock Facial iDFace Max (IDBLOCK/F/IDMAX) custa R$ 4320,00 e Fonte Carregador iDPower custa R$ 135,00.",
       "gabarito_bruto": {
-        "dias": null
+        "preco_a": "4320.00",
+        "preco_b": "135.00",
+        "mais_caro": "Catraca iDBlock Facial iDFace Max (IDBLOCK/F/IDMAX)"
       },
-      "produto": "Controlador iDAccess Nano Prox - P/A - Proximidade 125 kHz ASK",
+      "produto": "Catraca iDBlock Facial iDFace Max (IDBLOCK/F/IDMAX) x Fonte Carregador iDPower",
       "revisao": {
         "status": "aprovado",
         "em": null
@@ -761,13 +772,15 @@
     },
     {
       "id": 51,
-      "tipo": "prazo",
-      "pergunta": "Qual o prazo de reposição do Controlador iDAccess Nano Prox - P/M - Proximidade 13.56 MHz MIFARE?",
-      "resposta_esperada": "None dias.",
+      "tipo": "comparacao_preco",
+      "pergunta": "O Catraca iDBlock Inox Balcão - Prox 125 kHz (IDBLOCK/BAL/IN/BP/A) é mais caro que o IDBell?",
+      "resposta_esperada": "Sim: Catraca iDBlock Inox Balcão - Prox 125 kHz (IDBLOCK/BAL/IN/BP/A) custa R$ 13377,01 e IDBell custa R$ 225,00.",
       "gabarito_bruto": {
-        "dias": null
+        "preco_a": "13377.01",
+        "preco_b": "225.00",
+        "mais_caro": "Catraca iDBlock Inox Balcão - Prox 125 kHz (IDBLOCK/BAL/IN/BP/A)"
       },
-      "produto": "Controlador iDAccess Nano Prox - P/M - Proximidade 13.56 MHz MIFARE",
+      "produto": "Catraca iDBlock Inox Balcão - Prox 125 kHz (IDBLOCK/BAL/IN/BP/A) x IDBell",
       "revisao": {
         "status": "aprovado",
         "em": null
@@ -775,13 +788,15 @@
     },
     {
       "id": 52,
-      "tipo": "prazo",
-      "pergunta": "Qual o prazo de reposição do Controlador iDAccess Pro - BP/A - Biometria + Proximidade 125 kHz ASK (IDAPRO/BP/A)?",
-      "resposta_esperada": "None dias.",
+      "tipo": "comparacao_preco",
+      "pergunta": "O Catraca iDBlock Next BCQ iDFace Max (IDBLOCKNEXT/BQC/IDMAX) é mais caro que o Impressora Térmica Print iD?",
+      "resposta_esperada": "Sim: Catraca iDBlock Next BCQ iDFace Max (IDBLOCKNEXT/BQC/IDMAX) custa R$ 4186,80 e Impressora Térmica Print iD custa R$ 451,91.",
       "gabarito_bruto": {
-        "dias": null
+        "preco_a": "4186.80",
+        "preco_b": "451.91",
+        "mais_caro": "Catraca iDBlock Next BCQ iDFace Max (IDBLOCKNEXT/BQC/IDMAX)"
       },
-      "produto": "Controlador iDAccess Pro - BP/A - Biometria + Proximidade 125 kHz ASK (IDAPRO/BP/A)",
+      "produto": "Catraca iDBlock Next BCQ iDFace Max (IDBLOCKNEXT/BQC/IDMAX) x Impressora Térmica Print iD",
       "revisao": {
         "status": "aprovado",
         "em": null
@@ -789,13 +804,15 @@
     },
     {
       "id": 53,
-      "tipo": "prazo",
-      "pergunta": "Qual o prazo de reposição do Controlador iDAccess Pro - BP/M - Biometria (IDAPRO/BP/M)?",
-      "resposta_esperada": "None dias.",
+      "tipo": "comparacao_preco",
+      "pergunta": "O Catraca iDBlock Next BQC (IDBLOCKNEXT/BQC) é mais caro que o Impressora Térmica Print iD - Licença WIFI?",
+      "resposta_esperada": "Sim: Catraca iDBlock Next BQC (IDBLOCKNEXT/BQC) custa R$ 3510,00 e Impressora Térmica Print iD - Licença WIFI custa R$ 171,46.",
       "gabarito_bruto": {
-        "dias": null
+        "preco_a": "3510.00",
+        "preco_b": "171.46",
+        "mais_caro": "Catraca iDBlock Next BQC (IDBLOCKNEXT/BQC)"
       },
-      "produto": "Controlador iDAccess Pro - BP/M - Biometria (IDAPRO/BP/M)",
+      "produto": "Catraca iDBlock Next BQC (IDBLOCKNEXT/BQC) x Impressora Térmica Print iD - Licença WIFI",
       "revisao": {
         "status": "aprovado",
         "em": null
@@ -803,13 +820,15 @@
     },
     {
       "id": 54,
-      "tipo": "prazo",
-      "pergunta": "Qual o prazo de reposição do Controlador iDAccess Pro Prox - BP/M - Biometria + Proximidade MIFARE?",
-      "resposta_esperada": "None dias.",
+      "tipo": "comparacao_preco",
+      "pergunta": "O Catraca iDBlock Next Facial Inox - Prox 125 kHz é mais caro que o Impressora Térmica Print iD Touch?",
+      "resposta_esperada": "Sim: Catraca iDBlock Next Facial Inox - Prox 125 kHz custa R$ 4056,02 e Impressora Térmica Print iD Touch custa R$ 504,94.",
       "gabarito_bruto": {
-        "dias": null
+        "preco_a": "4056.02",
+        "preco_b": "504.94",
+        "mais_caro": "Catraca iDBlock Next Facial Inox - Prox 125 kHz"
       },
-      "produto": "Controlador iDAccess Pro Prox - BP/M - Biometria + Proximidade MIFARE",
+      "produto": "Catraca iDBlock Next Facial Inox - Prox 125 kHz x Impressora Térmica Print iD Touch",
       "revisao": {
         "status": "aprovado",
         "em": null
@@ -817,13 +836,15 @@
     },
     {
       "id": 55,
-      "tipo": "prazo",
-      "pergunta": "Qual o prazo de reposição do Controlador iDAccess Pro Prox - P/A - Proximidade 125 kHz ASK?",
-      "resposta_esperada": "None dias.",
+      "tipo": "comparacao_preco",
+      "pergunta": "O Catraca iDBlock Next Facial Pintada - Prox 125 kHz é mais caro que o Leitor Biométrico iDBio (IDBIO)?",
+      "resposta_esperada": "Sim: Catraca iDBlock Next Facial Pintada - Prox 125 kHz custa R$ 3510,00 e Leitor Biométrico iDBio (IDBIO) custa R$ 322,31.",
       "gabarito_bruto": {
-        "dias": null
+        "preco_a": "3510.00",
+        "preco_b": "322.31",
+        "mais_caro": "Catraca iDBlock Next Facial Pintada - Prox 125 kHz"
       },
-      "produto": "Controlador iDAccess Pro Prox - P/A - Proximidade 125 kHz ASK",
+      "produto": "Catraca iDBlock Next Facial Pintada - Prox 125 kHz x Leitor Biométrico iDBio (IDBIO)",
       "revisao": {
         "status": "aprovado",
         "em": null
@@ -831,13 +852,15 @@
     },
     {
       "id": 56,
-      "tipo": "prazo",
-      "pergunta": "Qual o prazo de reposição do Controlador iDAccess Pro Prox - P/M - Proximidade MIFARE (IDAPRO/P/M)?",
-      "resposta_esperada": "None dias.",
+      "tipo": "comparacao_preco",
+      "pergunta": "O Catraca iDBlock Next Inox + Prox - Prox 125 kHz é mais caro que o Leitor QR Code 2D (LEITOR/2D/USB / WIE)?",
+      "resposta_esperada": "Sim: Catraca iDBlock Next Inox + Prox - Prox 125 kHz custa R$ 2256,02 e Leitor QR Code 2D (LEITOR/2D/USB / WIE) custa R$ 650,12.",
       "gabarito_bruto": {
-        "dias": null
+        "preco_a": "2256.02",
+        "preco_b": "650.12",
+        "mais_caro": "Catraca iDBlock Next Inox + Prox - Prox 125 kHz"
       },
-      "produto": "Controlador iDAccess Pro Prox - P/M - Proximidade MIFARE (IDAPRO/P/M)",
+      "produto": "Catraca iDBlock Next Inox + Prox - Prox 125 kHz x Leitor QR Code 2D (LEITOR/2D/USB / WIE)",
       "revisao": {
         "status": "aprovado",
         "em": null
@@ -845,198 +868,6 @@
     },
     {
       "id": 57,
-      "tipo": "comparacao_preco",
-      "pergunta": "O Cataraca IdDBlock PcD (IDBLOCK/PNE) é mais caro que o Controlador iDFlex PRO IP65 -AC/BP/M - Prox 13.56 MHz MIFARE + Bio + TCP/IP?",
-      "resposta_esperada": "Sim: Cataraca IdDBlock PcD (IDBLOCK/PNE) custa R$ 2880,00 e Controlador iDFlex PRO IP65 -AC/BP/M - Prox 13.56 MHz MIFARE + Bio + TCP/IP custa R$ 1103,76.",
-      "gabarito_bruto": {
-        "preco_a": "2880.00",
-        "preco_b": "1103.76",
-        "mais_caro": "Cataraca IdDBlock PcD (IDBLOCK/PNE)"
-      },
-      "produto": "Cataraca IdDBlock PcD (IDBLOCK/PNE) x Controlador iDFlex PRO IP65 -AC/BP/M - Prox 13.56 MHz MIFARE + Bio + TCP/IP",
-      "revisao": {
-        "status": "aprovado",
-        "em": null
-      }
-    },
-    {
-      "id": 58,
-      "tipo": "comparacao_preco",
-      "pergunta": "O Catraca iDBlock Facial (IDBLOCK/F) é mais caro que o Controlador iDTouch - ASK / MIF (IDTOUCH/ASK / MIF)?",
-      "resposta_esperada": "Sim: Catraca iDBlock Facial (IDBLOCK/F) custa R$ 3811,50 e Controlador iDTouch - ASK / MIF (IDTOUCH/ASK / MIF) custa R$ 332,20.",
-      "gabarito_bruto": {
-        "preco_a": "3811.50",
-        "preco_b": "332.20",
-        "mais_caro": "Catraca iDBlock Facial (IDBLOCK/F)"
-      },
-      "produto": "Catraca iDBlock Facial (IDBLOCK/F) x Controlador iDTouch - ASK / MIF (IDTOUCH/ASK / MIF)",
-      "revisao": {
-        "status": "aprovado",
-        "em": null
-      }
-    },
-    {
-      "id": 59,
-      "tipo": "comparacao_preco",
-      "pergunta": "O Catraca iDBlock Facial Inox - Prox 125 kHz (IDBLOCK/IN/2FP/A) é mais caro que o Fechadura Digital Biométrica iDLock Bio (IDLOCK/BIO)?",
-      "resposta_esperada": "Sim: Catraca iDBlock Facial Inox - Prox 125 kHz (IDBLOCK/IN/2FP/A) custa R$ 5204,54 e Fechadura Digital Biométrica iDLock Bio (IDLOCK/BIO) custa R$ 556,61.",
-      "gabarito_bruto": {
-        "preco_a": "5204.54",
-        "preco_b": "556.61",
-        "mais_caro": "Catraca iDBlock Facial Inox - Prox 125 kHz (IDBLOCK/IN/2FP/A)"
-      },
-      "produto": "Catraca iDBlock Facial Inox - Prox 125 kHz (IDBLOCK/IN/2FP/A) x Fechadura Digital Biométrica iDLock Bio (IDLOCK/BIO)",
-      "revisao": {
-        "status": "aprovado",
-        "em": null
-      }
-    },
-    {
-      "id": 60,
-      "tipo": "comparacao_preco",
-      "pergunta": "O Catraca iDBlock Facial Mini (IDBLOCK/F/MIN) é mais caro que o Fechadura Digital por Senha iDLock (IDLOCK)?",
-      "resposta_esperada": "Sim: Catraca iDBlock Facial Mini (IDBLOCK/F/MIN) custa R$ 3915,00 e Fechadura Digital por Senha iDLock (IDLOCK) custa R$ 377,06.",
-      "gabarito_bruto": {
-        "preco_a": "3915.00",
-        "preco_b": "377.06",
-        "mais_caro": "Catraca iDBlock Facial Mini (IDBLOCK/F/MIN)"
-      },
-      "produto": "Catraca iDBlock Facial Mini (IDBLOCK/F/MIN) x Fechadura Digital por Senha iDLock (IDLOCK)",
-      "revisao": {
-        "status": "aprovado",
-        "em": null
-      }
-    },
-    {
-      "id": 61,
-      "tipo": "comparacao_preco",
-      "pergunta": "O Catraca iDBlock Facial PcD - Prox 125 kHz (IDBLOCK/PNE) é mais caro que o Fonte 12V 2A (FONTE12V/2A)?",
-      "resposta_esperada": "Sim: Catraca iDBlock Facial PcD - Prox 125 kHz (IDBLOCK/PNE) custa R$ 3555,00 e Fonte 12V 2A (FONTE12V/2A) custa R$ 50,01.",
-      "gabarito_bruto": {
-        "preco_a": "3555.00",
-        "preco_b": "50.01",
-        "mais_caro": "Catraca iDBlock Facial PcD - Prox 125 kHz (IDBLOCK/PNE)"
-      },
-      "produto": "Catraca iDBlock Facial PcD - Prox 125 kHz (IDBLOCK/PNE) x Fonte 12V 2A (FONTE12V/2A)",
-      "revisao": {
-        "status": "aprovado",
-        "em": null
-      }
-    },
-    {
-      "id": 62,
-      "tipo": "comparacao_preco",
-      "pergunta": "O Catraca iDBlock Facial PcD iDFace Max é mais caro que o Fonte Carregador iDPower?",
-      "resposta_esperada": "Sim: Catraca iDBlock Facial PcD iDFace Max custa R$ 3645,00 e Fonte Carregador iDPower custa R$ 135,00.",
-      "gabarito_bruto": {
-        "preco_a": "3645.00",
-        "preco_b": "135.00",
-        "mais_caro": "Catraca iDBlock Facial PcD iDFace Max"
-      },
-      "produto": "Catraca iDBlock Facial PcD iDFace Max x Fonte Carregador iDPower",
-      "revisao": {
-        "status": "aprovado",
-        "em": null
-      }
-    },
-    {
-      "id": 63,
-      "tipo": "comparacao_preco",
-      "pergunta": "O Catraca iDBlock Facial iDFace Max (IDBLOCK/F/IDMAX) é mais caro que o IDBell?",
-      "resposta_esperada": "Sim: Catraca iDBlock Facial iDFace Max (IDBLOCK/F/IDMAX) custa R$ 4320,00 e IDBell custa R$ 225,00.",
-      "gabarito_bruto": {
-        "preco_a": "4320.00",
-        "preco_b": "225.00",
-        "mais_caro": "Catraca iDBlock Facial iDFace Max (IDBLOCK/F/IDMAX)"
-      },
-      "produto": "Catraca iDBlock Facial iDFace Max (IDBLOCK/F/IDMAX) x IDBell",
-      "revisao": {
-        "status": "aprovado",
-        "em": null
-      }
-    },
-    {
-      "id": 64,
-      "tipo": "comparacao_preco",
-      "pergunta": "O Catraca iDBlock Inox Balcão - Prox 125 kHz (IDBLOCK/BAL/IN/BP/A) é mais caro que o Impressora Térmica Print iD?",
-      "resposta_esperada": "Sim: Catraca iDBlock Inox Balcão - Prox 125 kHz (IDBLOCK/BAL/IN/BP/A) custa R$ 13377,01 e Impressora Térmica Print iD custa R$ 451,91.",
-      "gabarito_bruto": {
-        "preco_a": "13377.01",
-        "preco_b": "451.91",
-        "mais_caro": "Catraca iDBlock Inox Balcão - Prox 125 kHz (IDBLOCK/BAL/IN/BP/A)"
-      },
-      "produto": "Catraca iDBlock Inox Balcão - Prox 125 kHz (IDBLOCK/BAL/IN/BP/A) x Impressora Térmica Print iD",
-      "revisao": {
-        "status": "aprovado",
-        "em": null
-      }
-    },
-    {
-      "id": 65,
-      "tipo": "comparacao_preco",
-      "pergunta": "O Catraca iDBlock Next BCQ iDFace Max (IDBLOCKNEXT/BQC/IDMAX) é mais caro que o Impressora Térmica Print iD - Licença WIFI?",
-      "resposta_esperada": "Sim: Catraca iDBlock Next BCQ iDFace Max (IDBLOCKNEXT/BQC/IDMAX) custa R$ 4186,80 e Impressora Térmica Print iD - Licença WIFI custa R$ 171,46.",
-      "gabarito_bruto": {
-        "preco_a": "4186.80",
-        "preco_b": "171.46",
-        "mais_caro": "Catraca iDBlock Next BCQ iDFace Max (IDBLOCKNEXT/BQC/IDMAX)"
-      },
-      "produto": "Catraca iDBlock Next BCQ iDFace Max (IDBLOCKNEXT/BQC/IDMAX) x Impressora Térmica Print iD - Licença WIFI",
-      "revisao": {
-        "status": "aprovado",
-        "em": null
-      }
-    },
-    {
-      "id": 66,
-      "tipo": "comparacao_preco",
-      "pergunta": "O Catraca iDBlock Next BQC (IDBLOCKNEXT/BQC) é mais caro que o Impressora Térmica Print iD Touch?",
-      "resposta_esperada": "Sim: Catraca iDBlock Next BQC (IDBLOCKNEXT/BQC) custa R$ 3510,00 e Impressora Térmica Print iD Touch custa R$ 504,94.",
-      "gabarito_bruto": {
-        "preco_a": "3510.00",
-        "preco_b": "504.94",
-        "mais_caro": "Catraca iDBlock Next BQC (IDBLOCKNEXT/BQC)"
-      },
-      "produto": "Catraca iDBlock Next BQC (IDBLOCKNEXT/BQC) x Impressora Térmica Print iD Touch",
-      "revisao": {
-        "status": "aprovado",
-        "em": null
-      }
-    },
-    {
-      "id": 67,
-      "tipo": "comparacao_preco",
-      "pergunta": "O Catraca iDBlock Next Facial Inox - Prox 125 kHz é mais caro que o Leitor Biométrico iDBio (IDBIO)?",
-      "resposta_esperada": "Sim: Catraca iDBlock Next Facial Inox - Prox 125 kHz custa R$ 4056,02 e Leitor Biométrico iDBio (IDBIO) custa R$ 322,31.",
-      "gabarito_bruto": {
-        "preco_a": "4056.02",
-        "preco_b": "322.31",
-        "mais_caro": "Catraca iDBlock Next Facial Inox - Prox 125 kHz"
-      },
-      "produto": "Catraca iDBlock Next Facial Inox - Prox 125 kHz x Leitor Biométrico iDBio (IDBIO)",
-      "revisao": {
-        "status": "aprovado",
-        "em": null
-      }
-    },
-    {
-      "id": 68,
-      "tipo": "comparacao_preco",
-      "pergunta": "O Catraca iDBlock Next Facial Pintada - Prox 125 kHz é mais caro que o Leitor QR Code 2D (LEITOR/2D/USB / WIE)?",
-      "resposta_esperada": "Sim: Catraca iDBlock Next Facial Pintada - Prox 125 kHz custa R$ 3510,00 e Leitor QR Code 2D (LEITOR/2D/USB / WIE) custa R$ 650,12.",
-      "gabarito_bruto": {
-        "preco_a": "3510.00",
-        "preco_b": "650.12",
-        "mais_caro": "Catraca iDBlock Next Facial Pintada - Prox 125 kHz"
-      },
-      "produto": "Catraca iDBlock Next Facial Pintada - Prox 125 kHz x Leitor QR Code 2D (LEITOR/2D/USB / WIE)",
-      "revisao": {
-        "status": "aprovado",
-        "em": null
-      }
-    },
-    {
-      "id": 69,
       "tipo": "categoria",
       "pergunta": "Quais produtos vocês têm na categoria Acessórios de Segurança?",
       "resposta_esperada": "2 produto(s): Cartão de Proximidade - 125 kHz Clamshell (RFID/CARD/125/CLA), Cartão de Proximidade - MIFARE 13.56 MHz Clamshell / ISO (RFID/CARD/MIF/CLA).",
@@ -1054,7 +885,7 @@
       }
     },
     {
-      "id": 70,
+      "id": 58,
       "tipo": "categoria",
       "pergunta": "Quais produtos vocês têm na categoria Automação?",
       "resposta_esperada": "2 produto(s): Leitor Biométrico iDBio (IDBIO), SAT Fiscal SAT iD (IDSAT).",
@@ -1072,7 +903,7 @@
       }
     },
     {
-      "id": 71,
+      "id": 59,
       "tipo": "categoria",
       "pergunta": "Quais produtos vocês têm na categoria Automação Comercial?",
       "resposta_esperada": "3 produto(s): Impressora Térmica Print iD, Impressora Térmica Print iD - Licença WIFI, Impressora Térmica Print iD Touch.",
@@ -1091,7 +922,7 @@
       }
     },
     {
-      "id": 72,
+      "id": 60,
       "tipo": "categoria",
       "pergunta": "Quais produtos vocês têm na categoria Controle de Acesso?",
       "resposta_esperada": "67 produto(s): Botoeira Inox (BOT/INOX), Cataraca IdDBlock (IDBLOCK), Cataraca IdDBlock PcD (IDBLOCK/PNE), Catraca iDBlock Facial (IDBLOCK/F), Catraca iDBlock Facial Inox - Prox 125 kHz (IDBLOCK/IN/2FP/A), Catraca iDBlock Facial Mini (IDBLOCK/F/MIN), Catraca iDBlock Facial PcD - Prox 125 kHz (IDBLOCK/PNE), Catraca iDBlock Facial PcD iDFace Max, Catraca iDBlock Facial iDFace Max (IDBLOCK/F/IDMAX), Catraca iDBlock Inox Balcão - Prox 125 kHz (IDBLOCK/BAL/IN/BP/A), Catraca iDBlock Next BCQ iDFace Max (IDBLOCKNEXT/BQC/IDMAX), Catraca iDBlock Next BQC (IDBLOCKNEXT/BQC), Catraca iDBlock Next Facial Inox - Prox 125 kHz, Catraca iDBlock Next Facial Pintada - Prox 125 kHz, Catraca iDBlock Next Inox + Prox - Prox 125 kHz, Catraca iDBlock Next iDFace Max (IDBLOCKNEXT/IDMAX), Catraca iDBlock PcD Facial (IDBLOCK/PNE/IN/2FP/A), Chaveiro de Proximidade - MIFARE (RFID/CHAV/125 / MIF), Chaveiro de Proximidade - aproximação 125 kHz (RFID/CHAV/125 / MIF), Controlador UHF iDUHF (IDUHF), Controlador UHF iDUHF Lite (IDUHF/LITE), Controlador de Acesso iDFace - FP/A - Proximidade 125 kHz ASK (IDFACE/FP/A), Controlador de Acesso iDFace - FP/M - Proximidade MIFARE (IDFACE/FP/M), Controlador de Acesso iDFace Max - FP/A - Proximidade 125 kHz ASK, Controlador de Acesso iDFace Max - FP/A - Proximidade 125 kHz ASK (IDFACE/MAX/FP/A), Controlador de Acesso iDFace Max - FP/M - Proximidade MIFARE, Controlador de Acesso iDFace Max - FP/M - Proximidade MIFARE (IDFACE/MAX/FP/M), Controlador iDAccess Biométrico - BIO _ Apenas Biometria, Controlador iDAccess Biométrico - BP/ASK + Proximidade 125 kHz + Biometria, Controlador iDAccess Biométrico - BP/MIF - Proximidade 13.56 MHz MIFARE + Biometria (IDA/BP/MIF), Controlador iDAccess Nano - BP/M - Biometria (IDANANO/BIO), Controlador iDAccess Nano Prox - BP/A - Biometria + Proximidade 125 kHz ASK (IDANANO/BP/A), Controlador iDAccess Nano Prox - BP/M - Biometria + Proximidade MIFARE (IDANANO/BP/M), Controlador iDAccess Nano Prox - P/A - Proximidade 125 kHz ASK, Controlador iDAccess Nano Prox - P/M - Proximidade 13.56 MHz MIFARE, Controlador iDAccess Pro - BP/A - Biometria + Proximidade 125 kHz ASK (IDAPRO/BP/A), Controlador iDAccess Pro - BP/M - Biometria (IDAPRO/BP/M), Controlador iDAccess Pro Prox - BP/M - Biometria + Proximidade MIFARE, Controlador iDAccess Pro Prox - P/A - Proximidade 125 kHz ASK, Controlador iDAccess Pro Prox - P/M - Proximidade MIFARE (IDAPRO/P/M), Controlador iDFit 4X2 Bio - BP/ASK - Proximidade 125 kHz + Biometria, Controlador iDFit 4X2 Bio - Modelo Apenas Biometria, Controlador iDFlex Lite / Pro - BP/A - Prox 125 kHz + Bio + TCP/IP, Controlador iDFlex Lite / Pro - BP/M - Prox 13.56 MHz MIFARE + Bio + TCP/IP, Controlador iDFlex PRO IP65 - AC/BP/A - Prox 125 kHz + Bio + TCP/IP, Controlador iDFlex PRO IP65 -AC/BP/M - Prox 13.56 MHz MIFARE + Bio + TCP/IP, Controlador iDTouch - ASK / MIF (IDTOUCH/ASK / MIF), Fechadura Digital Biométrica iDLock Bio (IDLOCK/BIO), Fechadura Digital por Senha iDLock (IDLOCK), Fonte Carregador iDPower, IDBell, Leitor QR Code 2D (LEITOR/2D/USB / WIE), Leitor iDProx Compact - C/ASK (IDP/C/ASK), Leitor iDProx Compact - C/MIF (IDP/C/MIF), Leitor iDProx Slim - C/MIF (IDP/C/MIF), Leitor iDProx USB - ASK 125kHz (IDPROX/USB/A), Leitor iDProx USB - MIFARE, Licenças de Upgrade iDFace - 15K, Licenças de Upgrade iDFace - 30K, Placa Controladora iDBox (IDBOX), Suporte, TAG-UHF-ABS, Tag Veicular UHF (RFID/TAG/UHF), Tag-UHF-PET, Torniquete, Torniquete Facial, Upgrade iDFace Max 100k Faces - 100K (LICADFACE/100K).",
@@ -1174,7 +1005,7 @@
       }
     },
     {
-      "id": 73,
+      "id": 61,
       "tipo": "categoria",
       "pergunta": "Quais produtos vocês têm na categoria Geral?",
       "resposta_esperada": "2 produto(s): Cataraca IdDBlock BQC, Fonte 12V 2A (FONTE12V/2A).",
@@ -1192,7 +1023,7 @@
       }
     },
     {
-      "id": 74,
+      "id": 62,
       "tipo": "categoria",
       "pergunta": "Quais produtos vocês têm na categoria Recursos Humanos / Ponto?",
       "resposta_esperada": "3 produto(s): Controlador iDFace - PT/FP/A - Prox 125 kHz ASK, REP iDClass, REP iDClass Facial - FP/ASK.",
@@ -1211,7 +1042,7 @@
       }
     },
     {
-      "id": 75,
+      "id": 63,
       "tipo": "categoria",
       "pergunta": "Quais produtos vocês têm na categoria Redes?",
       "resposta_esperada": "1 produto(s): Roteador iDConnect 4G / Wi-Fi.",
@@ -1228,7 +1059,7 @@
       }
     },
     {
-      "id": 76,
+      "id": 64,
       "tipo": "categoria",
       "pergunta": "Quais produtos vocês têm na categoria Software?",
       "resposta_esperada": "9 produto(s): Software de Apuração de Ponto RHiD - 1 a 10, Software de Apuração de Ponto RHiD - 11 a 50, Software de Apuração de Ponto RHiD - 51 a 200, Software iDSecure Cloud, Software iDSecure Cloud - Equipamento Adicional, Software iDSecure Cloud - Usuário Adicional, Software iDSecure Enterprise (IDSECURE-ENT), Software iDSecure Terminal Adicional (IDSECURE-ENT), Upgrade iDFace Max 50k Faces - 50K (LICADFACE/50K).",
@@ -1253,21 +1084,7 @@
       }
     },
     {
-      "id": 77,
-      "tipo": "preco",
-      "pergunta": "Quanto custa o Chaveiro de Proximidade - MIFARE (RFID/CHAV/125 / MIF)?",
-      "resposta_esperada": "R$ 3,56",
-      "gabarito_bruto": {
-        "preco": "3.56"
-      },
-      "produto": "Chaveiro de Proximidade - MIFARE (RFID/CHAV/125 / MIF)",
-      "revisao": {
-        "status": "aprovado",
-        "em": null
-      }
-    },
-    {
-      "id": 78,
+      "id": 65,
       "tipo": "preco",
       "pergunta": "Quanto custa o Chaveiro de Proximidade - aproximação 125 kHz (RFID/CHAV/125 / MIF)?",
       "resposta_esperada": "R$ 1,84",
@@ -1281,7 +1098,7 @@
       }
     },
     {
-      "id": 79,
+      "id": 66,
       "tipo": "preco",
       "pergunta": "Quanto custa o Controlador UHF iDUHF (IDUHF)?",
       "resposta_esperada": "R$ 2885,87",
@@ -1295,7 +1112,7 @@
       }
     },
     {
-      "id": 80,
+      "id": 67,
       "tipo": "preco",
       "pergunta": "Quanto custa o Controlador UHF iDUHF Lite (IDUHF/LITE)?",
       "resposta_esperada": "R$ 2795,87",
@@ -1303,6 +1120,188 @@
         "preco": "2795.87"
       },
       "produto": "Controlador UHF iDUHF Lite (IDUHF/LITE)",
+      "revisao": {
+        "status": "aprovado",
+        "em": null
+      }
+    },
+    {
+      "id": 68,
+      "tipo": "preco",
+      "pergunta": "Quanto custa o Controlador de Acesso iDFace - FP/A - Proximidade 125 kHz ASK (IDFACE/FP/A)?",
+      "resposta_esperada": "R$ 1387,76",
+      "gabarito_bruto": {
+        "preco": "1387.76"
+      },
+      "produto": "Controlador de Acesso iDFace - FP/A - Proximidade 125 kHz ASK (IDFACE/FP/A)",
+      "revisao": {
+        "status": "aprovado",
+        "em": null
+      }
+    },
+    {
+      "id": 69,
+      "tipo": "preco",
+      "pergunta": "Quanto custa o Controlador de Acesso iDFace - FP/M - Proximidade MIFARE (IDFACE/FP/M)?",
+      "resposta_esperada": "R$ 1718,86",
+      "gabarito_bruto": {
+        "preco": "1718.86"
+      },
+      "produto": "Controlador de Acesso iDFace - FP/M - Proximidade MIFARE (IDFACE/FP/M)",
+      "revisao": {
+        "status": "aprovado",
+        "em": null
+      }
+    },
+    {
+      "id": 70,
+      "tipo": "preco",
+      "pergunta": "Quanto custa o Controlador de Acesso iDFace Max - FP/A - Proximidade 125 kHz ASK?",
+      "resposta_esperada": "R$ 1855,55",
+      "gabarito_bruto": {
+        "preco": "1855.55"
+      },
+      "produto": "Controlador de Acesso iDFace Max - FP/A - Proximidade 125 kHz ASK",
+      "revisao": {
+        "status": "aprovado",
+        "em": null
+      }
+    },
+    {
+      "id": 71,
+      "tipo": "preco",
+      "pergunta": "Quanto custa o Controlador de Acesso iDFace Max - FP/A - Proximidade 125 kHz ASK (IDFACE/MAX/FP/A)?",
+      "resposta_esperada": "R$ 1220,67",
+      "gabarito_bruto": {
+        "preco": "1220.67"
+      },
+      "produto": "Controlador de Acesso iDFace Max - FP/A - Proximidade 125 kHz ASK (IDFACE/MAX/FP/A)",
+      "revisao": {
+        "status": "aprovado",
+        "em": null
+      }
+    },
+    {
+      "id": 72,
+      "tipo": "preco",
+      "pergunta": "Quanto custa o Controlador de Acesso iDFace Max - FP/M - Proximidade MIFARE?",
+      "resposta_esperada": "R$ 2186,65",
+      "gabarito_bruto": {
+        "preco": "2186.65"
+      },
+      "produto": "Controlador de Acesso iDFace Max - FP/M - Proximidade MIFARE",
+      "revisao": {
+        "status": "aprovado",
+        "em": null
+      }
+    },
+    {
+      "id": 73,
+      "tipo": "preco",
+      "pergunta": "Quanto custa o Controlador de Acesso iDFace Max - FP/M - Proximidade MIFARE (IDFACE/MAX/FP/M)?",
+      "resposta_esperada": "R$ 1364,44",
+      "gabarito_bruto": {
+        "preco": "1364.44"
+      },
+      "produto": "Controlador de Acesso iDFace Max - FP/M - Proximidade MIFARE (IDFACE/MAX/FP/M)",
+      "revisao": {
+        "status": "aprovado",
+        "em": null
+      }
+    },
+    {
+      "id": 74,
+      "tipo": "preco",
+      "pergunta": "Quanto custa o Controlador iDAccess Biométrico - BIO _ Apenas Biometria?",
+      "resposta_esperada": "R$ 1124,14",
+      "gabarito_bruto": {
+        "preco": "1124.14"
+      },
+      "produto": "Controlador iDAccess Biométrico - BIO _ Apenas Biometria",
+      "revisao": {
+        "status": "aprovado",
+        "em": null
+      }
+    },
+    {
+      "id": 75,
+      "tipo": "preco",
+      "pergunta": "Quanto custa o Controlador iDAccess Biométrico - BP/ASK + Proximidade 125 kHz + Biometria?",
+      "resposta_esperada": "R$ 1145,57",
+      "gabarito_bruto": {
+        "preco": "1145.57"
+      },
+      "produto": "Controlador iDAccess Biométrico - BP/ASK + Proximidade 125 kHz + Biometria",
+      "revisao": {
+        "status": "aprovado",
+        "em": null
+      }
+    },
+    {
+      "id": 76,
+      "tipo": "preco",
+      "pergunta": "Quanto custa o Controlador iDAccess Biométrico - BP/MIF - Proximidade 13.56 MHz MIFARE + Biometria (IDA/BP/MIF)?",
+      "resposta_esperada": "R$ 1351,44",
+      "gabarito_bruto": {
+        "preco": "1351.44"
+      },
+      "produto": "Controlador iDAccess Biométrico - BP/MIF - Proximidade 13.56 MHz MIFARE + Biometria (IDA/BP/MIF)",
+      "revisao": {
+        "status": "aprovado",
+        "em": null
+      }
+    },
+    {
+      "id": 77,
+      "tipo": "preco",
+      "pergunta": "Quanto custa o Controlador iDAccess Nano - BP/M - Biometria (IDANANO/BIO)?",
+      "resposta_esperada": "R$ 1086,76",
+      "gabarito_bruto": {
+        "preco": "1086.76"
+      },
+      "produto": "Controlador iDAccess Nano - BP/M - Biometria (IDANANO/BIO)",
+      "revisao": {
+        "status": "aprovado",
+        "em": null
+      }
+    },
+    {
+      "id": 78,
+      "tipo": "preco",
+      "pergunta": "Quanto custa o Controlador iDAccess Nano Prox - BP/A - Biometria + Proximidade 125 kHz ASK (IDANANO/BP/A)?",
+      "resposta_esperada": "R$ 857,43",
+      "gabarito_bruto": {
+        "preco": "857.43"
+      },
+      "produto": "Controlador iDAccess Nano Prox - BP/A - Biometria + Proximidade 125 kHz ASK (IDANANO/BP/A)",
+      "revisao": {
+        "status": "aprovado",
+        "em": null
+      }
+    },
+    {
+      "id": 79,
+      "tipo": "preco",
+      "pergunta": "Quanto custa o Controlador iDAccess Nano Prox - BP/M - Biometria + Proximidade MIFARE (IDANANO/BP/M)?",
+      "resposta_esperada": "R$ 1086,76",
+      "gabarito_bruto": {
+        "preco": "1086.76"
+      },
+      "produto": "Controlador iDAccess Nano Prox - BP/M - Biometria + Proximidade MIFARE (IDANANO/BP/M)",
+      "revisao": {
+        "status": "aprovado",
+        "em": null
+      }
+    },
+    {
+      "id": 80,
+      "tipo": "preco",
+      "pergunta": "Quanto custa o Controlador iDAccess Nano Prox - P/A - Proximidade 125 kHz ASK?",
+      "resposta_esperada": "R$ 747,86",
+      "gabarito_bruto": {
+        "preco": "747.86"
+      },
+      "produto": "Controlador iDAccess Nano Prox - P/A - Proximidade 125 kHz ASK",
       "revisao": {
         "status": "aprovado",
         "em": null

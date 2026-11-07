@@ -40,14 +40,15 @@ from app.db.models import Produto, ProdutoEstoque  # noqa: E402
 
 SAIDA_PADRAO = BASE_DIR / "dataset.json"
 # 80 perguntas: a divisão cobre os quatro recursos estruturados do R12
-# (preço, estoque consolidado, estoque por CD, prazo) mais duas formas que
-# exigem o LLM compor a resposta (comparação e listagem por categoria).
+# (preço, estoque consolidado, estoque por CD) mais duas formas que
+# exigem o LLM compor a resposta (comparação e listagem por categoria). Prazo de
+# reposição (`dias_alerta_estoque`) fica de fora: só alimenta o alerta do agente
+# de estoque ao administrador e não é consultado pelo chat nem pelo RAG.
 TOTAL_ALVO = 80
 COTAS = {
     "preco": 20,
     "estoque_total": 12,
     "estoque_cd": 12,
-    "prazo": 12,
     "comparacao_preco": 12,
     "categoria": 12,
 }
@@ -126,19 +127,6 @@ def _specs_estoque_cd(ordenados: list[dict], estoques: dict[int, dict[str, int]]
     return specs
 
 
-def _specs_prazo(ordenados: list[dict]) -> list[Especificacao]:
-    return [
-        (
-            "prazo",
-            f"Qual o prazo de reposição do {p['nome']}?",
-            f"{p['dias_alerta_estoque']} dias.",
-            {"dias": p["dias_alerta_estoque"]},
-            p["nome"],
-        )
-        for p in _girar(ordenados, COTAS["prazo"], 31)
-    ]
-
-
 def _specs_comparacao(ordenados: list[dict]) -> list[Especificacao]:
     """Exige o LLM trazer dois produtos e comparar, não só repetir um campo. O
     gabarito continua exato, porque sai de dois números."""
@@ -202,13 +190,14 @@ def montar(produtos: list[dict], estoques: dict[int, dict[str, int]]) -> list[di
     e cada cota consome a lista em rodízio. Rodar duas vezes dá o mesmo
     conjunto."""
     ordenados = sorted(produtos, key=lambda p: p["nome"])
-    specs: list[Especificacao] = [_spec_preco(p) for p in _girar(ordenados, COTAS["preco"], 0)]
+    # Produto sem preço (zero ou nulo) não tem gabarito de preço nem de comparação.
+    com_preco = [p for p in ordenados if p["preco"] and p["preco"] > 0]
+    specs: list[Especificacao] = [_spec_preco(p) for p in _girar(com_preco, COTAS["preco"], 0)]
     specs += _specs_estoque_total(ordenados, estoques)
     specs += _specs_estoque_cd(ordenados, estoques)
-    specs += _specs_prazo(ordenados)
-    specs += _specs_comparacao(ordenados)
+    specs += _specs_comparacao(com_preco)
     specs += _specs_categoria(ordenados)
-    _completar_com_preco(ordenados, specs)
+    _completar_com_preco(com_preco, specs)
     return [caso(i, spec) for i, spec in enumerate(specs, start=1)]
 
 
@@ -219,7 +208,7 @@ def envelope(casos: list[dict], total_produtos: int) -> dict:
     return {
         "descricao": (
             "Conjunto de banco da Estratégia A (Fase 10): perguntas de preço, "
-            "estoque, prazo, comparação e categoria montadas a partir das "
+            "estoque, comparação e categoria montadas a partir das "
             "linhas de `produtos`/`produto_estoque`."
         ),
         "observacao": (
