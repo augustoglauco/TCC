@@ -16,6 +16,9 @@ from app.services.ai_usage import registrar_uso_ia
 
 logger = logging.getLogger(__name__)
 
+# Marca o início do texto extraído por OCR anexado à mensagem (`api/chat.py`).
+MARCADOR_TEXTO_OCR = "[Texto extraído da imagem]:"
+
 
 class ToneResult(BaseModel):
     escalate: bool
@@ -282,6 +285,16 @@ async def analyze_tone(
     llm_client: LLMClient,
     external_client: Any,
 ) -> ToneResult:
+    # O texto do OCR não é fala do cliente: um comprovante em caixa alta
+    # disparava a heurística de maiúsculas e escalava a conversa (2026-11-07).
+    message = message.split(MARCADOR_TEXTO_OCR, 1)[0].strip()
+    if not message:
+        return ToneResult(
+            escalate=False,
+            motivo=None,
+            confidence=0.0,
+            provider_efetivo=DEFAULT_TONE_MONITOR_PROVIDER,
+        )
     sinal = _match_heuristic_signal(message)
     if sinal is not None:
         return ToneResult(

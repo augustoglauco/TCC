@@ -73,7 +73,7 @@ from app.router.sales_catalog import (
     texto_parece_conteudo_de_comprovante,
 )
 from app.router.scheduling import SchedulingConfig
-from app.router.tone_monitor import criar_escalonamento
+from app.router.tone_monitor import MARCADOR_TEXTO_OCR, criar_escalonamento
 from app.services.atendimento_service import escalar_para_humano
 from app.services.chat_closure_service import fechar_conversa
 from app.stt.whisper_client import SttClient, SttIndisponivelError
@@ -581,8 +581,8 @@ def _anexar_texto_ocr(effective_message: str | None, ocr_text: str | None) -> st
     if not ocr_text:
         return effective_message
     if effective_message:
-        return f"{effective_message}\n\n[Texto extraído da imagem]:\n{ocr_text}"
-    return f"[Texto extraído da imagem]:\n{ocr_text}"
+        return f"{effective_message}\n\n{MARCADOR_TEXTO_OCR}\n{ocr_text}"
+    return f"{MARCADOR_TEXTO_OCR}\n{ocr_text}"
 
 
 def _processar_ocr_documento(

@@ -5,6 +5,7 @@ import pytest
 
 from app.router.llm_client import LLMResponse
 from app.router.tone_monitor import (
+    MARCADOR_TEXTO_OCR,
     analyze_tone,
     criar_escalonamento,
     ja_escalada,
@@ -191,6 +192,40 @@ async def test_heuristica_frase_longa_em_caixa_alta_ainda_escala_como_urgencia()
     )
     assert resultado.escalate is True
     assert resultado.motivo == "urgencia"
+    assert llm.prompts == []
+
+
+@pytest.mark.asyncio
+async def test_texto_de_ocr_em_caixa_alta_nao_escala_como_urgencia():
+    # Comprovante é quase todo em maiúsculas; só a fala do cliente conta.
+    llm = _FakeLLMClient(
+        LLMResponse(
+            text='{"escalar": false, "motivo": null, "confianca": 0.1}', total_duration_ms=5.0
+        )
+    )
+    ocr = "COMPROVANTE DE TRANSFERENCIA PIX\nORIGEM PAGADOR NOME AUGUSTO SILVEIRA"
+    resultado = await analyze_tone(
+        message=f"Segue o comprovante do pagamento\n\n{MARCADOR_TEXTO_OCR}\n{ocr}",
+        recent_messages=[],
+        strategy_provider="heuristica_llm",
+        llm_client=llm,
+        external_client=None,
+    )
+    assert resultado.escalate is False
+    assert all("COMPROVANTE DE TRANSFERENCIA" not in p for p in llm.prompts)
+
+
+@pytest.mark.asyncio
+async def test_mensagem_so_com_texto_de_ocr_e_neutra_sem_chamar_llm():
+    llm = _FakeLLMClient()
+    resultado = await analyze_tone(
+        message=f"{MARCADOR_TEXTO_OCR}\nCOMPROVANTE DE TRANSFERENCIA PIX AUGUSTO SILVEIRA",
+        recent_messages=[],
+        strategy_provider="heuristica_llm",
+        llm_client=llm,
+        external_client=None,
+    )
+    assert resultado.escalate is False
     assert llm.prompts == []
 
 

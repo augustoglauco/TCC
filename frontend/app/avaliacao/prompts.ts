@@ -211,7 +211,7 @@ export const MECANICA: BlocoMecanica[] = [
   {
     titulo: "6. Monitor de tom (urgência e insatisfação)",
     paragrafos: [
-      "Roda em paralelo à classificação, em toda mensagem de cliente ou visitante (se habilitado); mensagens de Admin não passam pelo monitor. A heurística SEMPRE vem primeiro, em qualquer provedor; só se ela não achar sinal é que o provedor configurado (`TONE_MONITOR_PROVIDER`) é consultado.",
+      "Roda em paralelo à classificação, em toda mensagem de cliente ou visitante (se habilitado); mensagens de Admin não passam pelo monitor. Só a fala do cliente é analisada: o texto de OCR anexado a uma imagem é cortado antes (um comprovante em caixa alta escalava a conversa por urgência). A heurística SEMPRE vem primeiro, em qualquer provedor; só se ela não achar sinal é que o provedor configurado (`TONE_MONITOR_PROVIDER`) é consultado.",
     ],
     passos: [
       {

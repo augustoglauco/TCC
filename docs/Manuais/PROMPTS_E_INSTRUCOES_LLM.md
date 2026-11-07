@@ -350,7 +350,7 @@ da lista acima foram mencionados; caso contrário deixe "listar_tudo": false."""
 ### 5. `backend/src/app/router/tone_monitor.py`
 **Caminho:** [`backend/src/app/router/tone_monitor.py`](file:///home/augusto/Projetos/TCC/backend/src/app/router/tone_monitor.py#L91-L101)
 
-Prompt de avaliação de tom emocional para suporte ao transbordo de atendimento para operador humano. **Desde 2026-11-02 o prompt diz que data, hora, telefone, "sim"/"não" e pedidos de agendamento/compra não são urgência** (com o contexto real, o prompt antigo escalava 6 de 8 vezes `amanha as 15h , 21-970886900`; o novo, 0 de 8, e as reclamações reais seguem 8 de 8). Só é enviado quando a heurística de palavras-chave/estrutura não decidiu e a mensagem não é uma confirmação curta ("sim", "ok", "pode confirmar"…; `_e_confirmacao_curta`, 2026-11-02), que não passa pelo LLM de tom.
+Prompt de avaliação de tom emocional para suporte ao transbordo de atendimento para operador humano. **Desde 2026-11-07 o monitor (heurística e prompt) só vê a fala do cliente: o bloco "[Texto extraído da imagem]:" anexado pelo OCR é cortado antes, porque um comprovante em caixa alta disparava a heurística de maiúsculas e escalava a conversa.** **Desde 2026-11-02 o prompt diz que data, hora, telefone, "sim"/"não" e pedidos de agendamento/compra não são urgência** (com o contexto real, o prompt antigo escalava 6 de 8 vezes `amanha as 15h , 21-970886900`; o novo, 0 de 8, e as reclamações reais seguem 8 de 8). Só é enviado quando a heurística de palavras-chave/estrutura não decidiu e a mensagem não é uma confirmação curta ("sim", "ok", "pode confirmar"…; `_e_confirmacao_curta`, 2026-11-02), que não passa pelo LLM de tom.
 
 ```python
 # Line 91: Prompt do Monitor de Tom
