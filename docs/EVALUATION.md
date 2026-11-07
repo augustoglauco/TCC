@@ -1247,7 +1247,7 @@ ou do benchmark. Por isso foi **descartado do pool em 2026-10-24** (o dono decid
 pares com Bonferroni 0,025) está em `eval/model_benchmark/README.md`, seção "Critério dos
 candidatos externos", escrito **antes** da primeira medição.
 
-Resumo: `openai/gpt-5.6-luna` e `google/gemini-3.1-flash-lite`, de outras famílias que o juiz
+Resumo: `openai/gpt-6-luna` e `google/gemini-3.1-flash-lite`, de outras famílias que o juiz
 (`claude-haiku-5.5`), para ele não favorecer o próprio gerador; o Sonnet ficou de fora por custo
 (~US$ 10 por mil respostas) e por ser da família do juiz. Preços e `custo_por_mil_respostas_usd`
 medem só o gerador. O externo roda sem seed, e isso é dito no relatório. O harness já suporta o

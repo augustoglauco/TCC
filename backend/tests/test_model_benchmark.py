@@ -394,9 +394,9 @@ def test_consolidar_metricas_de_modelo_local_nao_tem_custo():
 
 def test_externos_ficam_fora_da_rodada_padrao_e_so_entram_por_id():
     padrao = {c["id"] for c in bench.carregar_candidatos(None)}
-    externo = bench.carregar_candidatos(["gpt-56-luna"])[0]
+    externo = bench.carregar_candidatos(["gpt-6-luna"])[0]
 
-    assert "gpt-56-luna" not in padrao
+    assert "gpt-6-luna" not in padrao
     assert externo["tipo"] == "externo"
     assert bench._e_externo(externo)
     assert externo["preco_1k_entrada"] > 0

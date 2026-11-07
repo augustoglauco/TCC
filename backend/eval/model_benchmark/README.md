@@ -239,7 +239,7 @@ triagem, tudo abaixo vale antes da primeira medição; decidido depois, seria es
 
 - **Quem entra:** modelos de outras famílias que o juiz (`EXTERNAL_MODEL_NAME`,
   `claude-haiku-5.5`), para o juiz não favorecer o próprio gerador — `validar_externo` recusa o
-  próprio juiz. Candidatos: `openai/gpt-5.6-luna` e `google/gemini-3.1-flash-lite`. O Sonnet
+  próprio juiz. Candidatos: `openai/gpt-6-luna` e `google/gemini-3.1-flash-lite`. O Sonnet
   ficou de fora (US$ ~10 por mil respostas, caro para um serviço aberto, e da família do juiz).
 - **Preço:** o de `modelos.json`, a conferir na página do modelo no OpenRouter antes de rodar
   (`preco_conferido_em`). O custo medido é só o do gerador (`custo_por_mil_respostas_usd`); as
@@ -264,10 +264,10 @@ triagem, tudo abaixo vale antes da primeira medição; decidido depois, seria es
 Uso (nada disso roda sozinho; os comandos gastam crédito do OpenRouter):
 
 ```bash
-.venv/bin/python eval/model_benchmark/run_benchmark.py --listar --modelos gpt-56-luna
-.venv/bin/python eval/model_benchmark/run_benchmark.py --modelos gpt-56-luna,gemini-31-flash-lite \
+.venv/bin/python eval/model_benchmark/run_benchmark.py --listar --modelos gpt-6-luna
+.venv/bin/python eval/model_benchmark/run_benchmark.py --modelos gpt-6-luna,gemini-31-flash-lite \
   --amostra 30 --etapas roteador,rag      # triagem
-.venv/bin/python eval/model_benchmark/run_benchmark.py --modelos gpt-56-luna   # rodada completa
+.venv/bin/python eval/model_benchmark/run_benchmark.py --modelos gpt-6-luna   # rodada completa
 ```
 
 Os `results/<id>.json` dos externos seguem o mesmo envelope e a API pública os lista junto

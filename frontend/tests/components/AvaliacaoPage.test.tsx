@@ -317,9 +317,9 @@ describe("AvaliacaoPage — modelo externo no comparativo", () => {
       modelos: [
         ...DADOS_COMPLETOS.modelos,
         {
-          modelo: "GPT-5.6 Luna (externo)",
+          modelo: "GPT-6 Luna (externo)",
           gerado_em: "2026-11-10T10:00:00Z",
-          config: { tipo: "externo", openrouter: "openai/gpt-5.6-luna" },
+          config: { tipo: "externo", openrouter: "openai/gpt-6-luna" },
           metricas: {
             latencia_p95_s: 6.5,
             rag_nota_media: 4.3,
@@ -333,7 +333,7 @@ describe("AvaliacaoPage — modelo externo no comparativo", () => {
     render(<AvaliacaoPage />);
     await screen.findByText("Comparativo de modelos");
 
-    expect(screen.getAllByText(/GPT-5.6 Luna \(externo\)/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/GPT-6 Luna \(externo\)/).length).toBeGreaterThan(0);
     expect(screen.getByText("US$ 1.17")).toBeInTheDocument();
     expect(screen.getAllByText("—").length).toBeGreaterThan(0);
   });

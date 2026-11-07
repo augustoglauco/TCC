@@ -77,13 +77,13 @@
   "_nota_externos": "Candidatos externos (via OpenRouter), de outras famílias que o juiz (claude-haiku-5.5), para o juiz não favorecer o próprio gerador. NÃO entram na rodada padrão (custam por token): só rodam com `--modelos <id>`. Preços em USD por 1.000 tokens, conferidos na página do modelo no OpenRouter antes da rodada (campo `preco_conferido_em` vazio = ainda não conferido). Critério de comparação registrado em README.md antes de qualquer medição.",
   "externos": [
     {
-      "id": "gpt-56-luna",
-      "rotulo": "GPT-5.6 Luna (externo)",
-      "openrouter": "openai/gpt-5.6-luna",
+      "id": "gpt-6-luna",
+      "rotulo": "GPT-6 Luna (externo)",
+      "openrouter": "openai/gpt-6-luna",
       "familia": "openai",
-      "preco_1k_entrada": 0.0002,
-      "preco_1k_saida": 0.0012,
-      "preco_conferido_em": ""
+      "preco_1k_entrada": 0.0001,
+      "preco_1k_saida": 0.0005,
+      "preco_conferido_em": "2026-11-07"
     },
     {
       "id": "gemini-31-flash-lite",
@@ -92,7 +92,7 @@
       "familia": "google",
       "preco_1k_entrada": 0.00025,
       "preco_1k_saida": 0.0015,
-      "preco_conferido_em": ""
+      "preco_conferido_em": "2026-11-07"
     }
   ]
 }
