@@ -19,6 +19,7 @@ import {
 } from "recharts";
 import { Modal } from "@/components/ui/Modal";
 import { DETALHES } from "./detalhes";
+import { GLOSSARIO } from "./glossario";
 import { GRUPOS_PROMPTS, MECANICA, type TabelaSimples } from "./prompts";
 import { TRAJETORIA } from "./trajetoria";
 import { fetchResultadosAvaliacao, Proporcao, ResultadosAvaliacao } from "@/lib/api/avaliacao";
@@ -1001,25 +1002,55 @@ function AbaPrompts() {
   );
 }
 
-/** Botão do cabeçalho: abre o modal com a mecânica do roteador (regras, LLM local, Jev) e todos os prompts por função. */
+function AbaGlossario() {
+  return (
+    <div className="space-y-6">
+      <p className="rounded-lg bg-violet-50 p-3 text-xs text-violet-900">
+        Termos estatísticos e técnicos usados nesta página, explicados sem pressupor conhecimento
+        prévio.
+      </p>
+      {GLOSSARIO.map((g) => (
+        <section key={g.titulo}>
+          <h4 className="mb-1 text-base font-semibold text-gray-900">{g.titulo}</h4>
+          <p className="mb-3 text-gray-600">{g.intro}</p>
+          <dl className="space-y-2">
+            {g.termos.map((t) => (
+              <div key={t.termo} className="rounded-lg border border-gray-100 bg-gray-50 p-2.5">
+                <dt className="font-medium text-gray-900">
+                  <TextoRico texto={t.termo} />
+                </dt>
+                <dd className="text-gray-700">
+                  <TextoRico texto={t.definicao} />
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ))}
+    </div>
+  );
+}
+
+/** Botão do cabeçalho: abre o modal com a mecânica do roteador (regras, LLM local, Jev), os prompts por função e o glossário. */
 function PromptsEMecanica() {
   const [aberto, setAberto] = useState(false);
-  const [aba, setAba] = useState<"mecanica" | "prompts">("mecanica");
+  const [aba, setAba] = useState<"mecanica" | "prompts" | "glossario">("mecanica");
   const abas = [
     { id: "mecanica", rotulo: "Mecânica do roteador" },
     { id: "prompts", rotulo: "Prompts por função" },
+    { id: "glossario", rotulo: "Glossário" },
   ] as const;
   return (
     <>
       <button type="button" onClick={() => setAberto(true)} className={BOTAO_CABECALHO}>
         <span className={BOTAO_CABECALHO_ICONE}>+</span>
-        Prompts e mecânica do roteador
+        Prompts, mecânica e glossário
       </button>
       <Modal
         open={aberto}
         onOpenChange={setAberto}
-        title="Prompts e mecânica do roteador"
-        description="Como uma mensagem é classificada (regras, LLM local, TypeSafe Jev) e cada prompt enviado a um modelo, por função"
+        title="Prompts, mecânica e glossário"
+        description="Como uma mensagem é classificada (regras, LLM local, TypeSafe Jev), cada prompt enviado a um modelo e o significado dos termos estatísticos e técnicos"
         size="3xl"
       >
         <div className="text-sm leading-relaxed text-gray-700">
@@ -1041,7 +1072,9 @@ function PromptsEMecanica() {
               </button>
             ))}
           </div>
-          {aba === "mecanica" ? <AbaMecanica /> : <AbaPrompts />}
+          {aba === "mecanica" && <AbaMecanica />}
+          {aba === "prompts" && <AbaPrompts />}
+          {aba === "glossario" && <AbaGlossario />}
         </div>
       </Modal>
     </>
@@ -1053,11 +1086,7 @@ function TrajetoriaCompleta() {
   const [aberto, setAberto] = useState(false);
   return (
     <>
-      <button
-        type="button"
-        onClick={() => setAberto(true)}
-        className={BOTAO_CABECALHO}
-      >
+      <button type="button" onClick={() => setAberto(true)} className={BOTAO_CABECALHO}>
         <span className={BOTAO_CABECALHO_ICONE}>+</span>
         Trajetória completa do experimento
       </button>

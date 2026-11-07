@@ -383,11 +383,11 @@ describe("AvaliacaoPage — trajetória completa", () => {
     expect(modal).toHaveTextContent("dois erros que viraram correção");
   });
 
-  it("abre o modal de prompts e mecânica do roteador com as duas abas", async () => {
+  it("abre o modal de prompts, mecânica e glossário com as três abas", async () => {
     vi.spyOn(avaliacaoApi, "fetchResultadosAvaliacao").mockResolvedValue(DADOS_COMPLETOS);
     render(<AvaliacaoPage />);
     await userEvent.click(
-      await screen.findByRole("button", { name: /Prompts e mecânica do roteador/ }),
+      await screen.findByRole("button", { name: /Prompts, mecânica e glossário/ }),
     );
     const modal = await screen.findByRole("dialog");
     expect(modal).toHaveTextContent("Os três provedores do classificador de intenção");
@@ -395,6 +395,10 @@ describe("AvaliacaoPage — trajetória completa", () => {
     await userEvent.click(screen.getByRole("tab", { name: "Prompts por função" }));
     expect(modal).toHaveTextContent("Classificador de intenção (LLM local)");
     expect(modal).toHaveTextContent("Juiz de resistência a prompt injection");
+    await userEvent.click(screen.getByRole("tab", { name: "Glossário" }));
+    expect(modal).toHaveTextContent("McNemar (exato)");
+    expect(modal).toHaveTextContent("Wilcoxon pareado");
+    expect(modal).toHaveTextContent("Correção de Bonferroni");
   });
 });
 
