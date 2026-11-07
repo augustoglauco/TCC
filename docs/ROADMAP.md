@@ -2415,6 +2415,10 @@ revisar editando JSON na mão é o cenário de 12 h que ela existe para evitar.
       glossário”), com os termos estatísticos (McNemar, Wilcoxon, Bonferroni,
       IC de Wilson, p-valor…), métricas (Recall@5, MRR, nDCG, p95), RAG e
       infraestrutura que a banca pode não conhecer (`app/avaliacao/glossario.ts`).
+- [ ] Rodada com modelos externos (2026-11-07): critério registrado e harness
+      prontos (`--modelos gpt-56-luna,gemini-31-flash-lite`, `--amostra 30`,
+      `modelos.json` → `externos`); falta rodar a triagem, a rodada completa dos
+      sobreviventes, `consolidar.py` e levar o resultado à `/avaliacao`.
 - [x] Arquivo de download separado do ingerido (2026-10-31, migração `0028`): campo
       opcional `download_file` no upload (`rag_documents.download_path`); o card do
       chat e `GET /api/rag/documents/{id}/download` entregam o PDF original em vez

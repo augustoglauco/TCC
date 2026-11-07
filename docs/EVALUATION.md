@@ -1240,6 +1240,19 @@ ou do benchmark. Por isso foi **descartado do pool em 2026-10-24** (o dono decid
   métrica; trate esses números como indício, não como medida.
 - Não houve avaliação de RAG nem de injeção de prompt nesta fase.
 
+## Candidatos externos (critério registrado em 2026-11-07, ainda sem medição)
+
+**Pergunta:** o que se ganha, e quanto custa, ao usar um modelo externo barato em vez do
+`gemma4:12b` local? O critério completo (quem entra, triagem de 30 casos, corte, análise de 2
+pares com Bonferroni 0,025) está em `eval/model_benchmark/README.md`, seção "Critério dos
+candidatos externos", escrito **antes** da primeira medição.
+
+Resumo: `openai/gpt-5.6-luna` e `google/gemini-3.1-flash-lite`, de outras famílias que o juiz
+(`claude-haiku-5.5`), para ele não favorecer o próprio gerador; o Sonnet ficou de fora por custo
+(~US$ 10 por mil respostas) e por ser da família do juiz. Preços e `custo_por_mil_respostas_usd`
+medem só o gerador. O externo roda sem seed, e isso é dito no relatório. O harness já suporta o
+candidato externo (`--modelos <id>`, `--amostra N`); nenhuma rodada foi executada.
+
 ## Página pública de resultados
 
 `/avaliacao` (sem login) mostra gráficos das avaliações acima, alimentados
