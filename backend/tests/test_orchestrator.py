@@ -1961,6 +1961,29 @@ def test_formatar_dados_catalogo_vendas_sem_desconto_omite_percentual():
     assert "desconto" not in texto.split("\n", 2)[2]
 
 
+def test_formatar_dados_catalogo_vendas_sem_cotacao_traz_o_preco_unitario():
+    # Sem quantidade não há cotação; sem esta linha o modelo inventava o preço.
+    dados = DadosCatalogoVendas(
+        produto_nome="Botoeira Inox", preco=Decimal("42.45"), estoque_total=20
+    )
+
+    texto = _formatar_dados_catalogo_vendas(dados)
+
+    assert "- Preço unitário: R$ 42.45" in texto
+
+
+def test_formatar_dados_catalogo_vendas_com_cotacao_nao_repete_o_preco_unitario():
+    dados = DadosCatalogoVendas(
+        produto_nome="Gerador Diesel GD-15",
+        preco=Decimal("24900.00"),
+        estoque_total=8,
+        cotacao=(Decimal("24900.00"), Decimal("0"), Decimal("49800.00")),
+        quantidade=2,
+    )
+
+    assert "Preço unitário" not in _formatar_dados_catalogo_vendas(dados)
+
+
 def test_formatar_dados_catalogo_vendas_lista_estoque_por_cd():
     # Correção de 2026-09-29: "quanto tem no CD-SP?"/"estoque por centro de
     # distribuição?" respondia com o total somado, porque o bloco do prompt

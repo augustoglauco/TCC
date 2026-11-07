@@ -524,6 +524,12 @@ def _formatar_dados_catalogo_vendas(dados: DadosCatalogoVendas) -> str:
         linhas.append(f"- Peso: {dados.peso_kg} kg")
     linhas.append(f"- Estoque disponível: {dados.estoque_total} unidade(s)")
     linhas.extend(_linhas_estoque_por_cd(dados))
+    # Achado de 2026-11-07 (conjunto de banco, `eval/rag_banco/`): sem quantidade
+    # não há cotação, o bloco ficava sem preço e, numa pergunta simples de preço
+    # ("Quanto custa a Botoeira Inox?"), o modelo inventava o valor (R$ 45,00 em
+    # vez de R$ 42,45). Com cotação, o valor já está na linha de cotação.
+    if dados.cotacao is None and dados.preco is not None:
+        linhas.append(f"- Preço unitário: R$ {dados.preco}")
     linhas.extend(_linhas_cotacao(dados))
     if dados.compativel is not None:
         compat_texto = "sim" if dados.compativel else "não"
