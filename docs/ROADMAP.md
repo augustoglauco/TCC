@@ -2419,6 +2419,26 @@ revisar editando JSON na mão é o cenário de 12 h que ela existe para evitar.
       prontos (`--modelos gpt-6-luna,deepseek-v41-flash`, `--amostra 30`,
       `modelos.json` → `externos`); falta rodar a triagem, a rodada completa dos
       sobreviventes, `consolidar.py` e levar o resultado à `/avaliacao`.
+      **Pendente, em ordem** (nada disso foi executado; o dono mandou não iniciar
+      os testes):
+      1. Triagem: `cd backend && .venv/bin/python eval/model_benchmark/run_benchmark.py
+         --modelos gpt-6-luna,deepseek-v41-flash --amostra 30 --etapas roteador,rag`
+         (gasta crédito OpenRouter; saída em `results/triagem/`, que a `/avaliacao`
+         não lê). Precisa de `OPENROUTER_API_KEY` e do aval do dono.
+      2. Conferir na saída da triagem, antes da rodada completa: (a) a OpenRouter
+         aceita `openai` e `deepinfra/fp8/priority` em `provider.order` com
+         `allow_fallbacks:false` (se der 404/erro de provedor, ajustar o slug em
+         `modelos.json`); (b) `reasoning.enabled:false` foi respeitado (tokens de
+         saída por resposta próximos de ~216 do gemma e ~615 do Haiku, não milhares);
+         (c) custo medido por 1000 respostas abaixo do teto de US$ 2.
+      3. Rodada completa só dos sobreviventes (sem outra carga na GPU, que mede o
+         gemma4:12b local de referência), depois `consolidar.py` e commit dos
+         `results/*.json` para a `/avaliacao` mostrar o comparativo.
+      4. Atualizar `docs/EVALUATION.md` ("Candidatos externos…, ainda sem medição")
+         e marcar este item.
+      Riscos já conhecidos: preço da DeepInfra é promocional (cheio dobra o custo,
+      ainda sob o teto); DeepSeek medido em FP8; o juiz (`claude-haiku-5.5`) não
+      pode ser candidato; Bonferroni com 2 pares externos → p<0,025.
 - [x] Arquivo de download separado do ingerido (2026-10-31, migração `0028`): campo
       opcional `download_file` no upload (`rag_documents.download_path`); o card do
       chat e `GET /api/rag/documents/{id}/download` entregam o PDF original em vez
