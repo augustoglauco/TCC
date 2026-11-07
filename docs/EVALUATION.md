@@ -91,6 +91,8 @@ Cobertura por pasta (texto útil × imagem válida): 27 têm documento e imagem,
   prazo são inventados de forma determinística (hash do nome da pasta) com
   autorização do dono; 8 produtos têm estoque zero de propósito, para haver
   resposta negativa em "está disponível?".
+  *(Registro de 2026-10-17. Desde a nova ingestão de 2026-11-07 o catálogo tem 89
+  produtos com preços reais; ver `backend/eval/rag_banco/README.md`.)*
 
 ### Precedência de gabarito entre documento e banco
 

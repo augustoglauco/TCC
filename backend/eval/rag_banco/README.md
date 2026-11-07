@@ -44,9 +44,14 @@ A cota de `categoria` fecha em 8 porque só existem 8 categorias com produtos; o
 completado com perguntas de preço sobre produtos que ainda não entraram, para
 o conjunto ter exatamente 80 itens.
 
-## Dados inventados
+## Origem dos dados
 
-Preço, estoque e prazo são fictícios, autorizados pelo dono em 2026-10-17, e
-gerados por `backend/scripts/popular_produtos_corpus.py` de forma
-**determinística** (hash do nome, não `random`): rodar de novo dá o mesmo
-catálogo, então um conjunto gerado antes continua válido.
+Desde a nova ingestão (2026-11-07) os **preços são reais**, do catálogo de 89
+produtos cadastrado pelo dono. O catálogo anterior (47 produtos, 2026-10-17)
+usava preço, estoque e prazo inventados de forma determinística por
+`backend/scripts/popular_produtos_corpus.py`; esse conjunto ficou velho e foi
+regenerado. O estoque e o prazo são os que estão no banco hoje.
+
+Como o gabarito sai das linhas de `produtos`/`produto_estoque`, **qualquer
+mudança no catálogo exige rodar o gerador de novo**: `gabarito_bruto` existe
+para o caso velho ser detectável.
