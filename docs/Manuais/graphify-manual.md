@@ -50,37 +50,37 @@ o comando com o id ou o caminho relativo.
 
 ---
 
-## 🔁 3. Atualização: hook desligado neste ambiente
+## 🔁 3. Atualização: hook ligado neste ambiente
 
 O `graphify hook install` instala `.git/hooks/post-commit` e
 `.git/hooks/post-checkout`, que rebuildam o grafo em background a cada commit
 e a cada troca de branch.
 
-**Esses hooks estão desativados aqui** (decisão de 2026-10-14): eles sujavam a
-árvore de trabalho logo depois de cada commit, o que gerava commits de
-*rebuild* em sequência e confundia o `git status` no meio de uma tarefa. O
-rebuild passou a ser explícito — `graphify update .`, item 9 do checklist de
-`docs/CONVENTIONS.md`.
+**Esses hooks estão ligados aqui desde 2026-11-07.** De 2026-10-14 a
+2026-11-07 estiveram desligados por `export GRAPHIFY_SKIP_HOOK=1` no
+`~/.bashrc`: sujavam a árvore de trabalho logo depois de cada commit, o que
+gerava commits de *rebuild* em sequência. Esse motivo acabou quando o
+`graphify-out/` virou gitignored (2026-10-28), e a variável foi removida.
 
 O único opt-out que os hooks leem é a variável de ambiente, conferida nos dois
 arquivos (`post-commit:27`, `post-checkout:47`):
 
 ```bash
-export GRAPHIFY_SKIP_HOOK=1
+export GRAPHIFY_SKIP_HOOK=1     # desliga; remova a linha para religar
 ```
 
-Ela está no `~/.bashrc` da máquina de desenvolvimento. Três consequências que
-valem saber:
+Três consequências que valem saber:
 
 - **O escopo é o shell, não o repositório.** Não há arquivo de configuração nem
-  `git config` equivalente, e o projeto não usa `direnv`; logo, a variável vale
-  para todos os repositórios daquele usuário que tenham hooks do graphify.
-- **Sessão já aberta não pega a variável** — `~/.bashrc` é lido na
-  inicialização do shell. Para garantir numa sessão antiga, prefixe o comando:
-  `GRAPHIFY_SKIP_HOOK=1 git commit ...`.
-- **Para desligar só neste repositório**, em vez da variável: tire o bit de
-  execução dos dois hooks (`chmod -x .git/hooks/post-commit
-  .git/hooks/post-checkout`) e remova o export do `~/.bashrc`. Um
+  `git config` equivalente; a variável vale para todos os repositórios do
+  usuário que tenham hooks do graphify.
+- **Sessão já aberta não perde a variável** — `~/.bashrc` é lido na
+  inicialização do shell. Num shell antigo, rode `unset GRAPHIFY_SKIP_HOOK`.
+- **O hook do Repowise divide o mesmo arquivo** (`.git/hooks/post-commit`,
+  depois do bloco do graphify): com a variável definida, o `exit 0` do graphify
+  impede o do Repowise de rodar também.
+- **Para desligar só neste repositório**, tire o bit de execução dos dois hooks
+  (`chmod -x .git/hooks/post-commit .git/hooks/post-checkout`). Um
   `graphify hook install` restaura os hooks.
 
 ---

@@ -148,7 +148,7 @@ MVP e Evolução Futura" e "Riscos e Limitações".
 ## Graphify (opcional)
 
 Mapa macro do código, **não versionado** (`graphify-out/` é gitignored desde
-2026-10-28; o hook `post-commit` só o reconstrói em shell sem `GRAPHIFY_SKIP_HOOK=1`; neste, `graphify update .` à mão). Fonte única para código: o
+2026-10-28; o hook `post-commit` o reconstrói local; `GRAPHIFY_SKIP_HOOK=1` o desliga — ver `docs/CONVENTIONS.md`, item 9). Fonte única para código: o
 Repowise. Só use `graphify query|explain|path` para visão macro; nunca antes de
 `grep`/`Read`. Regras completas: `docs/CONVENTIONS.md`, "Ordem de uso das
 ferramentas de grafo de código". O instalador regenera este bloco — reduza de novo.

@@ -264,8 +264,8 @@ alterados do frontend; gate de deriva de docs (`--since HEAD`: só a deriva pela
 responde) e só se há `.md` alterado ou arquivo apagado/renomeado. GitNexus e Graphify são ferramentas de
 consulta: o script não os executa e um índice defasado não bloqueia nada. `--dry-run` mostra o plano, `--full-backend` força a suíte inteira
 e `--e2e` inclui o smoke do Playwright (fora do padrão: só ao mexer em
-fluxo de chat/widget). O grafo (graphify) não é reconstruído por commit
-neste shell (item 9): `graphify update .` é opcional e só para o mapa macro. A suíte
+fluxo de chat/widget). O hook `post-commit` reconstrói o grafo (item 9);
+`graphify update .` à mão só se o hook não rodou. A suíte
 completa e o Playwright ficam para mudança transversal (`config.py`,
 `db/models.py`, contrato de API) ou antes de entregar uma fase.
 
@@ -289,16 +289,18 @@ completa e o Playwright ficam para mudança transversal (`config.py`,
 8. Nenhum documento novo fora da lista do `CLAUDE.md` (resumos, cópias de
    spec, guias paralelos): atualize o documento que já cobre o assunto.
 9. O knowledge graph (`graphify-out/`) é reconstruído pelo hook
-   `post-commit` do graphify **só em shells sem `GRAPHIFY_SKIP_HOOK=1`**. Na
-   máquina de desenvolvimento essa variável está no `~/.bashrc` desde
-   2026-10-14 (`docs/Manuais/graphify-manual.md`), e o hook sai com `exit 0`
-   logo no início: o último rebuild automático foi em 2026-10-18 (verificado
-   em 2026-11-07, `~/.cache/graphify-rebuild.log`). Os commits de 2026-10-17
-   que o reconstruíram vieram de shells sem a variável (outras ferramentas),
-   o que explica reconstruir em 1 de 4 — não há debounce por tempo. Neste
-   shell, rode `graphify update .` à mão quando quiser o mapa atual. Como o
-   bloco do `repowise` está no mesmo arquivo, depois do `exit 0`, o
-   `post-commit` do Repowise também não dispara: use `repowise update`. O
+   `post-commit` do graphify **só em shells sem `GRAPHIFY_SKIP_HOOK=1`**. Essa
+   variável esteve no `~/.bashrc` de 2026-10-14 a 2026-11-07 e foi **removida**
+   em 2026-11-07 (o motivo, árvore suja a cada commit, acabou quando o
+   `graphify-out/` virou gitignored): vale para shells novos; um shell já aberto
+   precisa de `unset GRAPHIFY_SKIP_HOOK`. Enquanto a variável valia, o hook saía
+   com `exit 0` logo no início e o bloco do `repowise`, no mesmo arquivo, depois
+   dele, também não disparava (último rebuild automático: 2026-10-18; os
+   commits de 2026-10-17 que o reconstruíram vieram de shells sem a variável, o
+   que explica 1 de 4 — não há debounce por tempo). Sem a variável os dois
+   hooks rodam; se um deles não disparar, o bit de execução de
+   `.git/hooks/post-commit` pode ter caído (`chmod +x`), e `graphify update .` /
+   `repowise update` seguem valendo à mão. O
    `graphify-out/` **não é mais versionado** (2026-10-28): é regenerável, um
    rebuild por commit gerava diff de milhares de linhas e a árvore ficava
    sempre suja. Fica no `.gitignore`; cada máquina gera o seu.
