@@ -264,8 +264,8 @@ alterados do frontend; gate de deriva de docs (`--since HEAD`: só a deriva pela
 responde) e só se há `.md` alterado ou arquivo apagado/renomeado. GitNexus e Graphify são ferramentas de
 consulta: o script não os executa e um índice defasado não bloqueia nada. `--dry-run` mostra o plano, `--full-backend` força a suíte inteira
 e `--e2e` inclui o smoke do Playwright (fora do padrão: só ao mexer em
-fluxo de chat/widget). **Não rode `graphify update .` à mão antes de
-commitar** (item 9): o hook `post-commit` já reconstrói o grafo. A suíte
+fluxo de chat/widget). O grafo (graphify) não é reconstruído por commit
+neste shell (item 9): `graphify update .` é opcional e só para o mapa macro. A suíte
 completa e o Playwright ficam para mudança transversal (`config.py`,
 `db/models.py`, contrato de API) ou antes de entregar uma fase.
 
@@ -289,11 +289,16 @@ completa e o Playwright ficam para mudança transversal (`config.py`,
 8. Nenhum documento novo fora da lista do `CLAUDE.md` (resumos, cópias de
    spec, guias paralelos): atualize o documento que já cobre o assunto.
 9. O knowledge graph (`graphify-out/`) é reconstruído pelo hook
-   `post-commit` do graphify, que **voltou a funcionar em 2026-10-17**: o bit
-   de execução de `.git/hooks/post-commit` tinha caído (o git o ignorava com
-   um `hint:` e nenhum commit reconstruía o grafo) e foi restaurado com
-   `chmod +x .git/hooks/post-commit`. Se o `hint:` reaparecer, o bit caiu de
-   novo — rode `graphify update .` à mão até refazer o `chmod`. O
+   `post-commit` do graphify **só em shells sem `GRAPHIFY_SKIP_HOOK=1`**. Na
+   máquina de desenvolvimento essa variável está no `~/.bashrc` desde
+   2026-10-14 (`docs/Manuais/graphify-manual.md`), e o hook sai com `exit 0`
+   logo no início: o último rebuild automático foi em 2026-10-18 (verificado
+   em 2026-11-07, `~/.cache/graphify-rebuild.log`). Os commits de 2026-10-17
+   que o reconstruíram vieram de shells sem a variável (outras ferramentas),
+   o que explica reconstruir em 1 de 4 — não há debounce por tempo. Neste
+   shell, rode `graphify update .` à mão quando quiser o mapa atual. Como o
+   bloco do `repowise` está no mesmo arquivo, depois do `exit 0`, o
+   `post-commit` do Repowise também não dispara: use `repowise update`. O
    `graphify-out/` **não é mais versionado** (2026-10-28): é regenerável, um
    rebuild por commit gerava diff de milhares de linhas e a árvore ficava
    sempre suja. Fica no `.gitignore`; cada máquina gera o seu.
@@ -315,6 +320,15 @@ completa e o Playwright ficam para mudança transversal (`config.py`,
     Os `--kind` são necessários: sem eles o detector não checa referência a
     símbolo, que é a classe que pegou o módulo fantasma `app.rag.product_sync`
     em `docs/ARCHITECTURE.md` — ver o achado abaixo.
+
+    **Limite verificado em 2026-11-07:** com o índice atual a classe `symbol`
+    não acusa nada. Os 12 símbolos do baseline (`remover_produto_do_rag`,
+    `sync_produto_no_rag`, `generate_and_persist_chart`...) não existem mais no
+    código e continuam citados em `docs/ROADMAP.md`, e nem eles nem um símbolo
+    fantasma plantado num `.md` de teste (solto ou com prefixo de módulo)
+    aparecem, com ou sem `--baseline`; já `path` pega o arquivo fantasma. Logo o
+    gate cobre caminhos, links, âncoras e comandos, **não** símbolos: ao
+    renomear ou apagar função, procure o nome antigo nos `.md` com `grep`.
 
     **A checagem de símbolo está inerte (achado de 2026-10-17).** Com o
     índice recém-atualizado, `--kind symbol` devolve zero achados, embora
