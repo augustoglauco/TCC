@@ -329,7 +329,7 @@ domínio, o atalho decide e o LLM não é consultado. O 12º erro é um dígito 
 bloco do catálogo ia sem preço e o modelo inventava o valor (R$ 45,00 em vez de R$ 42,45).
 Agora o bloco traz "Preço unitário" quando não há cotação (`_formatar_dados_catalogo_vendas`).
 
-**Decisões sobre o conjunto, tomadas ao ler a primeira rodada (56 de 80 também, mas com falhas do
+**Decisões sobre o conjunto, tomadas ao ler a primeira rodada (55 de 80, com falhas do
 instrumento) e guardada em `results_rodada1_dataset_com_ambiguidade.json`:**
 
 - **Prazo de reposição fora do conjunto** (dono, 2026-11-07): `dias_alerta_estoque`, com 10 dias
