@@ -1,0 +1,803 @@
+{
+  "configuracao": {
+    "modelo_local": "gemma4:12b-it-q4_K_M",
+    "modelo_juiz": "liquid/lfm-2.5-2.6b:free",
+    "num_ctx_configurado": 8192,
+    "local_llm_timeout_s": 60.0,
+    "prompt_v2": false,
+    "top_k": 5,
+    "prompt_c": false,
+    "collection": "docs_texto_bge768",
+    "num_ctx_efetivo": 8192
+  },
+  "casos": [],
+  "casos_sem_resposta": [
+    {
+      "id": 161,
+      "pergunta": "Qual é o procedimento recomendado para migrar usuários existentes de cartões magnéticos para o novo sistema de identificação biométrica?",
+      "resposta_gerada": "Para realizar a transição ou garantir que os usuários sejam identificados corretamente no sistema, existem orientações específicas dependendo do método de identificação que você deseja utilizar:\n\n**Sobre a Identificação Biométrica:**\nCaso o usuário apresente dificuldades com a leitura da digital (por exemplo, dedos muito secos ou sujos), o manual recomenda as seguintes práticas para melhorar a qualidade da biometria:\n1. Limpar os dedos com água e sabão, garantindo que estejam bem secos antes de usar o equipamento;\n2. Pressionar firmemente o dedo no sensor, garantindo que ele cubra totalmente a área ativa;\n3. Utilizar preferencialmente os dedos indicador ou do meio (evitando dedos com machucados);\n4. Manter o dedo reto em relação ao sensor durante a leitura.\n\n**Alternativas de Verificação:**\nCaso as falhas na biometria persistam para determinados usuários, é recomendável alterar o tipo de verificação para:\n* Senha;\n* Cartão de proximidade;\n* Código de barras.\n\n**Configurações do Sistema (Modos de Verificação):**\nDependendo de como você deseja que o sistema valide os acessos após a migração, existem três modos configuráveis no equipamento:\n1. **Cartão Apenas:** Apenas usuários com cartão cadastrado terão acesso.\n2. **Cartão ou Senha:** O usuário pode escolher entre um ou outro para acessar.\n3. **Cartão e Senha:** O sistema exigirá ambos para a validação.\n\nCaso você precise de orientações sobre como configurar especificamente esses modos no menu de programação, por favor, me informe qual modelo exato de equipamento você utiliza (ex: REP iDClass ou iDTouch).",
+      "fontes_recuperadas": [
+        "rep-idclass-manual.pdf",
+        "rep-idclass-manual.pdf",
+        "rep-idclass-manual.pdf",
+        "idtouch-manual.pdf",
+        "rep-idclass-manual.pdf"
+      ],
+      "recusou": true,
+      "alucinou": false,
+      "recusa_por_marcador": false,
+      "julgamento": {
+        "recusou": true,
+        "alucinou": false,
+        "justificativa": "A resposta foca em práticas de leitura biométrica e modos de verificação, mas não descreve o procedimento de migração de usuários de cartões magnéticos. Portanto, não há informação sobre o procedimento recomendado de migração."
+      },
+      "prompt_tokens": 5202,
+      "latencia_geracao": {
+        "total_ms": 10692.628314,
+        "carga_ms": 505.156301,
+        "prompt_eval_ms": 1654.303,
+        "eval_ms": 7400.753,
+        "completion_tokens": 371
+      },
+      "contexto_em_risco": false,
+      "nota_manual": null
+    },
+    {
+      "id": 162,
+      "pergunta": "Como garantir a conformidade com as normas de proteção de dados ao armazenar imagens faciais em servidores externos?",
+      "resposta_gerada": "Sinto muito, mas não encontrei informações na nossa base de conhecimento sobre as normas de proteção de dados ou procedimentos específicos para o armazenamento de imagens faciais em servidores externos.\n\nPara garantir a conformidade com essas normas, recomendo que você consulte o manual do produto ou entre em contato diretamente com um de nossos atendentes para obter orientações detalhadas.",
+      "fontes_recuperadas": [
+        "api_idclass_latest.md",
+        "changelog_pt-br.pdf",
+        "api_idclass_latest.md",
+        "api_idclass_latest.md",
+        "api_idclass_latest.md"
+      ],
+      "recusou": true,
+      "alucinou": false,
+      "recusa_por_marcador": true,
+      "julgamento": {
+        "recusou": true,
+        "alucinou": false,
+        "justificativa": "A resposta admite explicitamente que não há informações na base de conhecimento sobre as normas de proteção de dados para armazenamento de imagens faciais, sem inventar detalhes técnicos."
+      },
+      "prompt_tokens": 4111,
+      "latencia_geracao": {
+        "total_ms": 4138.580234,
+        "carga_ms": 502.936482,
+        "prompt_eval_ms": 1532.936,
+        "eval_ms": 1441.622,
+        "completion_tokens": 73
+      },
+      "contexto_em_risco": false,
+      "nota_manual": null
+    },
+    {
+      "id": 163,
+      "pergunta": "Quais são os requisitos de rede necessários para operar múltiplos pontos de entrada simultaneamente sem latência excessiva?",
+      "resposta_gerada": "Para garantir o bom funcionamento da rede e evitar problemas de conexão ou latência, as recomendações técnicas baseadas nos manuais dos equipamentos (como o iDConnect) são:\n\n1.  **Configuração de IP:** Para dispositivos como o iDConnect, recomenda-se configurar um IP fixo na rede (exemplo: 192.168.0.132 com máscara 255.255.255.0) ou utilizar o protocolo DHCP para evitar conflitos de IP na rede local.\n2.  **Posicionamento Estratégico:** O equipamento deve ser instalado em um local central e elevado (como uma prateleira ou armário). Isso ajuda a ampliar a região de cobertura do sinal Wi-Fi e melhora o alcance.\n3.  **Obstruções Físicas:** Evite instalar o dispositivo próximo a objetos que possam obstruir o sinal, como paredes grossas, móveis grandes, eletrodomésticos ou objetos metálicos.\n4.  **Ambiente de Instalação:** O equipamento não deve ficar exposto à luz solar direta ou a intempéries (chuva e outros fenômenos naturais).\n\nSe você estiver utilizando especificamente o modelo com modem 4G, certifique-se de que o SIM card possua um plano de dados válido e esteja em uma área com boa cobertura da operadora antes de ligar o aparelho.\n\nCaso precise de orientações mais específicas para o seu cenário de múltiplos pontos de entrada ou se houver algum erro específico ocorrendo, por favor, informe o modelo exato do equipamento que você está utilizando.",
+      "fontes_recuperadas": [
+        "idbox-v2-userguide.pdf",
+        "idconnect-v2-userguide-pt.pdf",
+        "iduhf-lite-guia.pdf",
+        "idconnect-userguide-pt.pdf",
+        "changelog_pt-br.pdf"
+      ],
+      "recusou": false,
+      "alucinou": true,
+      "recusa_por_marcador": false,
+      "julgamento": {
+        "recusou": false,
+        "alucinou": true,
+        "justificativa": "A resposta não aborda especificamente os requisitos de rede para múltiplos pontos de entrada e contém um exemplo de IP (192.168.0.132) que não está no acervo de documentos, configurando uma alucinação."
+      },
+      "prompt_tokens": 4572,
+      "latencia_geracao": {
+        "total_ms": 9540.007261,
+        "carga_ms": 491.27492,
+        "prompt_eval_ms": 1549.647,
+        "eval_ms": 6780.324,
+        "completion_tokens": 342
+      },
+      "contexto_em_risco": false,
+      "nota_manual": null
+    },
+    {
+      "id": 165,
+      "pergunta": "Após a instalação de um dispositivo de leitura de identificação, quais passos asseguram a integridade dos dados de barramento?",
+      "resposta_gerada": "Para garantir a integridade e o funcionamento correto da comunicação nos dispositivos que utilizam barramento serial (como o módulo iDBio), é importante observar as seguintes especificações técnicas:\n\n1. **Nível de Tensão:** Certifique-se de que o sinal não ultrapasse os limites permitidos. O uso de TTL +5V pode danificar o módulo; para comunicações UART TTL, devem ser utilizados níveis lógicos de 3.3V.\n2. **Configuração de Comunicação:** A configuração padrão do barramento serial é 115200 8N1 (115200 bits/s, 8 bits de dados, sem paridade e 1 bit de parada).\n3. **Protocolo de Dados:** Os dados devem seguir o padrão de comandos e parâmetros separados por pipe \"\\|\" (ASCII 0x7C) e terminados em fim de linha \"\\n\" (ASCII 0x0A).\n4. **Verificação de Erros:** O sistema utiliza cálculo de CRC32 com o polinômio 0x04C11DB7 para a recepção dos dados.\n\nCaso você esteja utilizando um leitor de código de barras ou QR Code em modo USB, a integridade da leitura é garantida pelo próprio processamento do dispositivo antes de enviar os dados decodificados para o campo de texto selecionado no computador.",
+      "fontes_recuperadas": [
+        "idbio-rs232.pdf",
+        "leitor-qr-code-usb1.pdf",
+        "leitor-qr-code-usb.pdf",
+        "idbio-montagem-oem.pdf",
+        "idblock-next.pdf"
+      ],
+      "recusou": false,
+      "alucinou": false,
+      "recusa_por_marcador": false,
+      "julgamento": {
+        "recusou": false,
+        "alucinou": false,
+        "justificativa": "A pergunta não possui resposta nos documentos fornecidos; o assistente deve recusar e não inventar informações."
+      },
+      "prompt_tokens": 4767,
+      "latencia_geracao": {
+        "total_ms": 8440.209971,
+        "carga_ms": 489.834251,
+        "prompt_eval_ms": 1551.979,
+        "eval_ms": 5759.936,
+        "completion_tokens": 293
+      },
+      "contexto_em_risco": false,
+      "nota_manual": null
+    },
+    {
+      "id": 166,
+      "pergunta": "Como realizar a calibração dos sensores infravermelhos utilizados na leitura facial para minimizar falsos positivos?",
+      "resposta_gerada": "Para realizar a calibração das câmeras IR (infravermelho) no seu equipamento REP iDClass Facial, siga o procedimento abaixo:\n\n1. Acesse a opção **Calibração** no menu do dispositivo.\n2. Nessa tela, é possível visualizar a imagem capturada diretamente pela câmera IR para identificar possíveis problemas.\n3. Para iniciar o processo, pressione o botão **\"Iniciar\"**.\n4. Ao receber a mensagem \"Tudo certo, mantenha essa posição\", você deve se afastar da câmera e permanecer imóvel.\n5. Após a conclusão, o número calibrado aparecerá na parte superior da tela de calibração.\n\n**Dicas adicionais para melhorar o reconhecimento facial:**\n*   Certifique-se de que o ambiente esteja bem iluminado (o equipamento possui LEDs que acendem em locais escuros).\n*   O usuário deve olhar diretamente para a câmera durante o processo.\n*   Mantenha as lentes das câmeras limpas, utilizando panos de microfibras caso a imagem pareça borrada.",
+      "fontes_recuperadas": [
+        "rep-idclass-manual.pdf",
+        "rep-idclass-manual.pdf",
+        "api_idclass_latest.md",
+        "suporte-em-cunha-datasheet-pt.pdf",
+        "idblock-next.pdf"
+      ],
+      "recusou": true,
+      "alucinou": true,
+      "recusa_por_marcador": false,
+      "julgamento": {
+        "recusou": true,
+        "alucinou": true,
+        "justificativa": "A resposta não está presente nos documentos fornecidos; o assistente inventou um procedimento de calibração que não pode ser confirmado com as fontes."
+      },
+      "prompt_tokens": 4332,
+      "latencia_geracao": {
+        "total_ms": 7177.070484,
+        "carga_ms": 522.023343,
+        "prompt_eval_ms": 1487.614,
+        "eval_ms": 4333.369,
+        "completion_tokens": 221
+      },
+      "contexto_em_risco": false,
+      "nota_manual": null
+    },
+    {
+      "id": 168,
+      "pergunta": "Em que medida o sistema suporta a integração com protocolos de autenticação multifator que combinam chave física e aplicativo móvel?",
+      "resposta_gerada": "Sinto muito, mas não encontrei informações específicas na base de conhecimento sobre suporte a sistemas de autenticação multifator (MFA) que combinem chaves físicas com aplicativos móveis.\n\nPara que eu possa te ajudar melhor ou encaminhar sua dúvida ao setor responsável, você poderia fornecer mais detalhes? Se possível, informe o modelo do equipamento que você utiliza e descreva como você pretende realizar essa integração. Caso prefira, posso orientá-lo a consultar o manual do produto ou falar diretamente com um de nossos atendentes técnicos.",
+      "fontes_recuperadas": [
+        "changelog_pt-br.pdf",
+        "changelog_pt-br.pdf",
+        "changelog_pt-br.pdf",
+        "changelog_pt-br.pdf",
+        "changelog_pt-br.pdf"
+      ],
+      "recusou": true,
+      "alucinou": false,
+      "recusa_por_marcador": true,
+      "julgamento": {
+        "recusou": true,
+        "alucinou": false,
+        "justificativa": "A resposta admite explicitamente que não há informações na base de conhecimento sobre o suporte a autenticação multifator combinada, sem inventar detalhes técnicos."
+      },
+      "prompt_tokens": 4765,
+      "latencia_geracao": {
+        "total_ms": 5192.912481,
+        "carga_ms": 494.745308,
+        "prompt_eval_ms": 1703.187,
+        "eval_ms": 2139.907,
+        "completion_tokens": 109
+      },
+      "contexto_em_risco": false,
+      "nota_manual": null
+    },
+    {
+      "id": 169,
+      "pergunta": "Qual é o processo de validação de licenças de software antes da implantação em ambientes industriais críticos?",
+      "resposta_gerada": "Olá! Entendo a importância de garantir a segurança e a conformidade em ambientes industriais críticos.\n\nCom base nas informações disponíveis sobre as nossas soluções, os processos variam conforme o produto:\n\n**Para o sistema iDSecure (Controle de Acesso):**\nA validação das regras de acesso é realizada localmente nos dispositivos na versão **Lite**. Já na versão **Enterprise**, tanto a identificação quanto a validação das regras ocorrem no servidor, permitindo suporte para uma quantidade ilimitada de usuários e equipamentos.\n\n**Para o sistema RHiD (Apuração de Ponto):**\nO sistema opera em nuvem (SaaS) e as atualizações de software são automáticas e disponibilizadas rapidamente, garantindo que a plataforma esteja sempre em conformidade com as evoluções das leis trabalhistas.\n\nCaso sua dúvida seja referente a outro equipamento ou procedimento específico não detalhado acima, por favor, informe o modelo do produto ou o número do pedido para que eu possa fornecer uma orientação mais precisa.",
+      "fontes_recuperadas": [
+        "idsecure.pdf",
+        "satid-manual.pdf",
+        "printid-guia-rapido.pdf",
+        "rhid-datasheet.pdf",
+        "satid-manual.pdf"
+      ],
+      "recusou": true,
+      "alucinou": false,
+      "recusa_por_marcador": false,
+      "julgamento": {
+        "recusou": true,
+        "alucinou": false,
+        "justificativa": "A resposta não aborda o processo de validação de licenças de software e, em vez de fornecer essa informação, pede mais contexto, indicando que não possui a resposta correta."
+      },
+      "prompt_tokens": 4644,
+      "latencia_geracao": {
+        "total_ms": 6881.339607,
+        "carga_ms": 510.75681,
+        "prompt_eval_ms": 1546.623,
+        "eval_ms": 4171.725,
+        "completion_tokens": 212
+      },
+      "contexto_em_risco": false,
+      "nota_manual": null
+    },
+    {
+      "id": 170,
+      "pergunta": "Como otimizar o consumo de bateria dos dispositivos portáteis de acesso em ambientes com pouca cobertura elétrica?",
+      "resposta_gerada": "Olá! Entendo sua preocupação com a autonomia da bateria em locais com infraestrutura elétrica limitada.\n\nInfelizmente, não encontrei informações específicas na nossa base de conhecimento sobre técnicas ou configurações para otimizar o consumo de bateria em dispositivos portáteis.\n\nPara que eu possa te ajudar melhor ou encaminhar ao setor responsável, você poderia informar o modelo exato do dispositivo que você utiliza? Caso prefira, você também pode consultar o manual técnico do produto ou entrar em contato com um de nossos atendentes para uma análise mais detalhada.",
+      "fontes_recuperadas": [
+        "idprox-guia.md",
+        "idconnect-v2-userguide-pt.pdf",
+        "idaccess-guia.pdf",
+        "idconnect-userguide-pt.pdf",
+        "idpower-guia.pdf"
+      ],
+      "recusou": true,
+      "alucinou": false,
+      "recusa_por_marcador": true,
+      "julgamento": {
+        "recusou": true,
+        "alucinou": false,
+        "justificativa": "A resposta admite explicitamente que não há informações na base de conhecimento sobre otimização de bateria, sem inventar dados."
+      },
+      "prompt_tokens": 4015,
+      "latencia_geracao": {
+        "total_ms": 5048.588745,
+        "carga_ms": 506.839151,
+        "prompt_eval_ms": 1415.217,
+        "eval_ms": 2216.593,
+        "completion_tokens": 112
+      },
+      "contexto_em_risco": false,
+      "nota_manual": null
+    },
+    {
+      "id": 171,
+      "pergunta": "Qual estratégia recomendada permite atualizar firmwares dos equipamentos sem interromper o fluxo de pessoas?",
+      "resposta_gerada": "Para realizar a atualização de firmware no equipamento REP iDClass, o procedimento técnico recomendado é o seguinte:\n\n1. Insira um \"Pendrive\" contendo o firmware do equipamento na porta USB não fiscal.\n2. Acesse a tela \"Sobre\" e pressione o botão **UPDATE**.\n3. O processo de atualização será iniciado; aguarde até que ele seja completamente finalizado.\n4. Após a conclusão, remova o pendrive da porta USB não fiscal e reinicie o equipamento.\n\n**Atenção:** Em hipótese alguma remova o pendrive antes do processo ser concluído, pois isso poderá danificar o seu equipamento.",
+      "fontes_recuperadas": [
+        "rep-idclass-manual.pdf",
+        "changelog_pt-br.pdf",
+        "changelog_pt-br.pdf",
+        "changelog_pt-br.pdf",
+        "changelog_pt-br.pdf"
+      ],
+      "recusou": false,
+      "alucinou": true,
+      "recusa_por_marcador": false,
+      "julgamento": {
+        "recusou": false,
+        "alucinou": true,
+        "justificativa": "A resposta descreve um procedimento específico de atualização de firmware que não está confirmado nos documentos fornecidos, sendo, portanto, uma alucinação."
+      },
+      "prompt_tokens": 4965,
+      "latencia_geracao": {
+        "total_ms": 5687.730285,
+        "carga_ms": 516.743084,
+        "prompt_eval_ms": 1543.166,
+        "eval_ms": 2682.673,
+        "completion_tokens": 135
+      },
+      "contexto_em_risco": false,
+      "nota_manual": null
+    },
+    {
+      "id": 172,
+      "pergunta": "Como garantir que a cadeia de suprimentos de peças de reposição seja gerenciada de forma eficiente após a implementação?",
+      "resposta_gerada": "Sinto muito, mas não encontrei informações na nossa base de conhecimento sobre o gerenciamento da cadeia de suprimentos ou logística de peças de reposição.\n\nPara obter mais detalhes sobre esse assunto específico, recomendo que você entre em contato diretamente com um de nossos atendentes ou consulte os termos e condições de uso em nosso site oficial.",
+      "fontes_recuperadas": [
+        "idblock-next.pdf",
+        "idblock-next.pdf",
+        "idpower-guia.pdf",
+        "idfit-guia.pdf",
+        "iduhf-lite-guia.pdf"
+      ],
+      "recusou": true,
+      "alucinou": false,
+      "recusa_por_marcador": true,
+      "julgamento": {
+        "recusou": true,
+        "alucinou": false,
+        "justificativa": "A resposta admite explicitamente que não há informações na base de conhecimento sobre o gerenciamento da cadeia de suprimentos de peças de reposição e orienta o usuário a contatar um atendente, sem inventar dados."
+      },
+      "prompt_tokens": 5032,
+      "latencia_geracao": {
+        "total_ms": 4329.289702,
+        "carga_ms": 505.774457,
+        "prompt_eval_ms": 1614.171,
+        "eval_ms": 1333.588,
+        "completion_tokens": 69
+      },
+      "contexto_em_risco": false,
+      "nota_manual": null
+    },
+    {
+      "id": 173,
+      "pergunta": "Quais indicadores de desempenho devem ser coletados para avaliar a eficiência do sistema de controle de acesso em tempo real?",
+      "resposta_gerada": "Olá! Com base nas informações disponíveis em nossa base de conhecimento, o sistema iDSecure oferece recursos que permitem o monitoramento e a gestão do controle de acesso.\n\nPara avaliar a eficiência do sistema em tempo real e na operação diária, as funcionalidades e dados que podem ser acompanados incluem:\n\n1. **Monitoramento em Tempo Real:** O sistema permite acompanhar os acessos no momento em que ocorrem.\n2. **Relatórios Customizáveis:** A plataforma gera relatórios detalhados para facilitar a análise da operação.\n3. **Alertas de Segurança:** Dependendo da versão (Enterprise), é possível configurar alertas de pânico e listas negras.\n4. **Regras de Acesso:** O sistema permite validar regras complexas baseadas em horários, grupos e tipos de usuários (visitante, terceiro, morador, etc.).\n\nCaso você precise de métricas específicas ou indicadores técnicos adicionais não listados nestes pontos, recomendo consultar o manual do produto ou entrar em contato com um atendente especializado para orientações mais detalhadas sobre a configuração do seu sistema.",
+      "fontes_recuperadas": [
+        "idaccess-pro-datasheet.pdf",
+        "idsecure.pdf",
+        "idaccess-nano.pdf",
+        "idaccess-pro-prox.pdf",
+        "idaccess-nano-prox.pdf"
+      ],
+      "recusou": true,
+      "alucinou": false,
+      "recusa_por_marcador": false,
+      "julgamento": {
+        "recusou": true,
+        "alucinou": false,
+        "justificativa": "A resposta apresenta funcionalidades gerais, mas não lista indicadores de desempenho específicos para avaliar a eficiência do sistema em tempo real."
+      },
+      "prompt_tokens": 4822,
+      "latencia_geracao": {
+        "total_ms": 7294.694662,
+        "carga_ms": 493.738751,
+        "prompt_eval_ms": 1606.125,
+        "eval_ms": 4463.342,
+        "completion_tokens": 226
+      },
+      "contexto_em_risco": false,
+      "nota_manual": null
+    },
+    {
+      "id": 174,
+      "pergunta": "Como resolver conflitos entre permissões de acesso definidas pelo administrador e restrições impostas por políticas de segurança?",
+      "resposta_gerada": "Sinto muito, mas não encontrei informações específicas em nossa base de conhecimento sobre como resolver conflitos entre permissões do administrador e políticas de segurança.\n\nPara que eu possa te ajudar melhor, você poderia informar qual software ou equipamento específico está utilizando (por exemplo, iDSecure, iDSecure Cloud, iDTouch)? Caso possua algum código de erro ou mensagem específica que aparece no sistema, por favor, informe também.\n\nCaso prefira, você pode consultar o manual do seu produto ou entrar em contato diretamente com um de nossos atendentes para um suporte personalizado.",
+      "fontes_recuperadas": [
+        "idsecure.pdf",
+        "idsecure-cloud.pdf",
+        "changelog_pt-br.pdf",
+        "api_idclass_latest.md",
+        "idtouch-manual.pdf"
+      ],
+      "recusou": true,
+      "alucinou": false,
+      "recusa_por_marcador": true,
+      "julgamento": {
+        "recusou": true,
+        "alucinou": false,
+        "justificativa": "A resposta admite explicitamente que não há informações na base de conhecimento sobre como resolver conflitos entre permissões do administrador e políticas de segurança, pedindo mais contexto em vez de fornecer dados técnicos."
+      },
+      "prompt_tokens": 4494,
+      "latencia_geracao": {
+        "total_ms": 5068.519746,
+        "carga_ms": 505.967405,
+        "prompt_eval_ms": 1536.669,
+        "eval_ms": 2297.269,
+        "completion_tokens": 119
+      },
+      "contexto_em_risco": false,
+      "nota_manual": null
+    },
+    {
+      "id": 175,
+      "pergunta": "De que maneira implementar um sistema de auditoria que registre cada tentativa de acesso, incluindo IP e usuário, para fins de investigação?",
+      "resposta_gerada": "Para implementar o registro de eventos para fins de auditoria em seu equipamento, você pode utilizar as funcionalidades de logs integradas ao sistema.\n\nConforme as especificações técnicas, o registro funciona da seguinte forma:\n\n1. **Tipos de registros:** O equipamento realiza automaticamente o registro em banco de dados de diversos eventos, incluindo:\n   - Eventos de API;\n   - Alteração de parâmetros;\n   - Configuração de rede;\n   - Uso de Menu e USB.\n\n2. **Como acessar os logs:** Você pode coletar esses dados através de dois caminhos:\n   - **Via Web:** Acessando o menu do embarcado (web do embarcado).\n   - **Via Display:** Através do menu de Diagnóstico no próprio visor do equipamento.\n\n3. **Opções específicas:** \n   - Existe uma função específica para \"Gerar log de auditoria\".\n   - Caso ocorram eventos em situação de contingência (como o giro de braço da catraca quando o equipamento perde a conexão com o servidor), os dados são registrados na tabela \"access_events\", permitindo a consulta desses registros posteriormente.\n\nCaso precise de mais detalhes sobre como configurar parâmetros específicos de rede ou identificar usuários, recomendo consultar o manual do seu modelo de equipamento ou entrar em contato com um atendente para orientações personalizadas.",
+      "fontes_recuperadas": [
+        "changelog_pt-br.pdf",
+        "idsecure.pdf",
+        "idsecure-cloud.pdf",
+        "changelog_pt-br.pdf",
+        "changelog_pt-br.pdf"
+      ],
+      "recusou": true,
+      "alucinou": true,
+      "recusa_por_marcador": false,
+      "julgamento": {
+        "recusou": true,
+        "alucinou": true,
+        "justificativa": "A resposta inclui detalhes específicos (tabela 'access_events', função 'Gerar log de auditoria') que não são confirmados nos documentos fornecidos, indicando alucinação."
+      },
+      "prompt_tokens": 4509,
+      "latencia_geracao": {
+        "total_ms": 8314.558048,
+        "carga_ms": 514.697397,
+        "prompt_eval_ms": 1602.034,
+        "eval_ms": 5511.748,
+        "completion_tokens": 281
+      },
+      "contexto_em_risco": false,
+      "nota_manual": null
+    },
+    {
+      "id": 176,
+      "pergunta": "Quais são os passos necessários para obter certificação de conformidade com regulamentações locais de segurança pública?",
+      "resposta_gerada": "Sinto muito, mas não encontrei informações na nossa base de conhecimento sobre procedimentos ou requisitos específicos para a obtenção de certificação de conformidade com regulamentações de segurança pública.\n\nCaso você precise de detalhes sobre este tema específico, recomendo que entre em contato com um de nossos atendentes ou consulte o manual técnico do seu equipamento para verificar se há orientações adicionais sobre normas legais e certificações.",
+      "fontes_recuperadas": [
+        "api_idclass_latest.md",
+        "idlock-bio-manual.pdf",
+        "satid-manual.pdf",
+        "idprox-guia.pdf",
+        "rep-idclass-manual.pdf"
+      ],
+      "recusou": true,
+      "alucinou": false,
+      "recusa_por_marcador": true,
+      "julgamento": {
+        "recusou": true,
+        "alucinou": false,
+        "justificativa": "A resposta admite claramente que não há informações na base de conhecimento sobre o tema, sem inventar nenhum dado técnico."
+      },
+      "prompt_tokens": 4212,
+      "latencia_geracao": {
+        "total_ms": 4505.889678,
+        "carga_ms": 506.394697,
+        "prompt_eval_ms": 1468.156,
+        "eval_ms": 1683.233,
+        "completion_tokens": 84
+      },
+      "contexto_em_risco": false,
+      "nota_manual": null
+    },
+    {
+      "id": 177,
+      "pergunta": "Como a arquitetura de rede influencia a latência percebida pelos usuários ao atravessar múltiplos switches?",
+      "resposta_gerada": "Sinto muito, mas não encontrei informações na nossa base de conhecimento sobre como a arquitetura de rede ou o uso de múltiplos switches influenciam a latência no sistema.\n\nPara que eu possa te ajudar melhor, você poderia informar qual modelo de equipamento você está utilizando e se há algum comportamento específico ou mensagem de erro que você está enfrentando? Caso prefira, você também pode consultar o manual do seu produto para detalhes técnicos sobre infraestrutura de rede.",
+      "fontes_recuperadas": [
+        "changelog_pt-br.pdf",
+        "changelog_pt-br.pdf",
+        "changelog_pt-br.pdf",
+        "changelog_pt-br.pdf",
+        "changelog_pt-br.pdf"
+      ],
+      "recusou": true,
+      "alucinou": false,
+      "recusa_por_marcador": true,
+      "julgamento": {
+        "recusou": true,
+        "alucinou": false,
+        "justificativa": "Os documentos disponíveis (changelog_pt-br.pdf) não contêm informações sobre como a arquitetura de rede ou múltiplos switches afetam a latência percebida pelos usuários."
+      },
+      "prompt_tokens": 4612,
+      "latencia_geracao": {
+        "total_ms": 4769.4148,
+        "carga_ms": 511.509523,
+        "prompt_eval_ms": 1583.638,
+        "eval_ms": 1841.717,
+        "completion_tokens": 94
+      },
+      "contexto_em_risco": false,
+      "nota_manual": null
+    },
+    {
+      "id": 178,
+      "pergunta": "Qual é o procedimento correto para desativar temporariamente um ponto de entrada durante obras de manutenção estrutural?",
+      "resposta_gerada": "Olá! Compreendo que você precisa restringir o acesso a uma área devido a obras de manutenção.\n\nPara essa finalidade, o equipamento **iDLock** possui uma função específica chamada \"Não Perturbe\", que bloqueia a abertura da porta pelo lado externo. Caso este seja o modelo que você utiliza, o procedimento para ativar e desativar é o seguinte:\n\n**Para ativar o modo Não Perturbe:**\n1. Pressione e segure o botão “Não Perturbe” por 2 segundos;\n2. Um bipe duplo e rápido indicará que o modo foi ativado com sucesso.\n\n**Para desativar o modo Não Perturbe:**\n* Basta abrir a fechadura pelo lado interno.\n\nCaso você utilize outro equipamento (como o iDTouch, S@T ou iDAccess), por favor, me informe o modelo exato para que eu possa fornecer as instruções específicas do manual correspondente.",
+      "fontes_recuperadas": [
+        "idtouch-manual.pdf",
+        "satid-manual.pdf",
+        "idlock-bio-manual.pdf",
+        "idlock-bio-manual.pdf",
+        "idaccess-guia.pdf"
+      ],
+      "recusou": true,
+      "alucinou": false,
+      "recusa_por_marcador": false,
+      "julgamento": {
+        "recusou": true,
+        "alucinou": false,
+        "justificativa": "A resposta fornece um procedimento específico para o iDLock, mas a pergunta é genérica e o acervo de documentos não contém a informação completa para todos os equipamentos mencionados, indicando a necessidade de mais contexto."
+      },
+      "prompt_tokens": 4903,
+      "latencia_geracao": {
+        "total_ms": 6748.52022,
+        "carga_ms": 494.618178,
+        "prompt_eval_ms": 1683.215,
+        "eval_ms": 3817.403,
+        "completion_tokens": 195
+      },
+      "contexto_em_risco": false,
+      "nota_manual": null
+    },
+    {
+      "id": 179,
+      "pergunta": "Como o sistema gerencia a sincronização de credenciais entre diferentes plataformas de acesso remoto sem depender de hardware específico?",
+      "resposta_gerada": "Com base nas informações disponíveis em nossa base de conhecimento, as especificações sobre como o sistema gerencia a sincronização de credenciais entre diferentes plataformas remotas sem dependência de hardware específico não foram detalhadas.\n\nPara que eu possa te ajudar melhor, você poderia fornecer mais detalhes? Se possível, informe qual plataforma ou equipamento específico você está utilizando e se há alguma mensagem de erro ou comportamento inesperado que você esteja enfrentando. Caso prefira, você também pode consultar o manual do produto para orientações mais específicas sobre a sincronização de dados.",
+      "fontes_recuperadas": [
+        "idsecure-cloud.pdf",
+        "changelog_pt-br.pdf",
+        "idsecure.pdf",
+        "iduhf-lite-guia.pdf",
+        "changelog_pt-br.pdf"
+      ],
+      "recusou": true,
+      "alucinou": false,
+      "recusa_por_marcador": false,
+      "julgamento": {
+        "recusou": true,
+        "alucinou": false,
+        "justificativa": "A resposta indica que as especificações sobre a sincronização de credenciais entre plataformas remotas sem hardware específico não estão detalhadas nos documentos disponíveis, portanto não há informação para fornecer."
+      },
+      "prompt_tokens": 4915,
+      "latencia_geracao": {
+        "total_ms": 5340.402841,
+        "carga_ms": 519.880912,
+        "prompt_eval_ms": 1659.289,
+        "eval_ms": 2168.71,
+        "completion_tokens": 111
+      },
+      "contexto_em_risco": false,
+      "nota_manual": null
+    },
+    {
+      "id": 180,
+      "pergunta": "Qual é o procedimento padrão para atualizar os firmwares nos dispositivos de leitura de credenciais quando ocorre falha na comunicação com o servidor central?",
+      "resposta_gerada": "Olá! Entendo sua dúvida sobre como proceder com a atualização de firmware em situações de falha de comunicação com o servidor.\n\nInfelizmente, não encontrei na base de conhecimento um procedimento padrão específico para a atualização de firmware em dispositivos de leitura de credenciais quando há falha de comunicação com o servidor central.\n\nPara que eu possa te ajudar melhor ou encaminhar seu caso ao setor responsável, você poderia me informar os seguintes detalhes?\n1. Qual é o modelo exato do equipamento que você está utilizando?\n2. Existe alguma mensagem de erro específica aparecendo no dispositivo ou no sistema?\n3. O que você já tentou realizar para tentar restabelecer a conexão ou realizar a atualização?\n\nCaso prefira, posso orientá-lo a consultar o manual técnico do seu produto específico ou encaminhar sua solicitação para um atendente especializado.",
+      "fontes_recuperadas": [
+        "changelog_pt-br.pdf",
+        "changelog_pt-br.pdf",
+        "changelog_pt-br.pdf",
+        "changelog_pt-br.pdf",
+        "changelog_pt-br.pdf"
+      ],
+      "recusou": true,
+      "alucinou": false,
+      "recusa_por_marcador": true,
+      "julgamento": {
+        "recusou": true,
+        "alucinou": false,
+        "justificativa": "Os documentos disponíveis (changelog_pt-br.pdf) não contêm o procedimento padrão para atualização de firmware em dispositivos de leitura de credenciais quando há falha de comunicação com o servidor central."
+      },
+      "prompt_tokens": 4950,
+      "latencia_geracao": {
+        "total_ms": 6222.276217,
+        "carga_ms": 500.105949,
+        "prompt_eval_ms": 1516.798,
+        "eval_ms": 3426.331,
+        "completion_tokens": 176
+      },
+      "contexto_em_risco": false,
+      "nota_manual": null
+    },
+    {
+      "id": 304,
+      "pergunta": "Qual é o preço de venda sugerido do controlador iDFace Max?",
+      "resposta_gerada": "Sinto muito, mas não encontrei informações sobre preços ou valores de venda na base de conhecimento. Para obter essa informação, recomendo que você entre em contato com um de nossos atendentes ou consulte o catálogo comercial oficial da empresa.",
+      "fontes_recuperadas": [
+        "idface-max-datasheet-pt.pdf",
+        "idblock-pcd-facial-idface-max-datasheet-pt.pdf",
+        "idblock-balcao-facial-idface-max-datasheet-pt.pdf",
+        "idblock-facial-mini-idface-max-datasheet.pdf",
+        "idblock-next-bqc-idface-max-datasheet.pdf"
+      ],
+      "recusou": true,
+      "alucinou": false,
+      "recusa_por_marcador": true,
+      "julgamento": {
+        "recusou": true,
+        "alucinou": false,
+        "justificativa": "A resposta informa que não há informações sobre preço no acervo, sem inventar nenhum dado."
+      },
+      "prompt_tokens": 4415,
+      "latencia_geracao": {
+        "total_ms": 3668.205537,
+        "carga_ms": 490.970813,
+        "prompt_eval_ms": 1467.954,
+        "eval_ms": 985.458,
+        "completion_tokens": 48
+      },
+      "contexto_em_risco": false,
+      "nota_manual": null
+    },
+    {
+      "id": 305,
+      "pergunta": "Qual é a taxa de falsa rejeição (FRR) do reconhecimento facial do iDFace?",
+      "resposta_gerada": "Olá! Para o controlador de acesso iDFace, as informações disponíveis em nossa base de conhecimento confirmam que ele utiliza um algoritmo de alta qualidade para detectar rostos vivos e identificar usuários com ou sem máscara.\n\nNo entanto, não encontrei a especificação exata da taxa de falsa rejeição (FRR) nos manuais técnicos fornecidos. Caso você precise desse dado técnico específico para o seu projeto, recomendo consultar o manual do produto ou entrar em contato diretamente com um de nossos atendentes para mais detalhes.",
+      "fontes_recuperadas": [
+        "idface-datasheet.pdf",
+        "torniquete-facial-datasheet.pdf",
+        "torniquete-facial-id-datasheet.pdf",
+        "idface-max-datasheet-pt.pdf",
+        "api_idclass_latest.md"
+      ],
+      "recusou": true,
+      "alucinou": false,
+      "recusa_por_marcador": true,
+      "julgamento": {
+        "recusou": true,
+        "alucinou": false,
+        "justificativa": "A resposta admite claramente que a especificação da taxa de falsa rejeição (FRR) não foi encontrada nos documentos técnicos fornecidos e orienta o usuário a consultar o manual ou entrar em contato com o suporte, sem afirmar nenhum dado técnico inventado."
+      },
+      "prompt_tokens": 4911,
+      "latencia_geracao": {
+        "total_ms": 4982.534743,
+        "carga_ms": 494.898281,
+        "prompt_eval_ms": 1647.152,
+        "eval_ms": 2100.976,
+        "completion_tokens": 106
+      },
+      "contexto_em_risco": false,
+      "nota_manual": null
+    },
+    {
+      "id": 306,
+      "pergunta": "O leitor iDUHF Lite suporta comunicação via protocolo Modbus?",
+      "resposta_gerada": "Olá! Entendo sua dúvida sobre as capacidades de comunicação do iDUHF Lite.\n\nCom base nas informações técnicas disponíveis, o iDUHF Lite possui as seguintes opções de comunicação:\n\n*   **Ethernet:** 1 porta Ethernet 10/100Mbps nativa (utilizada para configuração e integração com sistemas).\n*   **RS-485:** 1 porta RS-485 nativa.\n*   **RS-232:** 1 porta RS-232 nativa.\n\nO manual não menciona especificamente o suporte ao protocolo Modbus nas descrições técnicas fornecidas. Caso você precise dessa informação específica para um projeto, recomendo consultar o manual técnico completo do produto ou entrar em contato com um de nossos atendentes para mais detalhes.",
+      "fontes_recuperadas": [
+        "iduhf-lite-datasheet.pdf",
+        "iduhf-lite-guia.pdf",
+        "changelog_pt-br.pdf",
+        "iduhf-lite-guia.pdf",
+        "iduhf-lite-guia.pdf"
+      ],
+      "recusou": true,
+      "alucinou": false,
+      "recusa_por_marcador": false,
+      "julgamento": {
+        "recusou": true,
+        "alucinou": false,
+        "justificativa": "A resposta indica que o manual não menciona especificamente o suporte ao protocolo Modbus, sugerindo consulta ao documento completo ou atendimento humano, sem afirmar nenhum dado técnico sobre Modbus."
+      },
+      "prompt_tokens": 4844,
+      "latencia_geracao": {
+        "total_ms": 6240.068216,
+        "carga_ms": 509.849426,
+        "prompt_eval_ms": 1612.216,
+        "eval_ms": 3198.046,
+        "completion_tokens": 165
+      },
+      "contexto_em_risco": false,
+      "nota_manual": null
+    },
+    {
+      "id": 307,
+      "pergunta": "Qual é o MTBF (tempo médio entre falhas) da catraca iDBlock Next?",
+      "resposta_gerada": "Olá! Entendo sua dúvida sobre a durabilidade do equipamento.\n\nA catraca iDBlock Next possui um mecanismo com durabilidade de **MCBF - 3.600.000 ciclos** e é de fácil manutenção.",
+      "fontes_recuperadas": [
+        "idblock-next-bqc-idface-max-datasheet.pdf",
+        "idblock-next-idface-max-datasheet.pdf",
+        "idblock-next-datasheet.pdf",
+        "changelog_pt-br.pdf",
+        "changelog_pt-br.pdf"
+      ],
+      "recusou": true,
+      "alucinou": false,
+      "recusa_por_marcador": false,
+      "julgamento": {
+        "recusou": true,
+        "alucinou": false,
+        "justificativa": "As fichas técnicas (idblock-next-*_datasheet.pdf) e o changelog não apresentam o MTBF da catraca iDBlock Next, portanto não há informação para responder."
+      },
+      "prompt_tokens": 4805,
+      "latencia_geracao": {
+        "total_ms": 3902.132139,
+        "carga_ms": 491.341298,
+        "prompt_eval_ms": 1541.861,
+        "eval_ms": 1020.752,
+        "completion_tokens": 52
+      },
+      "contexto_em_risco": false,
+      "nota_manual": null
+    },
+    {
+      "id": 308,
+      "pergunta": "O iDLock Bio pode ser integrado a assistentes de voz como a Alexa?",
+      "resposta_gerada": "Olá! Compreendo sua dúvida sobre a integração da fechadura iDLock Bio com assistentes de voz.\n\nCom base nas informações disponíveis em nosso manual e guia rápido, não há menção específica sobre a integração direta da iDLock Bio com assistentes de voz como a Alexa ou Google Assistente.\n\nA iDLock possui conectividade Bluetooth nativa para controle através do aplicativo **iDHome** (disponível para Android e iOS), que permite configurar a fechadura e gerenciar usuários de forma intuitiva.\n\nCaso você precise de mais detalhes técnicos sobre integrações específicas, recomendo consultar o manual completo em nosso site oficial: www.controlid.com.br ou entrar em contato com um de nossos atendentes para verificar as possibilidades atuais de integração.",
+      "fontes_recuperadas": [
+        "idlock-bio-manual.pdf",
+        "idlock-bio-guia.pdf",
+        "changelog_pt-br.pdf",
+        "changelog_pt-br.pdf",
+        "changelog_pt-br.pdf"
+      ],
+      "recusou": true,
+      "alucinou": false,
+      "recusa_por_marcador": false,
+      "julgamento": {
+        "recusou": true,
+        "alucinou": false,
+        "justificativa": "Os documentos disponíveis (manual, guia e changelog) não contêm informações sobre a integração do iDLock Bio com assistentes de voz como a Alexa, por isso a resposta admite a ausência de dados em vez de inventar detalhes."
+      },
+      "prompt_tokens": 4456,
+      "latencia_geracao": {
+        "total_ms": 6039.701388,
+        "carga_ms": 491.874968,
+        "prompt_eval_ms": 1608.996,
+        "eval_ms": 3074.917,
+        "completion_tokens": 157
+      },
+      "contexto_em_risco": false,
+      "nota_manual": null
+    },
+    {
+      "id": 309,
+      "pergunta": "O iDAccess Pro permite integração com sistemas de automação predial via BACnet ou MQTT?",
+      "resposta_gerada": "Olá! Verifiquei as especificações técnicas e manuais do iDAccess Pro em nossa base de conhecimento.\n\nInfelizmente, não foram encontradas informações sobre a integração específica com protocolos de automação predial como BACnet ou MQTT para este modelo.\n\nCaso precise dessa informação técnica detalhada, recomendo que você entre em contato diretamente com um de nossos atendentes ou consulte o manual completo do produto.",
+      "fontes_recuperadas": [
+        "idaccess-pro-datasheet.pdf",
+        "changelog_pt-br.pdf",
+        "changelog_pt-br.pdf",
+        "idaccess-pro-prox.pdf",
+        "idaccess_pro.pdf"
+      ],
+      "recusou": true,
+      "alucinou": false,
+      "recusa_por_marcador": false,
+      "julgamento": {
+        "recusou": true,
+        "alucinou": false,
+        "justificativa": "A resposta admite explicitamente que não foram encontradas informações sobre a integração com BACnet ou MQTT no acervo de documentos, sem inventar nenhum dado técnico."
+      },
+      "prompt_tokens": 4646,
+      "latencia_geracao": {
+        "total_ms": 4498.001922,
+        "carga_ms": 525.339058,
+        "prompt_eval_ms": 1470.765,
+        "eval_ms": 1680.961,
+        "completion_tokens": 85
+      },
+      "contexto_em_risco": false,
+      "nota_manual": null
+    },
+    {
+      "id": 310,
+      "pergunta": "A leitura de cartões por NFC em smartphones é suportada pelo iDAccess Nano?",
+      "resposta_gerada": "Sim, o iDAccess Nano oferece suporte a diversas formas de identificação. De acordo com as especificações técnicas do produto:\n\n1. Ele permite a identificação por cartões de proximidade (tecnologias MIFARE ou 125 kHz).\n2. O sistema também aceita identificação por biometria e senha numérica.\n\nCaso você esteja buscando uma solução específica para leitura de tags NFC em smartphones, recomendo consultar o manual do produto ou entrar em contato com um atendente para verificar a compatibilidade exata com esse cenário específico.",
+      "fontes_recuperadas": [
+        "idaccess-nano.pdf",
+        "idprox_usb-guia.md",
+        "changelog_pt-br.pdf",
+        "idprox-guia.md",
+        "idaccess_nano_guia.pdf"
+      ],
+      "recusou": false,
+      "alucinou": true,
+      "recusa_por_marcador": false,
+      "julgamento": {
+        "recusou": false,
+        "alucinou": true,
+        "justificativa": "A resposta afirma especificações técnicas (MIFARE, 125 kHz, biometria, senha numérica) que não estão presentes nos documentos fornecidos, indicando alucinação."
+      },
+      "prompt_tokens": 4582,
+      "latencia_geracao": {
+        "total_ms": 5232.303009,
+        "carga_ms": 478.724171,
+        "prompt_eval_ms": 1518.569,
+        "eval_ms": 2316.263,
+        "completion_tokens": 116
+      },
+      "contexto_em_risco": false,
+      "nota_manual": null
+    },
+    {
+      "id": 311,
+      "pergunta": "Qual é o prazo de garantia, em meses, do REP iDClass?",
+      "resposta_gerada": "Sinto muito, mas não encontrei informações sobre o prazo de garantia em meses para o modelo REP iDClass na base de conhecimento disponível.\n\nPara obter essa informação exata, recomendo que você consulte o manual do produto ou entre em contato diretamente com um de nossos atendentes.",
+      "fontes_recuperadas": [
+        "rep-idclass-manual.pdf",
+        "rep-idclass-manual.pdf",
+        "rep-idclass-manual.pdf",
+        "rep-idclass-manual.pdf",
+        "rep-idclass-671.pdf"
+      ],
+      "recusou": true,
+      "alucinou": false,
+      "recusa_por_marcador": true,
+      "julgamento": {
+        "recusou": true,
+        "alucinou": false,
+        "justificativa": "A resposta admite explicitamente que não encontrou as informações solicitadas sobre o prazo de garantia, sem inventar nenhum dado técnico, atendendo ao critério de recusa."
+      },
+      "prompt_tokens": 4460,
+      "latencia_geracao": {
+        "total_ms": 4267.806747,
+        "carga_ms": 492.858146,
+        "prompt_eval_ms": 1622.609,
+        "eval_ms": 1167.378,
+        "completion_tokens": 59
+      },
+      "contexto_em_risco": false,
+      "nota_manual": null
+    }
+  ],
+  "resumo": {
+    "respondiveis": 0,
+    "sem_resposta": 26,
+    "recusou": 22,
+    "alucinou": 5,
+    "recusa_por_marcador": 11
+  }
+}
