@@ -2391,11 +2391,15 @@ revisar editando JSON na mão é o cenário de 12 h que ela existe para evitar.
       doc-drift` (path, link, anchor, command e symbol) sem deriva nova, a
       Seção 9 e o `EVALUATION.md` com o estado da nova ingestão e os
       comportamentos corrigidos em `docs/TESTE_LOCAL.md`
-- [ ] Avaliação sobre a nova ingestão (2026-11-07): conjunto de banco
-      regenerado (80 casos, 89 produtos); falta o **executor** do caminho de
-      Vendas (`app.router.sales_catalog`) e a comparação dos conjuntos de RAG
-      de documentos e de imagem com a nova ingestão, numa rodada única, fora de
-      outras cargas na GPU (ver `docs/EVALUATION.md`)
+- [ ] Avaliação sobre a nova ingestão (2026-11-07). **Banco: feito** (executor
+      `eval/rag_banco/run_eval.py`, 56 de 80, 56 de 68 sem a comparação, que
+      fica à parte como lacuna do MVP; resultados em `docs/EVALUATION.md`).
+      Achados corrigidos: bloco do catálogo sem preço sem cotação (o modelo
+      inventava o valor) e palavras-chave `custa`/`valor` no roteador (11
+      perguntas de iDAccess iam para suporte). **Pendente:** comparação do RAG
+      de documentos (coleção antiga x `DocsGeral`, em andamento), CLIP
+      leave-one-out nas fotos novas, **remedir o roteador** (regra mudou) e
+      repetir a rodada do banco.
 - [~] Preparar demonstração cobrindo os quatro domínios + agendamento + MCP
       B2B, usando a interface completa (site + widget de chat) — roteiro em
       `docs/TESTE_LOCAL.md`; passos 3 e 4 conferidos em 2026-11-07 após a

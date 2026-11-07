@@ -176,12 +176,17 @@ _FORA_ESCOPO_PLAYBOOK = (
 ---
 
 ### 2. `backend/src/app/router/classifier.py`
-**Caminho:** [`backend/src/app/router/classifier.py`](file:///home/augusto/Projetos/TCC/backend/src/app/router/classifier.py#L143-L186)
+**Caminho:** [`backend/src/app/router/classifier.py`](file:///home/augusto/Projetos/TCC/backend/src/app/router/classifier.py#L150-L193)
 
 Define os critérios descritivos dos domínios e o template de prompt do classificador LLM de intenção e complexidade.
 
+> **Palavras-chave de vendas ampliadas em 2026-11-07:** `custa` e `valor` entraram em `_DOMAIN_KEYWORDS["vendas"]`.
+> Sem elas, "Quanto custa o Controlador iDAccess Biométrico…" casava só "biometria" (suporte), o atalho
+> decidia e o LLM nunca era consultado; 11 dos 12 erros do subtotal do conjunto de banco tinham essa causa
+> (`docs/EVALUATION.md`). Agora a mensagem casa dois domínios e vai ao classificador.
+
 ```python
-# Line 143: Definição dos critérios de cada domínio
+# Line 150: Definição dos critérios de cada domínio
 DOMAIN_CRITERIA: dict[Domain, str] = {
     "vendas": (
         "Interesse em comprar, orçamento, preço, cotação, estoque/disponibilidade, "
@@ -206,7 +211,7 @@ DOMAIN_CRITERIA: dict[Domain, str] = {
     "fora_escopo": "Não se encaixa claramente em nenhuma opção acima.",
 }
 
-# Line 172: Prompt de classificação
+# Line 179: Prompt de classificação
 _CLASSIFIER_PROMPT_TEMPLATE = """\
 Classifique a mensagem do cliente em UM dos domínios abaixo. Também avalie a \
 complexidade da pergunta como "baixa" ou "alta". Considere o contexto recente \

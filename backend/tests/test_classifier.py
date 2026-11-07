@@ -187,6 +187,27 @@ async def test_classify_ignora_acentos_ao_casar_palavras_chave():
     assert (await classify("quero fazer a devolucao da compra")).domain == "atendimento"
 
 
+async def test_classify_quanto_custa_e_valor_sao_vendas():
+    assert (await classify("Quanto custa a catraca?")).domain == "vendas"
+    assert (await classify("Qual o valor do leitor?")).domain == "vendas"
+
+
+async def test_classify_preco_de_produto_com_biometria_no_nome_vai_ao_llm():
+    # Achado de 2026-11-07: "biometria" (do nome do produto) casava só suporte e
+    # o atalho respondia suporte a uma pergunta de preço. Agora casa vendas e
+    # suporte, e o desempate fica com o LLM (2+ domínios nunca usam o atalho).
+    llm = _FakeLLMClient('{"domain": "vendas", "complexity": "baixa", "confidence": 0.9}')
+
+    result = await classify(
+        "Quanto custa o Controlador iDAccess Nano - BP/M - Biometria?",
+        strategy="llm",
+        llm_client=llm,
+    )
+
+    assert llm.calls == 1
+    assert result.domain == "vendas"
+
+
 async def test_classify_ignora_acentos_no_contexto_recente():
     result = await classify(
         "sim, pode ser",

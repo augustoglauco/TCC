@@ -74,6 +74,13 @@ _DOMAIN_KEYWORDS: dict[Domain, list[str]] = {
         "desconto",
         "vende",
         "compatível",
+        # Achado de 2026-11-07 (conjunto de banco, `eval/rag_banco/`): "Quanto
+        # custa o Controlador iDAccess Biométrico…" casava só "biometria" (do
+        # nome do produto) e o atalho mandava a pergunta de preço para suporte,
+        # sem consultar o LLM. Com "custa"/"valor" a mensagem casa dois
+        # domínios e vai ao classificador, o desenho documentado abaixo.
+        "custa",
+        "valor",
     ],
     "suporte": [
         "não funciona",

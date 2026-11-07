@@ -2,7 +2,7 @@
   "descricao": "Conjunto de 300 mensagens do roteador (Estratégia A, Fase 10). Rótulo = domínio esperado; `chega_ao_llm` diz se a mensagem passa do atalho por palavra-chave e chega ao classificador LLM.",
   "observacoes": "Rascunho gerado por liquid/lfm-2.5-2.6b:free, todo item `revisao.status = pendente`. `chega_ao_llm` e `motivo_caminho` são calculados pelas funções reais de `app.router.classifier` (`_is_cortesia`, `_match_domain_by_keywords`), não pelo modelo. Reportar duas taxas na avaliação: acurácia do sistema (todos os casos) e acurácia do modelo no subconjunto que chega a ele. Em 2026-10-20 as ambíguas foram regeradas por deepseek/deepseek-v4.1-flash com `intencoes_aceitas` (par de domínios fixo; acerta quem cair em qualquer um) e as 137 antigas de rótulo único saíram; ambíguas ficam fora do placar principal.",
   "total": 452,
-  "chegam_ao_llm": 338,
+  "chegam_ao_llm": 334,
   "casos": [
     {
       "id": 1,
@@ -45,8 +45,8 @@
       "mensagem": "Qual o valor de um Leitor QR Code? É barato?",
       "intencao_esperada": "vendas",
       "ambiguo": false,
-      "chega_ao_llm": true,
-      "motivo_caminho": "zero_keywords",
+      "chega_ao_llm": false,
+      "motivo_caminho": "atalho_vendas",
       "revisao": {
         "status": "aprovado",
         "em": "2026-10-18T18:57:40-0300"
@@ -1048,8 +1048,8 @@
       "mensagem": "Preciso saber qual é o valor final antes de confirmar a transação.",
       "intencao_esperada": "atendimento",
       "ambiguo": false,
-      "chega_ao_llm": true,
-      "motivo_caminho": "zero_keywords",
+      "chega_ao_llm": false,
+      "motivo_caminho": "atalho_vendas",
       "revisao": {
         "status": "descartado",
         "em": "2026-10-20T07:31:08-0300",
@@ -2683,8 +2683,8 @@
       "mensagem": "Oi, eu preciso de um IDPower, tem disponibilidade e quanto custa?",
       "intencao_esperada": "vendas",
       "ambiguo": false,
-      "chega_ao_llm": true,
-      "motivo_caminho": "zero_keywords",
+      "chega_ao_llm": false,
+      "motivo_caminho": "atalho_vendas",
       "revisao": {
         "status": "aprovado",
         "em": "2026-10-18T20:18:06-0300"
@@ -5934,8 +5934,8 @@
       "mensagem": "quanto custa o IDBlock Facial? e vcs tem pronta entrega? quero fechar 2",
       "intencao_esperada": "vendas",
       "ambiguo": false,
-      "chega_ao_llm": true,
-      "motivo_caminho": "zero_keywords",
+      "chega_ao_llm": false,
+      "motivo_caminho": "atalho_vendas",
       "revisao": {
         "status": "aprovado",
         "em": "2026-10-20T22:39:52-0300"

@@ -111,7 +111,7 @@ export const MECANICA: BlocoMecanica[] = [
       linhas: [
         [
           "vendas",
-          "orçamento, comprar, preço, cotação, produto, estoque, disponível, desconto, vende, compatível",
+          "orçamento, comprar, preço, cotação, produto, estoque, disponível, desconto, vende, compatível, custa, valor",
         ],
         [
           "suporte",

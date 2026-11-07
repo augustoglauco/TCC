@@ -654,7 +654,27 @@ def _criar_cliente(args, modelo: str, settings) -> OpenRouterClient:
     )
 
 
+def recalcular_caminho(saida: Path) -> tuple[int, int]:
+    """Atualiza `chega_ao_llm`, `motivo_caminho` e o total depois de mudar as
+    palavras-chave do classificador, sem tocar em mensagens nem rótulos.
+    Devolve (casos que mudaram, total que chega ao LLM)."""
+    dados = json.loads(saida.read_text(encoding="utf-8"))
+    mudaram = 0
+    for caso in dados["casos"]:
+        chega, motivo = classificar_caminho(caso["mensagem"])
+        if (caso["chega_ao_llm"], caso["motivo_caminho"]) != (chega, motivo):
+            mudaram += 1
+        caso["chega_ao_llm"], caso["motivo_caminho"] = chega, motivo
+    dados["chegam_ao_llm"] = sum(1 for c in dados["casos"] if c["chega_ao_llm"])
+    saida.write_text(json.dumps(dados, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return mudaram, dados["chegam_ao_llm"]
+
+
 async def executar(args) -> int:
+    if args.recalcular_caminho:
+        mudaram, chegam = recalcular_caminho(Path(args.saida))
+        print(f"{mudaram} caso(s) mudaram de caminho; {chegam} chegam ao LLM")
+        return 0
     settings = get_settings()
     modelo = args.modelo or settings.external_model_name
     gerador = _Gerador(args, _criar_cliente(args, modelo, settings), modelo)
@@ -694,6 +714,11 @@ def main(argv: list[str]) -> int:
         "--evitar", nargs="*", default=[], help="datasets cujas mensagens não podem repetir"
     )
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument(
+        "--recalcular-caminho",
+        action="store_true",
+        help="só recalcula chega_ao_llm/motivo_caminho (após mudar as palavras-chave)",
+    )
     parser.add_argument(
         "--completar",
         action="store_true",

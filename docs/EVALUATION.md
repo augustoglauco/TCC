@@ -325,6 +325,15 @@ preço ou estoque. Causa, em `app/router/classifier.py`: "biometria" é palavra-
 domínio, o atalho decide e o LLM não é consultado. O 12º erro é um dígito trocado pelo modelo
 (R$ 1387.76 no bloco, R$ 1.387,16 na resposta).
 
+**Correção do roteador (2026-11-07):** `custa` e `valor` entraram nas palavras-chave de vendas
+(`_DOMAIN_KEYWORDS`). Com elas, "Quanto custa o Controlador iDAccess Biométrico…" casa dois domínios
+e vai ao classificador LLM, o desenho documentado. Efeito no conjunto do roteador: 4 das 452
+mensagens passam a ser resolvidas pelo atalho de vendas (3 aprovadas, todas `vendas`, e 1
+descartada) e os que chegam ao LLM caem de 338 para 334 (`chegam_ao_llm`, recalculado com
+`gerar_dataset.py --recalcular-caminho`). **A rodada do roteador de 2026-10-28 foi feita com a regra
+anterior**: o número do roteador no TCC precisa ser remedido (pendente, depois da rodada de RAG, que
+ocupa a GPU) e a rodada do banco repetida para confirmar que os 11 casos de iDAccess passam.
+
 **Defeito de produção achado e corrigido antes da rodada:** sem quantidade não havia cotação, o
 bloco do catálogo ia sem preço e o modelo inventava o valor (R$ 45,00 em vez de R$ 42,45).
 Agora o bloco traz "Preço unitário" quando não há cotação (`_formatar_dados_catalogo_vendas`).
