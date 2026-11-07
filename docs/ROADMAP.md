@@ -2407,6 +2407,10 @@ revisar editando JSON na mão é o cenário de 12 h que ela existe para evitar.
       local e TypeSafe Jev, monitor de tom, decisão local × externo) e todos
       os prompts por função (`app/avaliacao/prompts.ts`); conferido contra o
       código, e as divergências achadas foram levadas ao dono.
+- [x] `/avaliacao`: aba “Glossário” no mesmo modal (agora “Prompts, mecânica e
+      glossário”), com os termos estatísticos (McNemar, Wilcoxon, Bonferroni,
+      IC de Wilson, p-valor…), métricas (Recall@5, MRR, nDCG, p95), RAG e
+      infraestrutura que a banca pode não conhecer (`app/avaliacao/glossario.ts`).
 - [x] Arquivo de download separado do ingerido (2026-10-31, migração `0028`): campo
       opcional `download_file` no upload (`rag_documents.download_path`); o card do
       chat e `GET /api/rag/documents/{id}/download` entregam o PDF original em vez

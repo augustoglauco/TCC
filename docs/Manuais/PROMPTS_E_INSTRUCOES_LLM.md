@@ -399,8 +399,11 @@ Constrói e une todos os blocos de contexto (playbook, dados do cliente, resumo,
 > **Bloco do catálogo, linhas de dados (conferido em 2026-11-01):** depois do cabeçalho de
 > instrução, `_formatar_dados_catalogo_vendas` lista, nesta ordem e só quando existem:
 > descrição comercial, especificações técnicas, `Dimensões (cm)`, `Peso` (kg), estoque
-> disponível, estoque por CD, cotação e quantidade do pedido, compatibilidade. Dimensões e peso
-> passaram a poder ser preenchidos no formulário do produto (2026-11-01).
+> disponível, estoque por CD, **preço unitário (só quando não há cotação; desde 2026-11-07)**,
+> cotação e quantidade do pedido, compatibilidade. Dimensões e peso passaram a poder ser
+> preenchidos no formulário do produto (2026-11-01). A linha de preço unitário existe porque, sem
+> quantidade, não há cotação e o bloco ficava sem preço: numa pergunta simples de preço o modelo
+> inventava o valor (R$ 45,00 em vez de R$ 42,45), achado do conjunto de banco (`eval/rag_banco/`).
 
 > **`_build_prompt` atualizado em 2026-10-07** (resiliência a prompt
 > injection, ver `docs/superpowers/specs/2026-10-07-seguranca-prompt-injection-mcp-design.md`):
