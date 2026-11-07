@@ -491,3 +491,25 @@ async def test_rodar_modelo_externo_so_roda_etapas_aplicaveis_e_grava_tokens(tmp
     assert gravado["config"]["seed"] is None
     assert gravado["itens"]["roteador"]["tokens_entrada"] == 2000
     assert gravado["metricas"]["custo_por_mil_respostas_usd"] == 3.2
+
+
+@pytest.mark.parametrize("id_externo", ["gpt-6-luna", "deepseek-v41-flash"])
+def test_externos_tem_provedor_fixo_sem_troca_e_raciocinio_desligado(id_externo):
+    externo = bench.carregar_candidatos([id_externo])[0]
+
+    assert externo["extra_body"]["provider"]["allow_fallbacks"] is False
+    assert externo["extra_body"]["provider"]["order"]
+    assert externo["extra_body"]["reasoning"] == {"enabled": False}
+
+
+def test_criar_cliente_externo_repassa_o_extra_body_do_candidato():
+    class _Config:
+        external_model_base_url = "https://openrouter.ai/api/v1"
+        external_model_api_key = "chave"
+        external_llm_timeout_s = 30.0
+
+    candidato = bench.carregar_candidatos(["deepseek-v41-flash"])[0]
+
+    cliente = bench._criar_cliente_externo(candidato, _Config())
+
+    assert cliente._extra_body == candidato["extra_body"]

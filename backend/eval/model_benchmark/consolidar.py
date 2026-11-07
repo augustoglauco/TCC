@@ -17,7 +17,7 @@ EVAL_DIR = Path(__file__).parent.parent
 MODELOS = ("gemma4-12b-q4", "gemma4-e4b-q8", "qwen25-vl-3b", "qwen25-vl-7b")
 # Candidatos externos (modelos.json, "externos"): comparados só com o vencedor local, em 2 pares
 # planejados (README, "Critério dos candidatos externos"); os 6 pares locais não são refeitos.
-EXTERNOS = ("gpt-6-luna", "gemini-31-flash-lite")
+EXTERNOS = ("gpt-6-luna", "deepseek-v41-flash")
 REFERENCIA_LOCAL = "gemma4-12b-q4"
 COLUNAS = (
     ("roteador_acuracia", "roteador"),

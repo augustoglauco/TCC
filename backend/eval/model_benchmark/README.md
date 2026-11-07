@@ -239,8 +239,15 @@ triagem, tudo abaixo vale antes da primeira medição; decidido depois, seria es
 
 - **Quem entra:** modelos de outras famílias que o juiz (`EXTERNAL_MODEL_NAME`,
   `claude-haiku-5.5`), para o juiz não favorecer o próprio gerador — `validar_externo` recusa o
-  próprio juiz. Candidatos: `openai/gpt-6-luna` e `google/gemini-3.1-flash-lite`. O Sonnet
+  próprio juiz. Candidatos: `openai/gpt-6-luna` e `deepseek/deepseek-v4.1-flash` (pesos abertos). O Sonnet
   ficou de fora (US$ ~10 por mil respostas, caro para um serviço aberto, e da família do juiz).
+- **Provedor e raciocínio fixos (os dois externos):** o GPT-6 Luna tem 3 provedores no roteamento padrão (OpenAI, Azure, Bedrock, todos a US$ 0,10 / 0,50) e fica fixo em `openai`; o DeepSeek é servido por ~30 provedores do OpenRouter, com
+  preço, velocidade e até quantização diferentes. O `extra_body` do candidato fixa um provedor
+  (`deepinfra/fp8/priority`: EUA, precisão **FP8**, sem retenção nem treino com os prompts, por
+  causa de dados de cliente/LGPD) sem troca automática e desliga o
+  modo de raciocínio (os tokens de raciocínio inflariam custo e latência e não são o uso de
+  produção; se um provedor ignorar o parâmetro, o excesso aparece nos tokens de saída da
+  triagem e é relatado). O preço de um candidato com provedor fixo é o **desse provedor**: US$ 0,147 de entrada e 0,441 de saída por milhão em 2026-11-07, promocional (a tabela cheia é 0,30 / 0,90), a reconferir antes de rodar. O FP8 é uma quantização, e o relatório precisa dizer que o DeepSeek foi medido assim.
 - **Preço:** o de `modelos.json`, a conferir na página do modelo no OpenRouter antes de rodar
   (`preco_conferido_em`). O custo medido é só o do gerador (`custo_por_mil_respostas_usd`); as
   chamadas do juiz não entram.
@@ -265,7 +272,7 @@ Uso (nada disso roda sozinho; os comandos gastam crédito do OpenRouter):
 
 ```bash
 .venv/bin/python eval/model_benchmark/run_benchmark.py --listar --modelos gpt-6-luna
-.venv/bin/python eval/model_benchmark/run_benchmark.py --modelos gpt-6-luna,gemini-31-flash-lite \
+.venv/bin/python eval/model_benchmark/run_benchmark.py --modelos gpt-6-luna,deepseek-v41-flash \
   --amostra 30 --etapas roteador,rag      # triagem
 .venv/bin/python eval/model_benchmark/run_benchmark.py --modelos gpt-6-luna   # rodada completa
 ```

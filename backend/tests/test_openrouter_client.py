@@ -476,3 +476,56 @@ async def test_classify_tone_jev_falha_http_propaga_excecao():
         )
         with pytest.raises(httpx.HTTPStatusError):
             await client.classify_tone_jev(message="teste", recent_messages=[])
+
+
+async def test_openrouter_client_envia_extra_body_sem_sobrescrever_model_e_messages():
+    corpos: list[dict] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        corpos.append(json.loads(request.content))
+        return httpx.Response(
+            200,
+            json={
+                "choices": [{"message": {"content": "ok"}}],
+                "usage": {"prompt_tokens": 1, "completion_tokens": 1},
+            },
+        )
+
+    client = OpenRouterClient(
+        base_url="https://openrouter.ai/api/v1",
+        api_key="test-key",
+        model="deepseek/deepseek-v4.1-flash",
+        extra_body={
+            "provider": {"order": ["DeepInfra"], "allow_fallbacks": False},
+            "reasoning": {"enabled": False},
+            "model": "intruso",
+            "messages": [],
+        },
+        client=httpx.AsyncClient(transport=httpx.MockTransport(handler)),
+    )
+
+    await client.generate("oi")
+
+    assert corpos[0]["provider"] == {"order": ["DeepInfra"], "allow_fallbacks": False}
+    assert corpos[0]["reasoning"] == {"enabled": False}
+    assert corpos[0]["model"] == "deepseek/deepseek-v4.1-flash"
+    assert corpos[0]["messages"] == [{"role": "user", "content": "oi"}]
+
+
+async def test_openrouter_client_sem_extra_body_mantem_o_corpo_original():
+    corpos: list[dict] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        corpos.append(json.loads(request.content))
+        return httpx.Response(200, json={"choices": [{"message": {"content": "ok"}}], "usage": {}})
+
+    client = OpenRouterClient(
+        base_url="https://openrouter.ai/api/v1",
+        api_key="test-key",
+        model="m",
+        client=httpx.AsyncClient(transport=httpx.MockTransport(handler)),
+    )
+
+    await client.generate("oi")
+
+    assert set(corpos[0]) == {"model", "messages"}

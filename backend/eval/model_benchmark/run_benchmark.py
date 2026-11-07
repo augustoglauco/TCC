@@ -702,6 +702,7 @@ def _config_do_externo(candidato: dict, cliente_externo: OpenRouterClient) -> di
         "preco_1k_entrada": candidato["preco_1k_entrada"],
         "preco_1k_saida": candidato["preco_1k_saida"],
         "preco_conferido_em": candidato.get("preco_conferido_em", ""),
+        "extra_body": candidato.get("extra_body") or {},
         # MVP: sem seed (a API do OpenRouter não a garante entre provedores) e com a
         # temperatura padrão do provedor; o local roda com seed fixa. Diferença registrada
         # no README, não escondida.
@@ -842,6 +843,7 @@ def _criar_cliente_externo(candidato: dict, settings) -> OpenRouterClient:
         timeout_s=settings.external_llm_timeout_s,
         price_per_1k_input_tokens=candidato["preco_1k_entrada"],
         price_per_1k_output_tokens=candidato["preco_1k_saida"],
+        extra_body=candidato.get("extra_body"),
     )
 
 

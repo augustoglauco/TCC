@@ -83,6 +83,7 @@ class OpenRouterClient:
         price_per_1k_vision_output_tokens: float = 0.0,
         jev_model: str = "",
         jev_timeout_s: float = 10.0,
+        extra_body: dict[str, Any] | None = None,
     ) -> None:
         self._base_url = base_url.rstrip("/")
         self._api_key = api_key
@@ -114,6 +115,10 @@ class OpenRouterClient:
         # runtime pelo admin (mesmo padrão de `jev_model`, só `JEV_TIMEOUT_S`
         # via env/restart).
         self._jev_timeout_s = jev_timeout_s
+        # Campos extras do corpo de `generate` (ex.: `provider` fixo, `reasoning` desligado).
+        # Só o benchmark de candidatos externos usa; produção passa None. Nunca sobrescreve
+        # `model` nem `messages`.
+        self._extra_body = extra_body or {}
 
     @property
     def model(self) -> str:
@@ -177,7 +182,11 @@ class OpenRouterClient:
         response = await self._client.post(
             f"{self._base_url}/chat/completions",
             headers={"Authorization": f"Bearer {self._api_key}"},
-            json={"model": self._model, "messages": [{"role": "user", "content": prompt}]},
+            json={
+                **self._extra_body,
+                "model": self._model,
+                "messages": [{"role": "user", "content": prompt}],
+            },
             timeout=self._timeout_s,
         )
         response.raise_for_status()

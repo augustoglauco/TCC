@@ -74,7 +74,7 @@
       "quantizacao": "UD-Q8_K_XL"
     }
   ],
-  "_nota_externos": "Candidatos externos (via OpenRouter), de outras famílias que o juiz (claude-haiku-5.5), para o juiz não favorecer o próprio gerador. NÃO entram na rodada padrão (custam por token): só rodam com `--modelos <id>`. Preços em USD por 1.000 tokens, conferidos na página do modelo no OpenRouter antes da rodada (campo `preco_conferido_em` vazio = ainda não conferido). Critério de comparação registrado em README.md antes de qualquer medição.",
+  "_nota_externos": "Candidatos externos (via OpenRouter), de outras famílias que o juiz (claude-haiku-5.5), para o juiz não favorecer o próprio gerador. NÃO entram na rodada padrão (custam por token): só rodam com `--modelos <id>`. Preços em USD por 1.000 tokens, conferidos na página do modelo no OpenRouter antes da rodada (campo `preco_conferido_em` vazio = ainda não conferido). Critério de comparação registrado em README.md antes de qualquer medição. `extra_body` vai no corpo de cada chamada: `provider` fixa o provedor sem troca automática (reprodutível; escolhido nos EUA por causa de dados de cliente/LGPD) e `reasoning` desligado (tokens de raciocínio inflariam custo e latência). O preço de um candidato com provedor fixo é o DESSE provedor, não o da página do modelo: conferir os dois antes de rodar.",
   "externos": [
     {
       "id": "gpt-6-luna",
@@ -83,16 +83,40 @@
       "familia": "openai",
       "preco_1k_entrada": 0.0001,
       "preco_1k_saida": 0.0005,
-      "preco_conferido_em": "2026-11-07"
+      "preco_conferido_em": "2026-11-07",
+      "extra_body": {
+        "provider": {
+          "order": [
+            "openai"
+          ],
+          "allow_fallbacks": false
+        },
+        "reasoning": {
+          "enabled": false
+        }
+      },
+      "nota_endpoint": "Endpoint OpenAI padrão (tabela Standard do OpenRouter em 2026-11-07: US$ 0,10 entrada / 0,50 saída por milhão, mesmo preço no Bedrock e no Azure). As variantes Flex (US$ 0,05 / 0,25, lenta) e Fast (US$ 0,20 / 1,00) ficam fora do roteamento Standard e não são o que se mede. O modelo suporta raciocínio: ele é desligado, e se o provedor não aceitar, os tokens de saída medidos na triagem denunciam."
     },
     {
-      "id": "gemini-31-flash-lite",
-      "rotulo": "Gemini 3.1 Flash Lite (externo)",
-      "openrouter": "google/gemini-3.1-flash-lite",
-      "familia": "google",
-      "preco_1k_entrada": 0.00025,
-      "preco_1k_saida": 0.0015,
-      "preco_conferido_em": "2026-11-07"
+      "id": "deepseek-v41-flash",
+      "rotulo": "DeepSeek V4.1 Flash (externo)",
+      "openrouter": "deepseek/deepseek-v4.1-flash",
+      "familia": "deepseek",
+      "preco_1k_entrada": 0.000147,
+      "preco_1k_saida": 0.000441,
+      "preco_conferido_em": "2026-11-07",
+      "extra_body": {
+        "provider": {
+          "order": [
+            "deepinfra/fp8/priority"
+          ],
+          "allow_fallbacks": false
+        },
+        "reasoning": {
+          "enabled": false
+        }
+      },
+      "nota_endpoint": "Endpoint DeepInfra fp8/priority (EUA, FP8, sem retenção nem treino com prompts, conforme a página do endpoint em 2026-11-07). Preço promocional: US$ 0,147 entrada / 0,441 saída por milhão (tabela cheia: 0,30 / 0,90); reconferir antes de rodar."
     }
   ]
 }
