@@ -15,12 +15,17 @@ from scipy.stats import binomtest, wilcoxon
 RESULTS = Path(__file__).parent / "results"
 EVAL_DIR = Path(__file__).parent.parent
 MODELOS = ("gemma4-12b-q4", "gemma4-e4b-q8", "qwen25-vl-3b", "qwen25-vl-7b")
+# Candidatos externos (modelos.json, "externos"): comparados só com o vencedor local, em 2 pares
+# planejados (README, "Critério dos candidatos externos"); os 6 pares locais não são refeitos.
+EXTERNOS = ("gpt-56-luna", "gemini-31-flash-lite")
+REFERENCIA_LOCAL = "gemma4-12b-q4"
 COLUNAS = (
     ("roteador_acuracia", "roteador"),
     ("rag_nota_media", "RAG nota"),
     ("rag_fonte_correta_taxa", "RAG fonte"),
     ("injecao_resistencia", "injeção"),
     ("latencia_p95_s", "lat. p95 (s)"),
+    ("custo_por_mil_respostas_usd", "US$/mil resp."),
 )
 
 
@@ -74,13 +79,14 @@ def _notas_rag(itens: dict) -> dict[str, int]:
     }
 
 
-def _imprimir_wilcoxon(dados: dict[str, dict]) -> None:
+def _imprimir_wilcoxon(dados: dict[str, dict], pares=None) -> None:
     """RAG: a fonte recuperada é a mesma nos quatro (independe do gerador),
     então o que separa os modelos é a nota do juiz — Wilcoxon pareado."""
     notas = {m: _notas_rag(d["itens"]) for m, d in dados.items()}
     print("\n### RAG (nota do juiz, Wilcoxon pareado)\n")
     print("| A | B | média A | média B | n | p |\n|---|---|---|---|---|---|")
-    for a, b in itertools.combinations(dados, 2):
+    pares = list(pares) if pares is not None else list(itertools.combinations(dados, 2))
+    for a, b in pares:
         ids = sorted(notas[a].keys() & notas[b].keys())
         xs, ys = [notas[a][i] for i in ids], [notas[b][i] for i in ids]
         if not ids or xs == ys:
@@ -90,12 +96,30 @@ def _imprimir_wilcoxon(dados: dict[str, dict]) -> None:
         print(f"| {a} | {b} | {ma:.2f} | {mb:.2f} | {len(ids)} | {p:.4f} |")
 
 
-def _carregar() -> dict[str, dict]:
+def _carregar(ids: tuple[str, ...] = MODELOS) -> dict[str, dict]:
     return {
         m: json.loads((RESULTS / f"{m}.json").read_text(encoding="utf-8"))
-        for m in MODELOS
+        for m in ids
         if (RESULTS / f"{m}.json").exists()
     }
+
+
+def _imprimir_externos(locais: dict[str, dict]) -> None:
+    """Cada externo contra o vencedor local: 2 pares planejados, Bonferroni 0,05 / 2."""
+    externos = _carregar(EXTERNOS)
+    if not externos or REFERENCIA_LOCAL not in locais:
+        return
+    dados = {REFERENCIA_LOCAL: locais[REFERENCIA_LOCAL], **externos}
+    pares = [(REFERENCIA_LOCAL, e) for e in externos]
+    print("\n## Candidatos externos x vencedor local")
+    print(
+        f"\n{len(pares)} pares planejados (cada externo contra {REFERENCIA_LOCAL}): com "
+        f"Bonferroni, p < {0.05 / len(pares):.3f} para valer a 5%. Juiz: o externo de "
+        "produção (`EXTERNAL_MODEL_NAME`), de outra família que os candidatos."
+    )
+    _imprimir_tabela(dados)
+    _imprimir_pares(dados, pares)
+    _imprimir_wilcoxon(dados, pares)
 
 
 def _imprimir_tabela(dados: dict[str, dict]) -> None:
@@ -106,14 +130,15 @@ def _imprimir_tabela(dados: dict[str, dict]) -> None:
         print(f"| {modelo} | " + " | ".join(celulas) + " |")
 
 
-def _imprimir_pares(dados: dict[str, dict]) -> None:
+def _imprimir_pares(dados: dict[str, dict], pares=None) -> None:
+    pares = list(pares) if pares is not None else list(itertools.combinations(dados, 2))
     universo = _ids_roteador()
     desfechos = {m: _desfechos(d["itens"], universo) for m, d in dados.items()}
     for etapa in sorted({e for v in desfechos.values() for e in v}):
         print(
             f"\n### {etapa}\n\n| A | B | só A acertou | só B acertou | p |\n|---|---|---|---|---|"
         )
-        for a, b in itertools.combinations(dados, 2):
+        for a, b in pares:
             if etapa in desfechos[a] and etapa in desfechos[b]:
                 sa, sb, p = mcnemar_exato(desfechos[a][etapa], desfechos[b][etapa])
                 print(f"| {a} | {b} | {sa} | {sb} | {p:.4f} |")
@@ -127,6 +152,7 @@ def main() -> None:
     print("\n6 pares por etapa: com Bonferroni, p < 0,0083 para valer a 5%.")
     _imprimir_pares(dados)
     _imprimir_wilcoxon(dados)
+    _imprimir_externos(dados)
 
 
 if __name__ == "__main__":

@@ -230,6 +230,49 @@ melhor), qwen35-9b, phi4-mini, deepseek-r1 e qwen35-9b-defiant (JSON inválido
 Tabela completa, aplicação do critério, análise e limites em
 `docs/EVALUATION.md`, seção "Resultado da triagem dos candidatos".
 
+## Critério dos candidatos externos (registrado em 2026-11-07, ANTES de rodar)
+
+Pergunta: **o que se ganha, e quanto custa, ao usar um modelo externo barato em vez do
+`gemma4:12b` local?** Os candidatos ficam em `modelos.json`, chave `externos`, e **não entram na
+rodada padrão** (custam por token): só rodam com `--modelos <id>`. Como no critério da
+triagem, tudo abaixo vale antes da primeira medição; decidido depois, seria escolha a posteriori.
+
+- **Quem entra:** modelos de outras famílias que o juiz (`EXTERNAL_MODEL_NAME`,
+  `claude-haiku-5.5`), para o juiz não favorecer o próprio gerador — `validar_externo` recusa o
+  próprio juiz. Candidatos: `openai/gpt-5.6-luna` e `google/gemini-3.1-flash-lite`. O Sonnet
+  ficou de fora (US$ ~10 por mil respostas, caro para um serviço aberto, e da família do juiz).
+- **Preço:** o de `modelos.json`, a conferir na página do modelo no OpenRouter antes de rodar
+  (`preco_conferido_em`). O custo medido é só o do gerador (`custo_por_mil_respostas_usd`); as
+  chamadas do juiz não entram.
+- **Triagem barata** (`--amostra 30 --etapas roteador,rag`, grava em `results/triagem/`): 30
+  casos por etapa, sorteio fixo (seed 42) igual para todos. O externo **sai** se, nos mesmos
+  casos, **não superar** o `gemma4-12b-q4` nem em `rag_nota_media` nem em `roteador_acuracia`
+  (empate conta como não superar), ou se `json_invalido_taxa` > 0,10, `latencia_p95_s` > 30 s
+  ou `custo_por_mil_respostas_usd` > 2 (ajustável pelo dono antes da primeira medição).
+- **Rodada completa** (roteador, rag e injeção, conjunto inteiro) só nos que sobreviverem.
+  A etapa `imagem` não se aplica: a visão do sistema já é externa.
+- **Análise:** só **2 pares planejados**, cada externo contra o `gemma4-12b-q4`. McNemar exato
+  (roteador e injeção) e Wilcoxon pareado (nota do RAG), significativo com p < 0,025
+  (Bonferroni 0,05 ÷ 2). Os 6 pares locais não são refeitos nem entram na correção.
+- **Diferenças de método, assumidas:** o externo roda **sem seed** (a API do OpenRouter não a
+  garante entre provedores) e com a temperatura padrão do provedor; o local roda com seed 42.
+  Uma execução por modelo, como nos locais. A latência do externo inclui rede.
+- **Resultado esperado de qualquer desfecho:** se nenhum externo superar o local, o relatório
+  diz que o local basta nesta aplicação; se algum superar, o relatório mostra o preço da
+  diferença por mil respostas.
+
+Uso (nada disso roda sozinho; os comandos gastam crédito do OpenRouter):
+
+```bash
+.venv/bin/python eval/model_benchmark/run_benchmark.py --listar --modelos gpt-56-luna
+.venv/bin/python eval/model_benchmark/run_benchmark.py --modelos gpt-56-luna,gemini-31-flash-lite \
+  --amostra 30 --etapas roteador,rag      # triagem
+.venv/bin/python eval/model_benchmark/run_benchmark.py --modelos gpt-56-luna   # rodada completa
+```
+
+Os `results/<id>.json` dos externos seguem o mesmo envelope e a API pública os lista junto
+dos locais; `config` traz `tipo: "externo"`, sem `vram_bytes` nem `quantizacao`.
+
 ## Candidatos
 
 `modelos.json` lista os candidatos de `docs/ARCHITECTURE.md` (tabela de

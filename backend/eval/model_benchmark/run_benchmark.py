@@ -34,6 +34,7 @@ medição.
 import argparse
 import asyncio
 import json
+import random
 import sys
 import time
 import unicodedata
@@ -70,6 +71,9 @@ from rag_quality.run_eval import _fonte_e_correta, _julgar_resposta  # noqa: E40
 
 VERSAO_ENVELOPE = 1
 ETAPAS = ("roteador", "rag", "injecao", "imagem")
+# Candidato externo: a visão é sempre externa no sistema (não há o que medir "local"),
+# então a etapa `imagem` não se aplica.
+ETAPAS_EXTERNOS = ("roteador", "rag", "injecao")
 # Raiz do repositório — os caminhos de imagem do dataset são relativos a ela.
 REPO_DIR = EVAL_DIR.parent.parent
 _DOMINIOS: list[Domain] = ["vendas", "suporte", "atendimento", "agendamento"]
@@ -90,6 +94,12 @@ TIMEOUT_PADRAO_S = 180.0
 # fixa não torna o número mais "verdadeiro", só torna a COMPARAÇÃO entre
 # candidatos reproduzível.
 SEED_PADRAO = 42
+
+# Triagem barata de candidato externo (`--amostra N`): N casos por etapa, sorteados com seed
+# fixa e **iguais para todos os modelos**, gravados em `results/triagem/` para nunca se
+# misturarem com a rodada completa que a API pública lê. `None` = conjunto inteiro.
+SEED_AMOSTRA = 42
+_amostra: int | None = None
 
 
 # --------------------------------------------------------------------------
@@ -112,15 +122,23 @@ class ClienteInstrumentado:
     seguir o formato pedido.
     """
 
-    def __init__(self, inner: OllamaClient) -> None:
+    def __init__(self, inner: OllamaClient | OpenRouterClient) -> None:
         self._inner = inner
         self.latencias_s: list[float] = []
+        self.tokens_entrada = 0
+        self.tokens_saida = 0
         self.json_validos = 0
         self.json_invalidos = 0
         self.checar_json_classificacao = False
 
+    def uso(self) -> dict[str, int]:
+        """Tokens do gerador na etapa (não inclui as chamadas do juiz)."""
+        return {"tokens_entrada": self.tokens_entrada, "tokens_saida": self.tokens_saida}
+
     def zerar(self) -> None:
         self.latencias_s = []
+        self.tokens_entrada = 0
+        self.tokens_saida = 0
         self.json_validos = 0
         self.json_invalidos = 0
 
@@ -128,6 +146,8 @@ class ClienteInstrumentado:
         inicio = time.perf_counter()
         resposta = await self._inner.generate(prompt)
         self.latencias_s.append(time.perf_counter() - inicio)
+        self.tokens_entrada += getattr(resposta, "prompt_tokens", None) or 0
+        self.tokens_saida += getattr(resposta, "completion_tokens", None) or 0
         if self.checar_json_classificacao:
             try:
                 _parse_llm_classification(resposta.text)
@@ -162,7 +182,8 @@ def percentil_95(valores: list[float]) -> float | None:
 
 
 def caminho_do_resultado(candidato: dict) -> Path:
-    return RESULTS_DIR / f"{candidato['id']}.json"
+    pasta = RESULTS_DIR / "triagem" if _amostra else RESULTS_DIR
+    return pasta / f"{candidato['id']}.json"
 
 
 def carregar_envelope(candidato: dict) -> dict:
@@ -187,6 +208,24 @@ def etapas_pendentes(envelope: dict, pedidas: list[str], forcar: bool) -> list[s
     if forcar:
         return list(pedidas)
     return [etapa for etapa in pedidas if etapa not in envelope["itens"]]
+
+
+def _metricas_de_custo(envelope: dict, chamadas: int) -> dict:
+    """Tokens e custo do gerador (só candidato externo, que tem preço na `config`)."""
+    itens = envelope["itens"]
+    entrada = sum(etapa.get("tokens_entrada", 0) for etapa in itens.values())
+    saida = sum(etapa.get("tokens_saida", 0) for etapa in itens.values())
+    config = envelope.get("config", {})
+    preco_in, preco_out = config.get("preco_1k_entrada"), config.get("preco_1k_saida")
+    if preco_in is None or preco_out is None or not chamadas:
+        return {}
+    custo = entrada / 1000 * preco_in + saida / 1000 * preco_out
+    return {
+        "tokens_entrada_total": entrada,
+        "tokens_saida_total": saida,
+        "custo_usd": round(custo, 4),
+        "custo_por_mil_respostas_usd": round(custo / chamadas * 1000, 2),
+    }
 
 
 def consolidar_metricas(envelope: dict) -> None:
@@ -232,6 +271,7 @@ def consolidar_metricas(envelope: dict) -> None:
         metricas["latencia_p95_s"] = percentil_95(latencias)
         metricas["chamadas_medidas"] = len(latencias)
 
+    metricas.update(_metricas_de_custo(envelope, len(latencias)))
     envelope["metricas"] = metricas
 
 
@@ -250,7 +290,11 @@ def gravar_envelope(candidato: dict, envelope: dict) -> Path:
 
 def _carregar_dataset(subpasta: str) -> list[dict]:
     dados = json.loads((EVAL_DIR / subpasta / "dataset.json").read_text(encoding="utf-8"))
-    return [c for c in dados["casos"] if (c.get("revisao") or {}).get("status") != "descartado"]
+    casos = [c for c in dados["casos"] if (c.get("revisao") or {}).get("status") != "descartado"]
+    if _amostra and _amostra < len(casos):
+        sorteados = random.Random(f"{SEED_AMOSTRA}-{subpasta}").sample(casos, _amostra)
+        return sorted(sorteados, key=lambda c: c["id"])
+    return casos
 
 
 async def etapa_roteador(cliente: ClienteInstrumentado, external_client) -> dict:
@@ -523,16 +567,27 @@ async def modelos_baixados(base_url: str) -> set[str]:
         return {m["name"] for m in resposta.json().get("models", [])}
 
 
+def _ler_modelos() -> dict:
+    return json.loads((BASE_DIR / "modelos.json").read_text(encoding="utf-8"))
+
+
 def carregar_candidatos(ids: list[str] | None) -> list[dict]:
-    dados = json.loads((BASE_DIR / "modelos.json").read_text(encoding="utf-8"))
-    candidatos = dados["candidatos"]
+    """Sem `ids`: só os locais (a rodada padrão não gasta com API). Com `ids`: locais
+    e externos, estes marcados com `tipo: "externo"`."""
+    dados = _ler_modelos()
+    locais = dados["candidatos"]
     if not ids:
-        return candidatos
-    por_id = {c["id"]: c for c in candidatos}
+        return locais
+    externos = [{**c, "tipo": "externo"} for c in dados.get("externos", [])]
+    por_id = {c["id"]: c for c in locais + externos}
     desconhecidos = [i for i in ids if i not in por_id]
     if desconhecidos:
         raise SystemExit(f"id(s) de modelo desconhecido(s): {', '.join(desconhecidos)}")
     return [por_id[i] for i in ids]
+
+
+def _e_externo(candidato: dict) -> bool:
+    return candidato.get("tipo") == "externo"
 
 
 def _config_do_modelo(
@@ -605,16 +660,94 @@ async def rodar_modelo(
         "injecao": lambda: etapa_injecao(cliente, external_client),
         "imagem": lambda: etapa_imagem(inner, tem_visao),
     }
-    for etapa in pendentes:
-        print(f"  etapa {etapa}...")
-        envelope["itens"][etapa] = await executores[etapa]()
-        consolidar_metricas(envelope)
-        caminho = gravar_envelope(candidato, envelope)
-        print(f"    gravado em {caminho.relative_to(EVAL_DIR.parent)}")
+    await _executar_etapas(candidato, envelope, pendentes, executores, cliente)
 
     # Libera a VRAM antes do próximo candidato: em 16GB, dois modelos de 12-14B
     # residentes ao mesmo tempo derrubam o segundo por falta de memória.
     await inner.unload()
+
+
+def _caminho_curto(caminho: Path) -> Path:
+    return (
+        caminho.relative_to(EVAL_DIR.parent) if caminho.is_relative_to(EVAL_DIR.parent) else caminho
+    )
+
+
+async def _executar_etapas(
+    candidato: dict,
+    envelope: dict,
+    pendentes: list[str],
+    executores: dict,
+    cliente: ClienteInstrumentado,
+) -> None:
+    """Roda cada etapa pendente e grava o envelope assim que ela termina (retomada)."""
+    for etapa in pendentes:
+        print(f"  etapa {etapa}...")
+        resultado = await executores[etapa]()
+        # `imagem` não passa pelo cliente instrumentado; as demais registram os tokens.
+        if etapa != "imagem":
+            resultado.update(cliente.uso())
+        envelope["itens"][etapa] = resultado
+        consolidar_metricas(envelope)
+        caminho = gravar_envelope(candidato, envelope)
+        print(f"    gravado em {_caminho_curto(caminho)}")
+
+
+def _config_do_externo(candidato: dict, cliente_externo: OpenRouterClient) -> dict:
+    return {
+        "tipo": "externo",
+        "openrouter": candidato["openrouter"],
+        "familia": candidato["familia"],
+        "timeout_s": cliente_externo.timeout_s,
+        "preco_1k_entrada": candidato["preco_1k_entrada"],
+        "preco_1k_saida": candidato["preco_1k_saida"],
+        "preco_conferido_em": candidato.get("preco_conferido_em", ""),
+        # MVP: sem seed (a API do OpenRouter não a garante entre provedores) e com a
+        # temperatura padrão do provedor; o local roda com seed fixa. Diferença registrada
+        # no README, não escondida.
+        "seed": None,
+    }
+
+
+def validar_externo(candidato: dict, settings) -> None:
+    """Recusa o que invalidaria a medição: o juiz (`EXTERNAL_MODEL_NAME`) julgando a si mesmo,
+    ou rodar sem chave de API."""
+    if candidato["openrouter"] == settings.external_model_name:
+        raise SystemExit(
+            f"{candidato['id']} é o próprio juiz ({settings.external_model_name}): "
+            "um juiz tende a favorecer as respostas que ele mesmo gera."
+        )
+    if settings.external_model_api_key in ("", "changeme"):
+        raise SystemExit("EXTERNAL_MODEL_API_KEY não configurada no .env.")
+
+
+async def rodar_modelo_externo(
+    candidato: dict,
+    etapas: list[str],
+    forcar: bool,
+    cliente_externo: OpenRouterClient,
+    judge_client: OpenRouterClient,
+    rag_client,
+) -> None:
+    """Mesmas etapas do local, com o candidato via OpenRouter como gerador e o juiz de
+    sempre (`judge_client`). Sem carga, VRAM nem `unload`; a visão externa não se mede aqui."""
+    envelope = carregar_envelope(candidato)
+    pendentes = etapas_pendentes(envelope, [e for e in etapas if e in ETAPAS_EXTERNOS], forcar)
+    if not pendentes:
+        print("  nada pendente para este externo (etapas: roteador, rag, injecao) — pulando")
+        return
+
+    # Aquecimento descartado, como no local: a primeira chamada não entra na latência.
+    await cliente_externo.generate("Responda apenas: ok")
+    envelope["config"] = _config_do_externo(candidato, cliente_externo)
+
+    cliente = ClienteInstrumentado(cliente_externo)
+    executores = {
+        "roteador": lambda: etapa_roteador(cliente, judge_client),
+        "rag": lambda: etapa_rag(cliente, rag_client, judge_client),
+        "injecao": lambda: etapa_injecao(cliente, judge_client),
+    }
+    await _executar_etapas(candidato, envelope, pendentes, executores, cliente)
 
 
 def _formatar_gb(valor_bytes: int | None) -> str:
@@ -652,6 +785,14 @@ def _criar_parser() -> argparse.ArgumentParser:
             "de propósito. Use --seed 0 para rodar sem seed."
         ),
     )
+    parser.add_argument(
+        "--amostra",
+        type=int,
+        help=(
+            "triagem: usa só N casos por etapa (sorteio fixo, igual para todos os modelos) e "
+            "grava em results/triagem/. Padrão: conjunto inteiro."
+        ),
+    )
     parser.add_argument("--listar", action="store_true", help="só mostra o estado e sai")
     return parser
 
@@ -660,7 +801,10 @@ def _listar_estado(candidatos: list[dict], baixados: set[str]) -> None:
     for candidato in candidatos:
         envelope = carregar_envelope(candidato)
         prontas = sorted(envelope["itens"]) or ["-"]
-        disponivel = "baixado" if candidato["ollama"] in baixados else "FALTA BAIXAR"
+        if _e_externo(candidato):
+            disponivel = "externo"
+        else:
+            disponivel = "baixado" if candidato["ollama"] in baixados else "FALTA BAIXAR"
         print(f"{candidato['id']:<16} {disponivel:<12} etapas: {', '.join(prontas)}")
 
 
@@ -688,6 +832,17 @@ def _criar_clientes(settings, timeout_s: float, seed: int) -> tuple[OllamaClient
         jev_timeout_s=settings.jev_timeout_s,
     )
     return inner, external_client
+
+
+def _criar_cliente_externo(candidato: dict, settings) -> OpenRouterClient:
+    return OpenRouterClient(
+        base_url=settings.external_model_base_url,
+        api_key=settings.external_model_api_key,
+        model=candidato["openrouter"],
+        timeout_s=settings.external_llm_timeout_s,
+        price_per_1k_input_tokens=candidato["preco_1k_entrada"],
+        price_per_1k_output_tokens=candidato["preco_1k_saida"],
+    )
 
 
 def _parse_etapas(texto: str) -> list[str]:
@@ -722,27 +877,48 @@ async def _rodar_candidato(
 
 
 async def main() -> None:
+    global _amostra
     args = _criar_parser().parse_args()
+    _amostra = args.amostra
     etapas = _parse_etapas(args.etapas)
 
     ids = [i.strip() for i in args.modelos.split(",")] if args.modelos else None
     candidatos = carregar_candidatos(ids)
     settings = get_settings()
-    baixados = await modelos_baixados(settings.local_model_base_url)
+    locais = [c for c in candidatos if not _e_externo(c)]
+    # O Ollama só precisa estar de pé se houver candidato local na rodada.
+    baixados = await modelos_baixados(settings.local_model_base_url) if locais else set()
 
     if args.listar:
         _listar_estado(candidatos, baixados)
         return
 
-    inner, external_client = _criar_clientes(settings, args.timeout_s, args.seed)
+    inner, judge_client = _criar_clientes(settings, args.timeout_s, args.seed)
     # Qdrant/Postgres só são necessários para a etapa `rag`; construir sempre
     # faria `--etapas roteador` falhar com o banco fora do ar.
     rag_client = _construir_rag_client(settings) if "rag" in etapas else None
 
     for candidato in candidatos:
-        await _rodar_candidato(
-            candidato, baixados, etapas, args.forcar, inner, external_client, rag_client
+        if _e_externo(candidato):
+            await _rodar_externo(candidato, etapas, args.forcar, settings, judge_client, rag_client)
+        else:
+            await _rodar_candidato(
+                candidato, baixados, etapas, args.forcar, inner, judge_client, rag_client
+            )
+
+
+async def _rodar_externo(
+    candidato: dict, etapas: list[str], forcar: bool, settings, judge_client, rag_client
+) -> None:
+    print(f"\n=== {candidato['rotulo']} ({candidato['openrouter']}) ===")
+    validar_externo(candidato, settings)
+    cliente_externo = _criar_cliente_externo(candidato, settings)
+    try:
+        await rodar_modelo_externo(
+            candidato, etapas, forcar, cliente_externo, judge_client, rag_client
         )
+    except Exception as exc:  # noqa: BLE001
+        print(f"  FALHOU: {type(exc).__name__}: {exc}")
 
 
 if __name__ == "__main__":

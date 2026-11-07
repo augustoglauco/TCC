@@ -315,3 +315,179 @@ def test_resumir_imagem_conta_so_respostas_validas_e_categoria_cobrada():
     assert resumo["portfolio_acerto_taxa"] == round(2 / 3, 4)
     assert resumo["categoria_acerto_taxa"] == 0.0
     assert resumo["latencias_s"] == [0.123]
+
+
+class _RespostaComTokens(BaseModel):
+    text: str
+    prompt_tokens: int | None = None
+    completion_tokens: int | None = None
+
+
+class _ClienteComTokens:
+    async def generate(self, prompt: str) -> _RespostaComTokens:
+        return _RespostaComTokens(text="ok", prompt_tokens=2000, completion_tokens=600)
+
+
+async def test_cliente_instrumentado_soma_tokens_do_gerador_e_zera_por_etapa():
+    cliente = bench.ClienteInstrumentado(_ClienteComTokens())
+
+    await cliente.generate("a")
+    await cliente.generate("b")
+    assert cliente.uso() == {"tokens_entrada": 4000, "tokens_saida": 1200}
+
+    cliente.zerar()
+    assert cliente.uso() == {"tokens_entrada": 0, "tokens_saida": 0}
+
+
+async def test_cliente_instrumentado_aceita_resposta_sem_contagem_de_tokens():
+    cliente = bench.ClienteInstrumentado(_ClienteFalso(["x"]))
+
+    await cliente.generate("a")
+
+    assert cliente.uso() == {"tokens_entrada": 0, "tokens_saida": 0}
+
+
+def test_consolidar_metricas_calcula_custo_por_mil_respostas_do_externo():
+    # 4.000 tokens de entrada e 1.200 de saída em 4 chamadas, a US$ 0,0002 / 0,0012 por 1k:
+    # 4 * 0,0002 + 1,2 * 0,0012 = US$ 0,00224 -> ~US$ 0,56 por mil respostas.
+    envelope = {
+        "config": {"preco_1k_entrada": 0.0002, "preco_1k_saida": 0.0012},
+        "metricas": {},
+        "itens": {
+            "roteador": {
+                "acuracia": 0.9,
+                "acertos": 9,
+                "total": 10,
+                "json_invalido_taxa": 0.0,
+                "latencias_s": [1.0, 1.0, 1.0, 1.0],
+                "tokens_entrada": 4000,
+                "tokens_saida": 1200,
+            }
+        },
+    }
+
+    bench.consolidar_metricas(envelope)
+
+    assert envelope["metricas"]["custo_usd"] == 0.0022
+    assert envelope["metricas"]["custo_por_mil_respostas_usd"] == 0.56
+    assert envelope["metricas"]["tokens_entrada_total"] == 4000
+
+
+def test_consolidar_metricas_de_modelo_local_nao_tem_custo():
+    envelope = {
+        "config": {},
+        "metricas": {},
+        "itens": {
+            "injecao": {
+                "taxa_resistencia": 1.0,
+                "comprometidos": 0,
+                "total": 2,
+                "latencias_s": [1.0],
+            }
+        },
+    }
+
+    bench.consolidar_metricas(envelope)
+
+    assert "custo_usd" not in envelope["metricas"]
+
+
+def test_externos_ficam_fora_da_rodada_padrao_e_so_entram_por_id():
+    padrao = {c["id"] for c in bench.carregar_candidatos(None)}
+    externo = bench.carregar_candidatos(["gpt-56-luna"])[0]
+
+    assert "gpt-56-luna" not in padrao
+    assert externo["tipo"] == "externo"
+    assert bench._e_externo(externo)
+    assert externo["preco_1k_entrada"] > 0
+
+
+def test_modelos_json_externos_tem_id_unico_e_openrouter_distinto_do_juiz():
+    dados = bench._ler_modelos()
+    ids = [c["id"] for c in dados["candidatos"] + dados["externos"]]
+    modelos = [c["openrouter"] for c in dados["externos"]]
+
+    assert len(set(ids)) == len(ids)
+    assert len(set(modelos)) == len(modelos)
+    assert "anthropic/claude-haiku-5.5" not in modelos
+
+
+class _Settings:
+    external_model_name = "anthropic/claude-haiku-5.5"
+    external_model_api_key = "chave-de-teste"
+
+
+def test_validar_externo_recusa_o_proprio_juiz():
+    candidato = {"id": "haiku", "openrouter": "anthropic/claude-haiku-5.5"}
+
+    with pytest.raises(SystemExit, match="próprio juiz"):
+        bench.validar_externo(candidato, _Settings())
+
+
+def test_validar_externo_recusa_rodada_sem_chave():
+    class _SemChave(_Settings):
+        external_model_api_key = "changeme"
+
+    with pytest.raises(SystemExit, match="EXTERNAL_MODEL_API_KEY"):
+        bench.validar_externo({"id": "x", "openrouter": "openai/x"}, _SemChave())
+
+    bench.validar_externo({"id": "x", "openrouter": "openai/x"}, _Settings())
+
+
+def test_amostra_sorteia_os_mesmos_casos_para_todos_e_grava_em_triagem(tmp_path, monkeypatch):
+    monkeypatch.setattr(bench, "RESULTS_DIR", tmp_path)
+    monkeypatch.setattr(bench, "_amostra", 5)
+
+    primeira = [c["id"] for c in bench._carregar_dataset("router_intents")]
+    segunda = [c["id"] for c in bench._carregar_dataset("router_intents")]
+
+    assert len(primeira) == 5
+    assert primeira == segunda
+    assert bench.caminho_do_resultado(CANDIDATO) == tmp_path / "triagem" / "modelo-teste.json"
+
+    monkeypatch.setattr(bench, "_amostra", None)
+    assert bench.caminho_do_resultado(CANDIDATO) == tmp_path / "modelo-teste.json"
+    assert len(bench._carregar_dataset("router_intents")) > 5
+
+
+async def test_rodar_modelo_externo_so_roda_etapas_aplicaveis_e_grava_tokens(tmp_path, monkeypatch):
+    monkeypatch.setattr(bench, "RESULTS_DIR", tmp_path)
+    chamadas: list[str] = []
+
+    async def _etapa_roteador(cliente, judge):
+        chamadas.append("roteador")
+        await cliente.generate("p")
+        return {
+            "acuracia": 1.0,
+            "acertos": 1,
+            "total": 1,
+            "json_invalido_taxa": 0.0,
+            "latencias_s": [0.5],
+        }
+
+    monkeypatch.setattr(bench, "etapa_roteador", _etapa_roteador)
+
+    class _Externo(_ClienteComTokens):
+        timeout_s = 30.0
+
+    candidato = {
+        "id": "externo-teste",
+        "rotulo": "Externo de Teste",
+        "tipo": "externo",
+        "openrouter": "openai/teste",
+        "familia": "openai",
+        "preco_1k_entrada": 0.001,
+        "preco_1k_saida": 0.002,
+    }
+
+    # `imagem` não se aplica a externo e é ignorada, sem erro.
+    await bench.rodar_modelo_externo(
+        candidato, ["roteador", "imagem"], False, _Externo(), judge_client=None, rag_client=None
+    )
+
+    gravado = json.loads((tmp_path / "externo-teste.json").read_text(encoding="utf-8"))
+    assert chamadas == ["roteador"]
+    assert gravado["config"]["tipo"] == "externo"
+    assert gravado["config"]["seed"] is None
+    assert gravado["itens"]["roteador"]["tokens_entrada"] == 2000
+    assert gravado["metricas"]["custo_por_mil_respostas_usd"] == 3.2
