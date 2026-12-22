@@ -76,6 +76,7 @@ Você não precisa apenas digitar! O nosso assistente entende **Texto**, **Voz (
 * Não quer digitar? Clique no botão do **Microfone** no chat.
 * Fale a sua dúvida normalmente (ex.: *"Qual o prazo de entrega para o CEP 01001-000?"*).
 * Clique novamente no botão para finalizar a gravação. O assistente converterá a sua fala em texto automaticamente e responderá em seguida!
+* O navegador só libera o microfone em conexão segura. Abra o site pelo endereço `https://augustoglauco.duckdns.org:3443`. Pelo endereço `http://…:3001`, o botão aparece desativado com o aviso "exige conexão segura (HTTPS)"; nesse caso, você ainda pode arrastar um arquivo de áudio (mp3, wav, m4a, ogg) para a janela do chat.
 
 ---
 

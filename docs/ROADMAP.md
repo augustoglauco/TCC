@@ -2397,6 +2397,16 @@ revisar editando JSON na mão é o cenário de 12 h que ela existe para evitar.
       Resultados (triagem, rodada completa, roteador, RAG documentos/banco,
       imagem, injeção, latência e pendências), Conclusões e Referências.
       Pendente do dono: o número de matrícula no rodapé ainda é placeholder
+- [x] Fix (2026-12-22): gravação de áudio do chat desativada pelo endereço
+      público ("não suportada neste navegador"). Causa: o navegador só cria
+      `navigator.mediaDevices` em página HTTPS ou `localhost`, e o site era só
+      `http://…:3001`. O Caddy do MCP B2B passa a publicar o site em
+      `https://augustoglauco.duckdns.org:3443` (`/api/*` → 8000, resto →
+      3001, mesmo certificado); `getApiBaseUrl()` usa a própria origem em
+      https; o `AudioRecorder` diz "exige conexão segura" e sugere arrastar um
+      arquivo. Decisão em `docs/ARCHITECTURE.md`; passos em `goup.md`.
+      Pendente do dono: regra de firewall da 3443 no Windows e encaminhamento
+      da porta no roteador (R2, R5)
 - [ ] Avaliação sobre a nova ingestão (2026-11-07). **Banco: feito** (executor
       `eval/rag_banco/run_eval.py`, 56 de 80, 56 de 68 sem a comparação, que
       fica à parte como lacuna do MVP; resultados em `docs/EVALUATION.md`).

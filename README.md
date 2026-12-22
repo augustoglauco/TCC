@@ -114,7 +114,7 @@ Este projeto consiste em um **Assistente Virtual Multimodal** projetado para aut
 ### Infraestrutura & DevOps
 - **Containerização**: Docker & Docker Compose (PostgreSQL, Qdrant).
 - **Hardware de Desenvolvimento**: GPU NVIDIA com 16GB VRAM e driver com suporte a CUDA.
-- **Acesso Público**: Caddy + DuckDNS para o endpoint HTTPS do MCP B2B (ver `goup.md`).
+- **Acesso Público**: Caddy + DuckDNS para o HTTPS do MCP B2B (porta 8443) e do site com a API (porta 3443, necessária para o microfone do chat funcionar fora de `localhost`) — ver `goup.md`.
 
 ---
 
@@ -131,7 +131,7 @@ O projeto adota a estrutura de monorepo, mantendo backend, frontend, testes e do
 ├── goup.md · g.sh · testar.sh  # Instalação/subida do ambiente e teste local (GPU/Ollama)
 ├── scripts/                    # checar_mudanca.py (gate de pré-commit proporcional à mudança)
 ├── testes_locais/              # Relatórios do ./testar.sh
-├── infra/caddy/                # Proxy reverso HTTPS do MCP B2B público
+├── infra/caddy/                # Proxy reverso HTTPS do MCP B2B público e do site
 ├── cliente-b2b/                # Cliente de referência do MCP B2B para parceiros (Streamlit)
 ├── docs/                       # Documentação técnica e fonte de verdade
 │   ├── ARCHITECTURE.md         # Arquitetura, requisitos e escopo do MVP

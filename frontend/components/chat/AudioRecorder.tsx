@@ -53,6 +53,11 @@ export default function AudioRecorder({
     typeof navigator.mediaDevices?.getUserMedia === "function" &&
     typeof window !== "undefined" &&
     typeof window.MediaRecorder !== "undefined";
+  // O navegador só expõe o microfone em página segura (HTTPS ou localhost):
+  // aberto por http://<domínio>:3001, `navigator.mediaDevices` nem existe,
+  // embora o navegador saiba gravar (ver docs/ARCHITECTURE.md, decisão de
+  // 2026-12-22).
+  const isInsecurePage = typeof window !== "undefined" && window.isSecureContext === false;
 
   async function startRecording() {
     setError(null);
@@ -105,8 +110,16 @@ export default function AudioRecorder({
       <button
         type="button"
         disabled
-        title="Gravação de áudio não é suportada neste navegador."
-        aria-label="Gravação de áudio não suportada neste navegador"
+        title={
+          isInsecurePage
+            ? "A gravação de áudio exige conexão segura (HTTPS). Abra o site pelo endereço https ou arraste um arquivo de áudio para o chat."
+            : "Gravação de áudio não é suportada neste navegador."
+        }
+        aria-label={
+          isInsecurePage
+            ? "Gravação de áudio exige conexão segura (HTTPS)"
+            : "Gravação de áudio não suportada neste navegador"
+        }
         className="rounded border border-gray-300 px-3 py-2 text-sm text-gray-400"
       >
         🎤

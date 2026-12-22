@@ -25,16 +25,27 @@ describe("getApiBaseUrl", () => {
     expect(getApiBaseUrl()).toBe("http://backend:8000");
   });
 
-  it("deriva do hostname/protocolo da própria página quando a env var não está definida", () => {
+  it("em http, deriva do hostname da própria página com a porta 8000", () => {
     delete process.env.NEXT_PUBLIC_API_BASE_URL;
+    vi.stubGlobal("location", {
+      protocol: "http:",
+      hostname: "augustoglauco.duckdns.org",
+      origin: "http://augustoglauco.duckdns.org:3001",
+    });
 
-    expect(getApiBaseUrl()).toBe(`${window.location.protocol}//${window.location.hostname}:8000`);
+    expect(getApiBaseUrl()).toBe("http://augustoglauco.duckdns.org:8000");
   });
 
-  it("usa https quando a página é servida via https (mixed content, achado no code-review 2026-09-24)", () => {
+  it("em https, usa a própria origem da página (o Caddy da 3443 repassa /api ao backend)", () => {
+    // Sem isso, a página https chamaria https://...:8000, que não fala TLS
+    // (e http://...:8000 seria bloqueado como mixed content).
     delete process.env.NEXT_PUBLIC_API_BASE_URL;
-    vi.stubGlobal("location", { protocol: "https:", hostname: "augustoglauco.duckdns.org" });
+    vi.stubGlobal("location", {
+      protocol: "https:",
+      hostname: "augustoglauco.duckdns.org",
+      origin: "https://augustoglauco.duckdns.org:3443",
+    });
 
-    expect(getApiBaseUrl()).toBe("https://augustoglauco.duckdns.org:8000");
+    expect(getApiBaseUrl()).toBe("https://augustoglauco.duckdns.org:3443");
   });
 });

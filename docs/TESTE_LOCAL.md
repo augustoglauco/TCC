@@ -141,6 +141,9 @@ estão nos próprios passos.
    sistema nega e pede um comprovante legível; use o arquivo original, não uma
    cópia reduzida.
 5. **Áudio (R2, R5):** gravar uma pergunta e ver a transcrição entrar no chat.
+   O microfone só funciona em `https://augustoglauco.duckdns.org:3443` ou em
+   `http://localhost:3001`; pelo IP da LAN ou pelo domínio em `http://`, o
+   botão fica desativado ("exige conexão segura").
 6. **Agendamento (R11):** pedir uma visita; conferir o evento no Google
    Calendar (roteiro detalhado na seção anterior).
 7. **Tom e atendimento humano (R8):** escrever com frustração; a conversa vai

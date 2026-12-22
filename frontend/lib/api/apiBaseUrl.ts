@@ -15,12 +15,13 @@ export function getApiBaseUrl(): string {
     return process.env.NEXT_PUBLIC_API_BASE_URL.replace(/\/+$/, "");
   }
   if (typeof window !== "undefined") {
-    // Achado no code-review (2026-09-24): protocolo fixo em "http" quebrava
-    // em mixed content assim que a página era aberta via https (ex.: atrás
-    // de um proxy reverso com TLS) — o navegador bloqueia toda chamada
-    // fetch para um recurso http a partir de uma página https. Usa o mesmo
-    // protocolo da própria página em vez de fixar "http".
-    return `${window.location.protocol}//${window.location.hostname}:8000`;
+    // Página em https (2026-12-22): ela vem do Caddy na 3443, que repassa
+    // /api/* ao backend (infra/caddy/Caddyfile). Chamar a própria origem
+    // evita mixed content e CORS; a 8000 não fala https.
+    if (window.location.protocol === "https:") {
+      return window.location.origin;
+    }
+    return `http://${window.location.hostname}:8000`;
   }
   return "http://localhost:8000";
 }

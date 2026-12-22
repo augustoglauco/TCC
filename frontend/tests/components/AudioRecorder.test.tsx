@@ -35,6 +35,11 @@ function fakeMediaStream(): MediaStream {
 describe("AudioRecorder", () => {
   const originalMediaRecorder = window.MediaRecorder;
   const originalMediaDevices = navigator.mediaDevices;
+  const originalSecureContext = Object.getOwnPropertyDescriptor(window, "isSecureContext");
+
+  function definirPaginaSegura(segura: boolean) {
+    Object.defineProperty(window, "isSecureContext", { configurable: true, value: segura });
+  }
 
   beforeEach(() => {
     FakeMediaRecorder.instances = [];
@@ -53,6 +58,11 @@ describe("AudioRecorder", () => {
       configurable: true,
       value: originalMediaDevices,
     });
+    if (originalSecureContext) {
+      Object.defineProperty(window, "isSecureContext", originalSecureContext);
+    } else {
+      delete (window as { isSecureContext?: boolean }).isSecureContext;
+    }
     vi.restoreAllMocks();
   });
 
@@ -118,6 +128,7 @@ describe("AudioRecorder", () => {
   });
 
   it("desabilita o botão quando o navegador não suporta gravação de áudio", () => {
+    definirPaginaSegura(true);
     Object.defineProperty(navigator, "mediaDevices", {
       configurable: true,
       value: undefined,
@@ -128,5 +139,22 @@ describe("AudioRecorder", () => {
     expect(
       screen.getByRole("button", { name: "Gravação de áudio não suportada neste navegador" }),
     ).toBeDisabled();
+  });
+
+  it("em página sem HTTPS, diz que a gravação exige conexão segura e sugere arrastar um arquivo", () => {
+    // Por http://<domínio>:3001 o navegador não cria navigator.mediaDevices.
+    definirPaginaSegura(false);
+    Object.defineProperty(navigator, "mediaDevices", {
+      configurable: true,
+      value: undefined,
+    });
+
+    render(<AudioRecorder onRecordingComplete={vi.fn()} />);
+
+    const botao = screen.getByRole("button", {
+      name: "Gravação de áudio exige conexão segura (HTTPS)",
+    });
+    expect(botao).toBeDisabled();
+    expect(botao).toHaveAttribute("title", expect.stringMatching(/arraste um arquivo de áudio/));
   });
 });

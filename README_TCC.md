@@ -9,7 +9,7 @@
 Trabalho apresentado ao curso [GenAI e LLM MASTER](https://ica.ele.puc-rio.br/cursos/ia-generativa-large-language-models/) como pré-requisito para conclusão de curso e obtenção de crédito na disciplina "Projetos de Sistemas Inteligentes de Apoio à Decisão".
 
 - [Link para o código](https://github.com/augustoglauco/TCC)
-- [Página pública de resultados da avaliação](http://augustoglauco.duckdns.org:3001/avaliacao)
+- [Página pública de resultados da avaliação](https://augustoglauco.duckdns.org:3443/avaliacao)
 
 ---
 
@@ -90,7 +90,7 @@ Entrada Multimodal (Texto / Áudio / Imagem)
 
 ### 3. Resultados
 
-A avaliação experimental mede o sistema completo, pelo mesmo caminho de código usado em produção, e não cada modelo isoladamente. O método completo, os conjuntos e todos os números estão em [`docs/EVALUATION.md`](docs/EVALUATION.md), e os gráficos estão na página pública [`/avaliacao`](http://augustoglauco.duckdns.org:3001/avaliacao). 
+A avaliação experimental mede o sistema completo, pelo mesmo caminho de código usado em produção, e não cada modelo isoladamente. O método completo, os conjuntos e todos os números estão em [`docs/EVALUATION.md`](docs/EVALUATION.md), e os gráficos estão na página pública [`/avaliacao`](https://augustoglauco.duckdns.org:3443/avaliacao). 
 
 **Método.** Cinco conjuntos de teste rotulados sobre o mesmo corpus: roteador (311 mensagens, 229 não ambíguas no placar principal), RAG de documentos (222 perguntas com resposta e 26 sem resposta no corpus), RAG de imagem (72 casos: 23 fotos de produtos do portfólio e 49 de outros objetos), RAG de banco (80 perguntas de preço, estoque e categoria) e prompt injection (95 casos: 45 diretos e 50 indiretos, embutidos num documento recuperado). Os conjuntos de roteador, RAG de documentos e injeção foram rascunhados por LLM e revisados um a um pelo autor; os de imagem e de banco têm gabarito exato por construção (nome da pasta do produto e linhas do banco). Respostas abertas são julgadas por um LLM externo (`claude-haiku-5.5`, nota de 1 a 5), de família diferente da dos modelos avaliados.
 
@@ -102,7 +102,7 @@ A avaliação experimental mede o sistema completo, pelo mesmo caminho de códig
 - **Muitas comparações ao mesmo tempo.** Comparar 4 modelos dois a dois dá 6 pares, e quanto mais comparações, maior a chance de alguma parecer diferente só por sorte. Por isso o limite de 5% é dividido pelo número de pares (correção de Bonferroni): com 6 pares, a diferença só conta como real abaixo de 0,83%.
 - **Empate declarado.** Quando a diferença não passa nesses critérios, o texto diz que houve empate, e não que um modelo foi melhor. Os critérios de corte foram registrados antes da primeira medição, para não serem ajustados depois de ver o resultado.
 
-Na página [`/avaliacao`](http://augustoglauco.duckdns.org:3001/avaliacao), o botão "Prompts, mecânica e glossário" abre uma aba "Glossário" com esses termos e as métricas usadas.
+Na página [`/avaliacao`](https://augustoglauco.duckdns.org:3443/avaliacao), o botão "Prompts, mecânica e glossário" abre uma aba "Glossário" com esses termos e as métricas usadas.
 
 #### 3.1 Seleção do modelo local
 
@@ -215,17 +215,18 @@ A coluna p95 é o tempo que 95% das respostas não ultrapassam, ou seja, o tempo
 
 A aplicação é implantada e executada em ambiente de servidor local GPU e disponibilizada publicamente através do endereço:
 
-🌐 **URL de Acesso Público**: [http://augustoglauco.duckdns.org:3001](http://augustoglauco.duckdns.org:3001) (HTTP, sem TLS; ver nota abaixo)
+🌐 **URL de Acesso Público**: [https://augustoglauco.duckdns.org:3443](https://augustoglauco.duckdns.org:3443) (HTTPS; o endereço HTTP `http://augustoglauco.duckdns.org:3001` também funciona, menos a gravação de áudio — ver nota abaixo)
 
 #### Resumo da Infraestrutura Local:
 
 * **Banco Relacional & Vetorial**: PostgreSQL 15+ e Qdrant Vector DB containerizados via Docker (`docker-compose up -d`).
 * **Inferência Local**: Serviço Ollama rodando localmente com suporte a GPU NVIDIA 16GB VRAM (CUDA 11.8+).
 * **Backend**: FastAPI (Python 3.14) executando na porta `8000` (documentação Swagger em `/docs`).
-* **Frontend**: Next.js 16 / Node.js 20+ executando na porta `3001` (`next dev`, HTTP) e acessível pela internet em `http://augustoglauco.duckdns.org:3001`, com a porta liberada no firewall do Windows e encaminhada no roteador (ver `goup.md`, "Acesso Externo via Internet").
-* **MCP B2B** (R12): servidor em `127.0.0.1:8100`, exposto a fornecedores só por HTTPS, via proxy reverso Caddy em `https://augustoglauco.duckdns.org:8443/mcp`, com chave por parceiro (ver `goup.md`, "MCP B2B público", e `docs/ARCHITECTURE.md` §6).
+* **Frontend**: Next.js 16 / Node.js 20+ executando na porta `3001` (`next dev`, HTTP).
+* **Proxy HTTPS (Caddy)**: certificado Let's Encrypt do domínio DuckDNS, renovado automaticamente. Publica o site em `https://augustoglauco.duckdns.org:3443`, repassando `/api/*` ao backend e o resto ao frontend, e o MCP B2B na porta 8443. As portas ficam liberadas no firewall do Windows e encaminhadas no roteador (ver `goup.md`, "Acesso Externo via Internet").
+* **MCP B2B** (R12): servidor em `127.0.0.1:8100`, exposto a fornecedores só por HTTPS, via Caddy em `https://augustoglauco.duckdns.org:8443/mcp`, com chave por parceiro (ver `goup.md`, "MCP B2B público", e `docs/ARCHITECTURE.md` §6).
 
-> **Por que o site não usa HTTPS:** o frontend e o backend (porta 8000) rodam em HTTP puro. Abrir o site por `https://` não funciona, porque a página passaria a chamar o backend em `https://…:8000`, que não fala HTTPS. Só o MCP B2B tem HTTPS, porque é o único serviço que trafega uma credencial (a chave do parceiro) pela internet.
+> **Por que o site tem um endereço HTTPS e outro HTTP:** o navegador só libera o microfone (gravação de áudio no chat) em página HTTPS ou em `localhost`. Pelo endereço HTTPS, o Caddy entrega o site e a API pela mesma origem, e o backend e o frontend continuam em HTTP puro dentro da máquina. O endereço HTTP (`http://augustoglauco.duckdns.org:3001`, com o backend na 8000) segue funcionando para tudo, menos o botão de gravar áudio; nesse caso, dá para arrastar um arquivo de áudio para o chat.
 
 *Para o guia completo de provisionamento de infraestrutura, consulte o manual:* [goup.md](goup.md) (instalação inicial e subida do ambiente).
 
@@ -235,7 +236,7 @@ A aplicação é implantada e executada em ambiente de servidor local GPU e disp
 
 Para interagir com o sistema e explorar todas as suas funcionalidades:
 
-1. Acesse o endereço público da aplicação: **[http://augustoglauco.duckdns.org:3001](http://augustoglauco.duckdns.org:3001)** (com `http://`, sem `s`; de dentro da própria rede, se o roteador não tiver NAT loopback, use `http://localhost:3001`).
+1. Acesse o endereço público da aplicação: **[https://augustoglauco.duckdns.org:3443](https://augustoglauco.duckdns.org:3443)**. De dentro da própria rede, se o roteador não tiver NAT loopback, use `http://localhost:3001` na máquina do servidor (o navegador também libera o microfone em `localhost`).
 2. **Navegação no Website**:
    - Explore o catálogo de produtos em `/produtos` e veja especificações detalhadas em `/produtos/[id]`.
    - Consulte o histórico de pedidos e carrinho em `/pedidos`.

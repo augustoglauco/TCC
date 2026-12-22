@@ -231,8 +231,11 @@ seção na mesma tarefa:
 2026-09-24):** cada módulo de `frontend/lib/api/*.ts` obtém a URL base via
 `getApiBaseUrl()` em vez de hardcodear `http://localhost:8000` — se
 `NEXT_PUBLIC_API_BASE_URL` estiver definida (sem barra final, que duplicaria
-no path), usa esse valor; senão deriva `"<protocolo><hostname>:8000"` a
-partir da própria página (`window.location`) em runtime no navegador. Isso
+no path), usa esse valor; senão, em runtime no navegador, deriva o endereço
+da própria página (`window.location`): em `http`, `"http://<hostname>:8000"`;
+em `https`, a própria origem da página, porque a página HTTPS vem do Caddy na
+3443, que repassa `/api/*` ao backend (decisão de 2026-12-22 em
+`docs/ARCHITECTURE.md`; a 8000 não fala HTTPS). Isso
 permite acessar o frontend por `localhost`, IP da LAN ou o domínio DuckDNS
 (mesmas origens de `allowedDevOrigins` em `frontend/next.config.ts`) sem
 reconfigurar nada — `localhost` hardcoded apontaria para o próprio
@@ -533,7 +536,11 @@ mesma bolha de erro com "Tentar novamente" do fluxo de texto, reenviando o
 mesmo áudio em base64. Permissão de microfone negada ou navegador sem suporte
 a `getUserMedia`/`MediaRecorder` são tratados localmente no próprio
 `AudioRecorder` (mensagem de erro ou botão desabilitado), sem afetar o resto
-do widget.
+do widget. O navegador só cria `navigator.mediaDevices` em página segura
+(HTTPS ou `localhost`): aberto por `http://` com outro host, o botão fica
+desabilitado com "exige conexão segura (HTTPS)" e a dica de arrastar um
+arquivo de áudio (`window.isSecureContext === false`), em vez de "não
+suportada neste navegador".
 
 **Telemetria e export de dataset** (além do MVP original, a pedido
 explícito — decisão registrada em `docs/ARCHITECTURE.md` §5): cada bolha de

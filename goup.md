@@ -17,7 +17,7 @@ tudo de novo, limpo. Rode a partir da raiz do repositório
 | Frontend (Next.js) | **3001** | processo solto (`npm run dev`) |
 | **calendar-mcp-server (MCP do agendamento)** | **8090** | processo solto (`uvx calendar-mcp-server`) |
 | **mcp-b2b-server (MCP B2B provido — catálogo/estoque/preços/manuais)** | **8100** (só `127.0.0.1`) | processo solto (`.venv`, `scripts/run_mcp_b2b_server.py`) |
-| **Caddy (HTTPS público do MCP B2B)** | **8443** | processo solto (`caddy run`, ver "MCP B2B público" no fim) |
+| **Caddy (HTTPS público do MCP B2B e do site)** | **8443** (MCP B2B) e **3443** (site + `/api`) | processo solto (`caddy run`, ver "MCP B2B público" no fim e "Acesso Externo via Internet") |
 | Postgres | 5433 | Docker (`backend/docker-compose.yml`) |
 | Qdrant | 6335 / 6336 | Docker (`backend/docker-compose.yml`) |
 | Ollama | 11434 | serviço do sistema (`ollama serve`) |
@@ -314,12 +314,13 @@ curl -s -o /dev/null -w "frontend (3001): %{http_code}\n" --max-time 5 http://lo
 curl -s -o /dev/null -w "calendar-mcp (8090): %{http_code}\n" --max-time 5 http://localhost:8090/mcp
 curl -s -o /dev/null -w "mcp-b2b (8100): %{http_code}\n" --max-time 5 http://localhost:8100/mcp
 [ -f infra/caddy/caddy.env ] && curl -k -s -o /dev/null -w "caddy (8443): %{http_code}\n" --max-time 5 https://localhost:8443/mcp
+[ -f infra/caddy/caddy.env ] && curl -s -o /dev/null -w "site https (3443): %{http_code}\n" --max-time 20 --resolve augustoglauco.duckdns.org:3443:127.0.0.1 https://augustoglauco.duckdns.org:3443
 ```
 
-`200` no backend/frontend, `400` no calendar-mcp (a rota `/mcp` exige o
+`200` no backend/frontend/site https, `400` no calendar-mcp (a rota `/mcp` exige o
 protocolo MCP, então um `GET` simples sem handshake retorna 400) e `401` no
 mcp-b2b/caddy (pede a chave do parceiro) significam que está tudo no ar. Logs ficam em `/tmp/tcc-backend.log`, `/tmp/tcc-frontend.log`,
-`/tmp/tcc-calendar-mcp.log`, `/tmp/tcc-mcp-b2b.log` e `/tmp/tcc-caddy.log` caso algo não suba.
+`/tmp/tcc-calendar-mcp.log`, `/tmp/tcc-mcp-b2b.log`, `/tmp/tcc-caddy.log` e `/tmp/tcc-caddy-site.log` caso algo não suba.
 
 ## Tudo de uma vez (script único)
 
@@ -345,18 +346,26 @@ livre a partir da 3000. Para subir e já rodar os testes, use o `./testar.sh`
 
 ## 🌐 Acesso Externo via Internet (WSL2 + Windows + DuckDNS)
 
-Como o projeto executa dentro do **WSL2**, para receber acessos vindos da internet via **DuckDNS** (`http://augustoglauco.duckdns.org:3001`), é necessário autorizar as portas no **Windows Defender Firewall** do host Windows (executar uma vez no **PowerShell como Administrador** no Windows):
+O site fica acessível pela internet de dois jeitos:
+
+- **`https://augustoglauco.duckdns.org:3443`** (endereço principal): o Caddy recebe com o certificado do domínio e repassa `/api/*` ao backend (8000) e o resto ao frontend (3001). Precisa do Caddy no ar (`infra/caddy/caddy.env` configurado, ver "MCP B2B público"). **É o único jeito de gravar áudio no chat de fora desta máquina:** o navegador só libera o microfone em página HTTPS ou em `localhost` (decisão de 2026-12-22 em `docs/ARCHITECTURE.md`).
+- **`http://augustoglauco.duckdns.org:3001`**: o `next dev` direto, sem TLS, com o backend na 8000. Funciona para tudo, menos o botão de gravar áudio (ele aparece desativado com "exige conexão segura"; arrastar um arquivo de áudio para o chat continua funcionando).
+
+Como o projeto executa dentro do **WSL2**, é necessário autorizar as portas no **Windows Defender Firewall** do host Windows (executar uma vez no **PowerShell como Administrador** no Windows):
 
 ```powershell
+New-NetFirewallRule -DisplayName "TCC WSL2 Site HTTPS (3443)" -Direction Inbound -LocalPort 3443 -Protocol TCP -Action Allow
 New-NetFirewallRule -DisplayName "TCC WSL2 Frontend (3001)" -Direction Inbound -LocalPort 3001 -Protocol TCP -Action Allow
 New-NetFirewallRule -DisplayName "TCC WSL2 Backend (8000)" -Direction Inbound -LocalPort 8000 -Protocol TCP -Action Allow
 New-NetFirewallRule -DisplayName "TCC WSL2 Repowise (3002)" -Direction Inbound -LocalPort 3002 -Protocol TCP -Action Allow
 New-NetFirewallRule -DisplayName "TCC WSL2 GitNexus (4747)" -Direction Inbound -LocalPort 4747 -Protocol TCP -Action Allow
 ```
 
+No **roteador**, encaminhe a porta **TCP 3443** para o IP deste PC na rede local, o mesmo destino da 3001 e da 8443. Com o WSL2 no modo `mirrored` (o desta máquina), não crie PortProxy para a 3443: ele ocuparia a porta no Windows e o Caddy não conseguiria usá-la (mesma regra da 8443, passo 4 de "MCP B2B público"). Só quem acessa pelo endereço HTTP precisa das portas 3001 e 8000 encaminhadas.
+
 > 🔧 **Ferramentas de código pela internet (`/admin/ferramentas`):** o `localhost` do iframe é o do navegador, então de fora da rede o Repowise e o GitNexus só abrem por portas públicas deste servidor. O Caddy (`infra/caddy/Caddyfile.ferramentas`, subido pelo `./g.sh`) publica a **3002** (Repowise, UI real na 3012) e a **4747** (GitNexus, UI real na 4757), **sem senha** (decisão do dono em 2026-10-16 — ver `docs/ARCHITECTURE.md`). Encaminhe 3002 e 4747 no roteador, como a 3001, **e só enquanto estiver usando a tela de fora da rede**: estas duas portas expõem o código-fonte e a análise completa do projeto a qualquer um que alcance o domínio.
 
-> 💡 **Dica de Teste Externo:** Devido à ausência de *NAT Loopback* em muitos roteadores residenciais (ex.: Huawei AX3 Pro), teste o acesso externo desligando o Wi-Fi do celular e abrindo pelo **4G/5G móvel**: `http://augustoglauco.duckdns.org:3001` (utilizando **http://** sem `s`).
+> 💡 **Dica de Teste Externo:** Devido à ausência de *NAT Loopback* em muitos roteadores residenciais (ex.: Huawei AX3 Pro), teste o acesso externo desligando o Wi-Fi do celular e abrindo pelo **4G/5G móvel**: `https://augustoglauco.duckdns.org:3443` (ou `http://augustoglauco.duckdns.org:3001`, sem o microfone). Na própria máquina do servidor, `http://localhost:3001` também libera o microfone, porque o navegador trata `localhost` como página segura.
 
 ## Derrubar tudo de novo (encerrar a sessão de testes)
 
@@ -565,6 +574,8 @@ Logs: `/tmp/tcc-backend.log`, `/tmp/tcc-frontend.log`,
 | Resposta muito lenta num modelo novo | Modelo com a capacidade `thinking` gerando raciocínio longo | O cliente já manda `think: false`; confira com `ollama show <modelo>` |
 | Erro no OCR | `tesseract` fora do `PATH` | `sudo apt install tesseract-ocr tesseract-ocr-por` |
 | Erro no áudio | Falta o `ffmpeg`, ou o modelo do `faster-whisper` ainda não foi baixado | `sudo apt install ffmpeg`; a primeira transcrição baixa o modelo (`STT_MODEL_SIZE`) |
+| Botão do microfone desativado ("exige conexão segura" ou "não suportada neste navegador") | Site aberto por `http://` fora de `localhost`: o navegador só libera o microfone em página HTTPS | Abra `https://augustoglauco.duckdns.org:3443` (ou `http://localhost:3001` na máquina do servidor), ou arraste um arquivo de áudio para o chat |
+| `https://…:3443` não abre | Caddy fora do ar, porta 3443 sem regra de firewall ou sem encaminhamento no roteador | `ss -ltnp \| grep 3443` (deve aparecer o `caddy`); `tail /tmp/tcc-caddy.log`; confira a regra e o encaminhamento em "Acesso Externo via Internet" |
 | Containers não sobem | Porta 5433 ou 6335/6336 ocupada | `sudo lsof -i :5433`; se mudar a porta no `docker-compose.yml`, mude também no `.env` |
 | Agendamento falha com "MCP do Google Calendar indisponível" | `calendar-mcp-server` fora do ar ou token expirado | `curl http://127.0.0.1:8090/mcp` (400 = no ar); sem resposta, suba no passo 4; token expirado, repita o `auth` do passo 0.7 |
 | Horário do agendamento deslocado | Fuso errado | `AGENDAMENTO_TIMEZONE=America/Sao_Paulo` no `.env` |

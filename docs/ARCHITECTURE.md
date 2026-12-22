@@ -1862,3 +1862,13 @@ dos resultados.
 ### Decisão de 2026-11-03: comprovante no chat com várias reservas abertas
 
 O comprovante é avaliado contra a reserva cujo total iguala o valor lido no texto/OCR da mensagem (`escolher_reserva_pelo_valor`); sem `pedido_id` explícito e sem valor legível, vale a reserva mais recente. Limitação do MVP: comprovante só em arquivo, sem texto extraído, não permite essa escolha.
+
+### Decisão de 2026-12-22: site e API também por HTTPS (porta 3443)
+
+O navegador só libera o microfone (`navigator.mediaDevices`, gravação de áudio do chat, R2/R5) em página segura, isto é, HTTPS ou `localhost`. Pelo endereço público em HTTP (`http://augustoglauco.duckdns.org:3001`), o botão de gravação ficava desativado com "não suportada neste navegador", embora o navegador suportasse gravação.
+
+- **Caminho:** o mesmo Caddy do MCP B2B (`infra/caddy/Caddyfile`) publica `https://augustoglauco.duckdns.org:3443`, com o mesmo certificado do domínio (vale para qualquer porta). `/api/*` vai para o backend em `127.0.0.1:8000` e o resto para o Next em `127.0.0.1:3001`. Todas as rotas do backend ficam sob `/api`, então nada mais precisa passar pelo proxy.
+- **Uma origem só:** com a página em HTTPS, `getApiBaseUrl()` devolve a própria origem da página (`frontend/lib/api/apiBaseUrl.ts`). O navegador não precisa de CORS nem de HTTPS na 8000, e o SSE do chat passa sem buffer (`flush_interval -1`).
+- **HTTP continua:** a 3001 segue para uso local e na rede da casa (o microfone funciona em `http://localhost:3001`, não pelo IP da LAN nem pelo domínio). O `AudioRecorder` passa a dizer "exige conexão segura" quando a página não é segura, em vez de "navegador sem suporte", e sugere arrastar um arquivo de áudio, que funciona por HTTP.
+- **Alternativas descartadas:** HTTPS direto no uvicorn e no `next dev` (dois certificados a renovar fora do Caddy, que já renova o do domínio); só documentar a flag `unsafely-treat-insecure-origin-as-secure` do Chrome (cada visitante teria de configurar o próprio navegador).
+- **Exposição:** a 3443 expõe o mesmo que a 3001 e a 8000 já expunham, agora cifrado. Exige regra de firewall no Windows e encaminhamento da porta no roteador (`goup.md`, "Acesso Externo via Internet").

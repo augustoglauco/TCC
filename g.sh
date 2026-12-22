@@ -185,6 +185,7 @@ _checar_status() {
 
     if [ -f infra/caddy/caddy.env ]; then
         checar_servico "Caddy (8443)" "https://augustoglauco.duckdns.org:8443/mcp" "-k --resolve augustoglauco.duckdns.org:8443:127.0.0.1"
+        checar_servico "Site HTTPS (3443)" "https://augustoglauco.duckdns.org:3443" "-k --resolve augustoglauco.duckdns.org:3443:127.0.0.1"
     fi
     printf "\n✨ Todos os testes de inicialização foram executados!\n"
 }
