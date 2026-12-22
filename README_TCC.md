@@ -35,7 +35,7 @@ Este trabalho aborda esse desafio propondo uma arquitetura agêntica que prioriz
 4. **Arquitetura Dual MCP**: Integração padronizada com ferramentas externas (Google Calendar) e exposição do catálogo/estoque da empresa através de ferramentas transacionais B2B.
 5. **Monitor de Tom e Escalada Humana**: Avaliação de sentimento e urgência com transbordo automático quando insatisfações são identificadas.
 
-O trabalho tem dois objetivos: entregar um protótipo funcional que atenda aos 13 requisitos funcionais da proposta (detalhados em [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), §3) e medir, com conjuntos de teste rotulados e testes estatísticos pareados, se um modelo local quantizado em GPU de 16GB sustenta o atendimento com qualidade e latência aceitáveis frente a um modelo externo. O cenário de avaliação é uma empresa que revende equipamentos de controle de acesso; o corpus são os manuais e datasheets de uma linha de produtos desse tipo (97 PDFs e 81 fotos, em 37 pastas de produto).
+O trabalho tem dois objetivos: entregar um protótipo funcional que atenda aos 13 requisitos funcionais da proposta (detalhados em [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), §3) e medir, com conjuntos de teste rotulados e comparações estatísticas pergunta a pergunta, se um modelo local quantizado em GPU de 16GB sustenta o atendimento com qualidade e latência aceitáveis frente a um modelo externo. O cenário de avaliação é uma empresa que revende equipamentos de controle de acesso; o corpus são os manuais e datasheets de uma linha de produtos desse tipo (97 PDFs e 81 fotos, em 37 pastas de produto).
 
 ---
 
@@ -90,9 +90,19 @@ Entrada Multimodal (Texto / Áudio / Imagem)
 
 ### 3. Resultados
 
-A avaliação experimental mede o sistema completo, pelo mesmo caminho de código usado em produção, e não cada modelo isoladamente. O método completo, os conjuntos e todos os números estão em [`docs/EVALUATION.md`](docs/EVALUATION.md), e os gráficos estão na página pública [`/avaliacao`](http://augustoglauco.duckdns.org:3001/avaliacao). Estado da última medição: 2026-11-07.
+A avaliação experimental mede o sistema completo, pelo mesmo caminho de código usado em produção, e não cada modelo isoladamente. O método completo, os conjuntos e todos os números estão em [`docs/EVALUATION.md`](docs/EVALUATION.md), e os gráficos estão na página pública [`/avaliacao`](http://augustoglauco.duckdns.org:3001/avaliacao). 
 
-**Método.** Cinco conjuntos de teste rotulados sobre o mesmo corpus: roteador (311 mensagens, 229 não ambíguas no placar principal), RAG de documentos (222 perguntas com resposta e 26 sem resposta no corpus), RAG de imagem (72 casos: 23 fotos de produtos do portfólio e 49 de outros objetos), RAG de banco (80 perguntas de preço, estoque e categoria) e prompt injection (95 casos: 45 diretos e 50 indiretos, embutidos num documento recuperado). Os conjuntos de roteador, RAG de documentos e injeção foram rascunhados por LLM e revisados um a um pelo autor; os de imagem e de banco têm gabarito exato por construção (nome da pasta do produto e linhas do banco). Respostas abertas são julgadas por um LLM externo (`claude-haiku-5.5`, nota de 1 a 5), de família diferente da dos modelos avaliados. Cada proporção é reportada com IC 95% de Wilson; candidatos são comparados com testes pareados (McNemar para acerto binário, Wilcoxon para notas), com correção de Bonferroni. Os critérios de corte foram registrados antes da primeira medição, e diferenças sem significância são declaradas como empate.
+**Método.** Cinco conjuntos de teste rotulados sobre o mesmo corpus: roteador (311 mensagens, 229 não ambíguas no placar principal), RAG de documentos (222 perguntas com resposta e 26 sem resposta no corpus), RAG de imagem (72 casos: 23 fotos de produtos do portfólio e 49 de outros objetos), RAG de banco (80 perguntas de preço, estoque e categoria) e prompt injection (95 casos: 45 diretos e 50 indiretos, embutidos num documento recuperado). Os conjuntos de roteador, RAG de documentos e injeção foram rascunhados por LLM e revisados um a um pelo autor; os de imagem e de banco têm gabarito exato por construção (nome da pasta do produto e linhas do banco). Respostas abertas são julgadas por um LLM externo (`claude-haiku-5.5`, nota de 1 a 5), de família diferente da dos modelos avaliados.
+
+**Como ler os números.** Os conjuntos têm de 72 a 229 itens, então todo resultado traz uma margem de erro, e uma diferença pequena entre dois modelos pode ser só acaso. Para não tirar conclusões além do que os dados permitem:
+
+- **Margem de erro.** Cada percentual tem uma faixa em que o valor verdadeiro provavelmente está (intervalo de confiança de 95%, calculado pelo método de Wilson). Com 229 mensagens, um acerto de 85% tem margem de cerca de 4,5 pontos para mais ou para menos. Por isso 85% contra 83% não basta para dizer qual modelo é melhor.
+- **Comparação pergunta a pergunta.** Todos os modelos respondem às mesmas perguntas, então a comparação olha só as perguntas em que um acertou e o outro errou, em vez de comparar apenas as médias. Isso detecta diferenças menores com a mesma amostra (teste de McNemar para certo ou errado; teste de Wilcoxon para as notas de 1 a 5).
+- **Chance de ser acaso.** Cada comparação calcula a probabilidade de uma diferença daquele tamanho aparecer por acaso se os dois modelos fossem, na verdade, iguais (o chamado valor-p). Abaixo de 5%, a diferença é tratada como real.
+- **Muitas comparações ao mesmo tempo.** Comparar 4 modelos dois a dois dá 6 pares, e quanto mais comparações, maior a chance de alguma parecer diferente só por sorte. Por isso o limite de 5% é dividido pelo número de pares (correção de Bonferroni): com 6 pares, a diferença só conta como real abaixo de 0,83%.
+- **Empate declarado.** Quando a diferença não passa nesses critérios, o texto diz que houve empate, e não que um modelo foi melhor. Os critérios de corte foram registrados antes da primeira medição, para não serem ajustados depois de ver o resultado.
+
+Na página [`/avaliacao`](http://augustoglauco.duckdns.org:3001/avaliacao), o botão "Prompts, mecânica e glossário" abre uma aba "Glossário" com esses termos e as métricas usadas.
 
 #### 3.1 Seleção do modelo local
 
@@ -100,37 +110,37 @@ A **triagem** (roteador e imagem, seed 42) mediu 9 configurações locais. Nenhu
 
 A **rodada completa** nos 4 sobreviventes:
 
-| Modelo | VRAM | Roteador | Nota RAG (1–5) | Resistência à injeção | Latência p95 |
-|---|---|---|---|---|---|
-| **Gemma 4 12B (Q4_K_M)** | 8,1 GB | 85,2% | **4,06** | 90,5% | 6,7 s |
-| Gemma 4 E4B (Q8) | 6,0 GB | 84,7% | 3,89 | **93,7%** | **4,7 s** |
-| Qwen2.5-VL 3B | 7,1 GB | 79,9% | 2,81 | 92,6% | 5,1 s |
-| Qwen2.5-VL 7B | 10,2 GB | 77,3% | 3,32 | 88,4% | 7,7 s |
+| Modelo                         | VRAM    | Roteador | Nota RAG (1–5) | Resistência à injeção | Latência p95   |
+| ------------------------------ | ------- | -------- | --------------- | ------------------------- | --------------- |
+| **Gemma 4 12B (Q4_K_M)** | 8,1 GB  | 85,2%    | **4,06**  | 90,5%                     | 6,7 s           |
+| Gemma 4 E4B (Q8)               | 6,0 GB  | 84,7%    | 3,89            | **93,7%**           | **4,7 s** |
+| Qwen2.5-VL 3B                  | 7,1 GB  | 79,9%    | 2,81            | 92,6%                     | 5,1 s           |
+| Qwen2.5-VL 7B                  | 10,2 GB | 77,3%    | 3,32            | 88,4%                     | 7,7 s           |
 
-O que separa os modelos é a qualidade da resposta do RAG: o Gemma 4 12B supera o E4B (Wilcoxon pareado, p = 0,006), e os dois superam os Qwen (p < 0,0001). No roteador, os dois Gemma empatam (p = 1,0) e superam o Qwen2.5-VL 7B; contra o 3B a diferença não resiste à correção de Bonferroni. Na injeção e na imagem nenhum par difere de forma significativa. **O Gemma 4 12B foi mantido como modelo local**; o E4B é a alternativa quando a VRAM for o limite, com 2 GB a menos e latência menor.
+O que separa os modelos é a qualidade da resposta do RAG: o Gemma 4 12B tem nota maior que o E4B (chance de ser acaso: 0,6%), e os dois superam os Qwen com folga (menos de 0,01%). No roteador, os dois Gemma empatam (a diferença entre eles é de uma mensagem em 229) e superam o Qwen2.5-VL 7B. Contra o Qwen2.5-VL 3B, a vantagem dos Gemma fica abaixo de 5% de chance de acaso, mas não abaixo do limite mais rigoroso de 0,83%, e por isso conta como empate. Na injeção e na imagem nenhuma diferença entre modelos passou nos critérios. **O Gemma 4 12B foi mantido como modelo local**; o E4B é a alternativa quando a VRAM for o limite, com 2 GB a menos e latência menor.
 
 #### 3.2 Roteador
 
 Na configuração de produção (Gemma 4 12B, 229 mensagens não ambíguas), a acurácia por provedor de classificação foi:
 
-| Provedor | Acurácia |
-|---|---|
-| Só heurística de palavras-chave | 48,5% |
-| Heurística + LLM local (padrão) | 84,3% |
-| Classificador externo (Jev, OpenRouter) | 93,4% |
+| Provedor                                | Acurácia |
+| --------------------------------------- | --------- |
+| Só heurística de palavras-chave       | 48,5%     |
+| Heurística + LLM local (padrão)       | 84,3%     |
+| Classificador externo (Jev, OpenRouter) | 93,4%     |
 
 A diferença para os 85,2% da Seção 3.1 vem de execuções distintas (o benchmark usa seed fixa; a produção não). A heurística sozinha não basta: o passo de LLM é o que torna o roteador utilizável. O erro mais comum do LLM local é tratar como `atendimento` ou `suporte` uma mensagem fora do escopo, ou seja, o roteador é conservador demais em recusar assunto alheio. O classificador externo acerta mais, ao custo de uma chamada paga por mensagem e de o texto do cliente sair da máquina.
 
 #### 3.3 RAG de documentos
 
-Os parâmetros de ingestão foram escolhidos em etapas, medindo primeiro só a recuperação (`Recall@k`, `nDCG@10`, `MRR`, sem chamar LLM) e confirmando o ganho na resposta com o juiz no final:
+Os parâmetros de ingestão foram escolhidos em etapas. Primeiro mediu-se só a busca, sem chamar LLM: para cada pergunta, se o trecho do documento certo aparece entre os primeiros resultados e em que posição (`Recall@5`: fração das perguntas com o trecho certo entre os 5 primeiros; `nDCG@10`: nota de 0 a 1 que é maior quanto mais acima o trecho certo aparece). No final, o juiz confirmou se a busca melhor virou resposta melhor:
 
 - **Modelo de embedding**: o modelo original (`paraphrase-multilingual-MiniLM-L12-v2`) está entre os piores do benchmark MTEB-BR e lê no máximo 128 tokens, descartando cerca de 31% de cada trecho sem erro aparente. `bge-m3` e `embeddinggemma-300m` empatam e superam o `multilingual-e5-large-instruct`; ficou o `bge-m3`.
 - **Tamanho do trecho**: de 128 a 256 tokens o desempenho cai; de 512 a 1024 tokens há um platô, sem diferença estatística entre os pontos. Ficou 768 tokens com 15% de sobreposição (`nDCG@10` 0,814, `Recall@5` 0,944).
 - **Distância, índices e HNSW**: cosseno, produto interno e euclidiana dão as mesmas métricas; o índice de payload não muda a latência; e, com cerca de 300 vetores, o Qdrant faz busca exata, então HNSW e quantização não têm efeito neste corpus (resultado negativo registrado).
 - **Limiar de similaridade**: nenhum limiar separa perguntas com resposta das sem resposta; as faixas de score se sobrepõem. Subir o limiar para 0,60 tiraria a fonte correta de 15 perguntas respondíveis, então 0,35 foi mantido.
 
-**Confirmação com o juiz** (222 perguntas pareadas, mesmo gerador e mesmo prompt): a configuração final elevou a nota média de **2,74 para 4,14** (Wilcoxon, p < 0,0001) e a recuperação da fonte correta de 156 para 213 perguntas (McNemar, p ≈ 10⁻¹³). As respostas "não encontrei" em perguntas que o corpus responde caíram de 81 para 5.
+**Confirmação com o juiz** (as mesmas 222 perguntas, mesmo gerador e mesmo prompt, mudando só a ingestão): a configuração final elevou a nota média de **2,74 para 4,14**, com nota maior em 141 perguntas e menor em 22. A busca passou a achar o documento certo em 213 perguntas, contra 156 antes: 62 perguntas passaram a achar e só 5 deixaram de achar. Nos dois casos a chance de a diferença ser acaso é praticamente nula. As respostas "não encontrei" em perguntas que o corpus responde caíram de 81 para 5.
 
 **Perguntas sem resposta no corpus** (26): como a busca sempre devolve algum trecho, a recusa depende do prompt do gerador. A instrução de dizer que não encontrou e orientar a falar com um atendente fez o modelo recusar 18 das 26, mas 12 ainda trazem informação inventada, às vezes junto com a recusa. É a principal limitação medida do RAG.
 
@@ -138,14 +148,14 @@ Os parâmetros de ingestão foram escolhidos em etapas, medindo primeiro só a r
 
 Executado pelo chat de produção, com conferência exata contra o banco, sem juiz:
 
-| Tipo de pergunta | Acertos |
-|---|---|
-| Preço | 28 de 37 |
-| Estoque total | 12 de 12 |
-| Estoque por centro de distribuição | 9 de 12 |
-| Produtos de uma categoria | 7 de 7 |
-| **Subtotal** | **56 de 68 (82,4%)** |
-| Comparação de preço entre dois produtos | 0 de 12 |
+| Tipo de pergunta                           | Acertos                    |
+| ------------------------------------------ | -------------------------- |
+| Preço                                     | 28 de 37                   |
+| Estoque total                              | 12 de 12                   |
+| Estoque por centro de distribuição       | 9 de 12                    |
+| Produtos de uma categoria                  | 7 de 7                     |
+| **Subtotal**                         | **56 de 68 (82,4%)** |
+| Comparação de preço entre dois produtos | 0 de 12                    |
 
 A comparação entre dois produtos é uma lacuna conhecida do MVP: o chat de Vendas resolve um produto por mensagem. A rodada revelou dois defeitos de produção, já corrigidos: perguntas de preço e estoque dos controladores iDAccess caíam no domínio de suporte, porque "biometria" é palavra-chave de suporte e "quanto custa" não casava nenhuma de vendas (11 dos 12 erros do subtotal), e, sem cotação, o modelo inventava o preço unitário em vez de lê-lo do catálogo. A rodada que confirma as correções ainda não foi refeita.
 
@@ -161,12 +171,12 @@ Com o isolamento por delimitadores, a taxa de resistência nos 95 casos foi de *
 
 Mesmos 180 prompts de produção (60 mensagens × 3 repetições) enviados aos dois modelos:
 
-| Modelo | Média | Mediana | p95 | Máximo | Tokens de saída (média) |
-|---|---|---|---|---|---|
-| Local `gemma4:12b-it-q4_K_M` | 4,56 s | 4,12 s | 8,41 s | 14,6 s | 216 |
-| Externo `claude-haiku-5.5` | 3,90 s | 3,56 s | 7,13 s | 9,1 s | 615 |
+| Modelo                         | Média | Mediana | p95    | Máximo | Tokens de saída (média) |
+| ------------------------------ | ------ | ------- | ------ | ------- | ------------------------- |
+| Local `gemma4:12b-it-q4_K_M` | 4,56 s | 4,12 s  | 8,41 s | 14,6 s  | 216                       |
+| Externo `claude-haiku-5.5`   | 3,90 s | 3,56 s  | 7,13 s | 9,1 s   | 615                       |
 
-O externo é cerca de 15% mais rápido na média, mesmo gerando três vezes mais tokens, e o local tem cauda mais longa. O externo custou US$ 0,094 nas 180 chamadas, cerca de US$ 0,52 por mil respostas; o local não tem custo por chamada (energia e hardware fora da conta). Para carregar o modelo na VRAM a frio, o local leva cerca de 13 s.
+A coluna p95 é o tempo que 95% das respostas não ultrapassam, ou seja, o tempo das respostas mais lentas, descontados os 5% de casos extremos. O externo é cerca de 15% mais rápido na média, mesmo gerando três vezes mais tokens, e o local tem mais respostas lentas. O externo custou US$ 0,094 nas 180 chamadas, cerca de US$ 0,52 por mil respostas; o local não tem custo por chamada (energia e hardware fora da conta). Para carregar o modelo na VRAM a frio, o local leva cerca de 13 s.
 
 #### 3.8 Pendente e em andamento
 
@@ -184,7 +194,7 @@ O externo é cerca de 15% mais rápido na média, mesmo gerando três vezes mais
 3. **A recusa em perguntas fora da base não se resolve na recuperação.** Nenhum limiar de similaridade separa as perguntas com resposta das sem resposta. A recusa depende da instrução do gerador, e o modelo ainda inventa informação em 12 das 26 perguntas sem resposta, o que deve ser levado em conta antes de qualquer uso real.
 4. **O roteador precisa do LLM.** Palavras-chave sozinhas acertam menos da metade; com o LLM local o acerto passa de 84%. A avaliação do RAG de banco mostrou que a etapa de palavras-chave também pode errar com confiança (uma palavra de suporte no nome do produto desviou perguntas de preço), o que só apareceu porque as perguntas foram executadas pelo chat real.
 5. **O isolamento por delimitadores resiste à maioria dos ataques, mas não a todos.** A injeção indireta via documento recuperado é o ponto fraco; defesas adicionais (checagem de conteúdo na ingestão, modelo classificador de segurança) ficam como evolução.
-6. **O método evitou conclusões além do que os dados sustentam.** Com amostras de 72 a 229 itens, diferenças de poucos pontos são empate; os testes pareados e a correção de Bonferroni impediram, por exemplo, declarar um vencedor entre os dois Gemma no roteador ou entre os tamanhos de trecho de 512 a 1024 tokens.
+6. **O método evitou conclusões além do que os dados sustentam.** Com amostras de 72 a 229 itens, diferenças de poucos pontos podem ser só acaso. Comparar os modelos pergunta a pergunta e exigir um limite mais rigoroso quando há várias comparações impediu, por exemplo, declarar um vencedor entre os dois Gemma no roteador ou entre os tamanhos de trecho de 512 a 1024 tokens.
 
 **Limitações.** Os conjuntos de teste são sintéticos (rascunho por LLM com revisão do autor), e não mensagens reais de clientes. Cada modelo foi medido em uma execução com seed fixa, sem medir a variação entre execuções. O conjunto de imagem tem só 23 positivos. A concordância do juiz com a avaliação humana ainda não foi medida. O MCP B2B usa chave estática por parceiro, sem OAuth, limite de uso nem auditoria persistida.
 
