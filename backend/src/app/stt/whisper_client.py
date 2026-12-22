@@ -47,14 +47,27 @@ class WhisperSttClient:
     def _load_model(self) -> WhisperModel:
         if self._model is None:
             try:
-                self._model = WhisperModel(
-                    self._model_size,
-                    device=self._device,
-                    compute_type=self._compute_type,
-                )
+                try:
+                    # Cache local primeiro (2026-12-22): sem `local_files_only`, o
+                    # faster-whisper consulta o Hugging Face a cada carga, e com o
+                    # IPv6 da máquina sem rota até a CDN dele cada tentativa
+                    # esperava o tempo-limite — a carga levava ~136 s em vez de
+                    # ~2,5 s e o primeiro áudio do chat parecia travado.
+                    self._model = self._criar_modelo(local_files_only=True)
+                except FileNotFoundError:
+                    # Modelo ainda não baixado nesta máquina: só aí vai à rede.
+                    self._model = self._criar_modelo(local_files_only=False)
             except Exception as exc:
                 raise SttIndisponivelError(str(exc)) from exc
         return self._model
+
+    def _criar_modelo(self, *, local_files_only: bool) -> WhisperModel:
+        return WhisperModel(
+            self._model_size,
+            device=self._device,
+            compute_type=self._compute_type,
+            local_files_only=local_files_only,
+        )
 
     async def transcribe(self, audio_bytes: bytes) -> str:
         """Transcreve `audio_bytes` (ex.: wav, mp3) para texto em português.

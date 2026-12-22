@@ -2407,6 +2407,14 @@ revisar editando JSON na mão é o cenário de 12 h que ela existe para evitar.
       arquivo. Decisão em `docs/ARCHITECTURE.md`; passos em `goup.md`.
       Pendente do dono: regra de firewall da 3443 no Windows e encaminhamento
       da porta no roteador (R2, R5)
+- [x] Fix (2026-12-22): áudio "travado no reconhecimento". O primeiro áudio
+      depois de o backend subir carrega o Whisper, e o faster-whisper consultava
+      o Hugging Face antes de usar o cache; com o IPv6 da máquina sem rota até
+      a CDN dele, a carga levava ~136 s (o celular desistiu em 128 s). Agora
+      `WhisperSttClient` carrega com `local_files_only=True` e só vai à rede se
+      o modelo não estiver baixado: carga em ~2,5 s; áudio pelo HTTPS com a
+      transcrição em 0,6 s (2,1 s na primeira carga). Testes sem GPU para os
+      dois caminhos (R5)
 - [ ] Avaliação sobre a nova ingestão (2026-11-07). **Banco: feito** (executor
       `eval/rag_banco/run_eval.py`, 56 de 80, 56 de 68 sem a comparação, que
       fica à parte como lacuna do MVP; resultados em `docs/EVALUATION.md`).

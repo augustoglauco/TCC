@@ -1569,7 +1569,13 @@ Na tela administrativa de produtos (`/admin/produtos`), a tabela foi aprimorada 
   contenção de VRAM entre os dois é um risco real. `# MVP: default fechado
   em small (STT_MODEL_SIZE, ~1-2GB de VRAM), sem lógica automática de troca
   de tamanho por VRAM disponível em runtime — ajuste manual para medium/CPU/
-  API externa fica para depois do MVP, se necessário`.
+  API externa fica para depois do MVP, se necessário`. O modelo carrega na
+  primeira transcrição depois de o backend subir, e a carga lê o cache local
+  primeiro (`local_files_only`), indo ao Hugging Face só se o modelo não estiver
+  baixado (2026-12-22): nesta máquina o IPv6 não alcança a CDN do Hugging Face,
+  e a checagem online que o faster-whisper fazia a cada carga levava ~136 s
+  (contra ~2,5 s pelo cache), o que deixava o primeiro áudio "travado no
+  reconhecimento".
 - Formato do áudio recebido em `POST /api/chat/messages`: `# MVP: detectado
   a partir do conteúdo (magic bytes, via ffmpeg/faster-whisper), sem campo
   explícito novo no schema (payload.audio continua só base64) — mantém o
