@@ -2391,6 +2391,12 @@ revisar editando JSON na mão é o cenário de 12 h que ela existe para evitar.
       doc-drift` (path, link, anchor, command e symbol) sem deriva nova, a
       Seção 9 e o `EVALUATION.md` com o estado da nova ingestão e os
       comportamentos corrigidos em `docs/TESTE_LOCAL.md`
+- [x] `README_TCC.md` atualizado com o estado da Fase 10 (2026-12-22): Resumo e
+      Abstract com os números principais, Modelagem conferida contra o código
+      (escalada ao externo, provedores do roteador, parâmetros do RAG, R9/R10/R13),
+      Resultados (triagem, rodada completa, roteador, RAG documentos/banco,
+      imagem, injeção, latência e pendências), Conclusões e Referências.
+      Pendente do dono: o número de matrícula no rodapé ainda é placeholder
 - [ ] Avaliação sobre a nova ingestão (2026-11-07). **Banco: feito** (executor
       `eval/rag_banco/run_eval.py`, 56 de 80, 56 de 68 sem a comparação, que
       fica à parte como lacuna do MVP; resultados em `docs/EVALUATION.md`).
