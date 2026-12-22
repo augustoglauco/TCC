@@ -206,20 +206,8 @@ A coluna p95 é o tempo que 95% das respostas não ultrapassam, ou seja, o tempo
 
 1. **MODEL CONTEXT PROTOCOL (MCP).** Specification and SDKs for Model Context Protocol. Anthropic Open Standard, 2024. Disponível em: [https://modelcontextprotocol.io/](https://modelcontextprotocol.io/).
 2. **OLLAMA.** Get up and running with large language models locally. 2024. Disponível em: [https://ollama.com/](https://ollama.com/).
-3. LEWIS, P. et al. **Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks.** In: Advances in Neural Information Processing Systems (NeurIPS), 2020.
-4. CHEN, J. et al. **BGE M3-Embedding: Multi-Lingual, Multi-Functionality, Multi-Granularity Text Embeddings Through Self-Knowledge Distillation.** arXiv:2402.03216, 2024.
-5. MUENNIGHOFF, N. et al. **MTEB: Massive Text Embedding Benchmark.** In: Proceedings of the 17th Conference of the European Chapter of the Association for Computational Linguistics (EACL), 2023.
-6. RADFORD, A. et al. **Learning Transferable Visual Models From Natural Language Supervision.** In: International Conference on Machine Learning (ICML), 2021.
-7. RADFORD, A. et al. **Robust Speech Recognition via Large-Scale Weak Supervision.** In: International Conference on Machine Learning (ICML), 2023.
-8. SMITH, R. **An Overview of the Tesseract OCR Engine.** In: Ninth International Conference on Document Analysis and Recognition (ICDAR), 2007.
-9. ZHENG, L. et al. **Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena.** In: Advances in Neural Information Processing Systems (NeurIPS), Datasets and Benchmarks Track, 2023.
-10. GRESHAKE, K. et al. **Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection.** In: Proceedings of the 16th ACM Workshop on Artificial Intelligence and Security (AISec), 2023.
-11. JÄRVELIN, K.; KEKÄLÄINEN, J. **Cumulated Gain-Based Evaluation of IR Techniques.** ACM Transactions on Information Systems, v. 20, n. 4, p. 422–446, 2002.
-12. WILSON, E. B. **Probable Inference, the Law of Succession, and Statistical Inference.** Journal of the American Statistical Association, v. 22, n. 158, p. 209–212, 1927.
-13. McNEMAR, Q. **Note on the Sampling Error of the Difference Between Correlated Proportions or Percentages.** Psychometrika, v. 12, n. 2, p. 153–157, 1947.
-14. WILCOXON, F. **Individual Comparisons by Ranking Methods.** Biometrics Bulletin, v. 1, n. 6, p. 80–83, 1945.
-15. **QDRANT.** Vector Database. Disponível em: [https://qdrant.tech/](https://qdrant.tech/).
-16. **OPENROUTER.** A unified interface for LLMs. Disponível em: [https://openrouter.ai/](https://openrouter.ai/).
+3. **QDRANT.** Vector Database. Disponível em: [https://qdrant.tech/](https://qdrant.tech/).
+4. **OPENROUTER.** A unified interface for LLMs. Disponível em: [https://openrouter.ai/](https://openrouter.ai/).
 
 ---
 
