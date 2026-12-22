@@ -2415,6 +2415,12 @@ revisar editando JSON na mão é o cenário de 12 h que ela existe para evitar.
       o modelo não estiver baixado: carga em ~2,5 s; áudio pelo HTTPS com a
       transcrição em 0,6 s (2,1 s na primeira carga). Testes sem GPU para os
       dois caminhos (R5)
+- [x] `README.md` atualizado (2026-12-22): R13 na tabela de requisitos, Fase 10
+      concluída com tabela-resumo dos resultados (mesmos números do
+      `README_TCC.md`), parâmetros de produção do RAG (`bge-m3` 768/115) no
+      lugar do embedding provisório, conjunto de latência executado, endereço
+      HTTPS 3443 para uso externo, e `README_TCC.md`, `PLANO_ANTI_AI_ATTACK.md`
+      e o manual do agente de estoque na lista de documentos
 - [ ] Avaliação sobre a nova ingestão (2026-11-07). **Banco: feito** (executor
       `eval/rag_banco/run_eval.py`, 56 de 80, 56 de 68 sem a comparação, que
       fica à parte como lacuna do MVP; resultados em `docs/EVALUATION.md`).

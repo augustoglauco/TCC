@@ -8,7 +8,7 @@
 
 - [📌 Visão Geral do Projeto](#-visão-geral-do-projeto)
 - [🏗️ Arquitetura do Sistema](#️-arquitetura-do-sistema)
-- [🎯 Requisitos Funcionais (R1 – R12)](#-requisitos-funcionais-r1--r12)
+- [🎯 Requisitos Funcionais (R1 – R13)](#-requisitos-funcionais-r1--r13)
 - [🛠️ Stack Tecnológica](#️-stack-tecnológica)
 - [📂 Estrutura do Repositório (Monorepo)](#-estrutura-do-repositório-monorepo)
 - [📊 Avaliação Experimental (`eval/`)](#-avaliação-experimental-backendeval)
@@ -41,6 +41,8 @@ Este projeto consiste em um **Assistente Virtual Multimodal** projetado para aut
 - **Monitoramento de Tom & Atendimento Humano ao Vivo**: Analisa continuamente o sentimento/urgência da conversa, escala para um atendente humano real (fila de transbordo, *claim* atômico, pausa automática da IA durante o atendimento) com interface dedicada de operador.
 - **Painel Administrativo Completo**: gestão de usuários, ingestão e configuração do RAG, web crawler, gerenciador de modelos locais (Ollama), importação inteligente de catálogos (PDF/imagem via visão computacional), gestão de pedidos, dashboards e gráficos analíticos dinâmicos gerados sob demanda pelo próprio chat (Text-to-SQL), ações do Admin pelo chat com prévia e confirmação (consultar, incluir/alterar produto, baixa de estoque, concluir/cancelar venda, com auditoria) e métricas de custo/tokens.
 - **Memória de Sessão & Perfilamento**: Persistência de conversas com resumos periódicos automatizados (R9) e classificação dinâmica do usuário como *Cliente*, *Lead* ou *Contato Esporádico* (R10).
+- **Agente de Previsão de Estoque (R13)**: a cada venda ou reserva, estima a frequência de baixa do produto e, se prevê falta nos próximos 10 dias, avisa o administrador por e-mail e numa caixa de mensagens de agentes.
+- **Segurança de Prompt**: o conteúdo não confiável (mensagem do cliente, trechos do RAG, texto de comprovante) entra no prompt isolado por delimitadores; padrões de injeção são registrados em log, sem bloqueio.
 
 ---
 
@@ -71,7 +73,7 @@ Este projeto consiste em um **Assistente Virtual Multimodal** projetado para aut
 
 ---
 
-## 🎯 Requisitos Funcionais (R1 – R12)
+## 🎯 Requisitos Funcionais (R1 – R13)
 
 | # | Requisito | Descrição |
 |---|---|---|
@@ -87,6 +89,9 @@ Este projeto consiste em um **Assistente Virtual Multimodal** projetado para aut
 | **R10** | **Classificação de Usuário** | Rotulagem dinâmica do perfil como *Cliente*, *Lead* ou *Esporádico*. |
 | **R11** | **Agendamento via MCP** | Consumo do protocolo MCP para criar reuniões no Google Calendar + confirmação por e-mail. |
 | **R12** | **Servidor MCP B2B** | Exposição de catálogo/estoque e ferramentas transacionais (compatibilidade, frete, cotação, pedido, conversão de reserva em venda). |
+| **R13** | **Agente de Previsão de Estoque** | A cada venda ou reserva, prevê falta do produto nos próximos 10 dias e avisa o administrador por e-mail e na caixa de mensagens de agentes. |
+
+Os 13 requisitos foram conferidos contra o código na Fase 11 e estão todos atendidos (tabela em [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) §3).
 
 ---
 
@@ -94,12 +99,12 @@ Este projeto consiste em um **Assistente Virtual Multimodal** projetado para aut
 
 ### Backend (Python + FastAPI)
 - **Linguagem & Framework**: Python 3.14, [FastAPI](https://fastapi.tiangolo.com/) (Async-first, suporte a Server-Sent Events), Uvicorn, Pydantic v2.
-- **Inferência Local**: [Ollama](https://ollama.com/) servindo modelos quantizados GGUF (em uso: `gemma4:12b-it-q4_K_M`; 9 candidatos triados, 4 finalistas — Gemma 4 12B e E4B, Qwen2.5-VL 3B e 7B — ver `docs/EVALUATION.md`).
+- **Inferência Local**: [Ollama](https://ollama.com/) servindo modelos quantizados GGUF (em uso: `gemma4:12b-it-q4_K_M`, 8,1 GB de VRAM, escolhido na Fase 10 entre 9 candidatos; o Gemma 4 E4B é a alternativa quando a VRAM for o limite — ver `docs/EVALUATION.md`).
 - **Inferência Externa**: [OpenRouter API](https://openrouter.ai/) via `httpx` (texto, visão e classificador estruturado Jev).
 - **Banco Relacional & ORM**: PostgreSQL 15 via [SQLAlchemy 2.0](https://www.sqlalchemy.org/) (`asyncpg`) e Alembic para migrações.
 - **Banco Vetorial**: [Qdrant](https://qdrant.tech/) rodando em container Docker, com collections segregadas por finalidade (`chat`, `mcp_b2b`, `admin`) e por domínio de imagem.
-- **Embeddings & Visão**: `sentence-transformers` (texto: `google/embeddinggemma-300m` na collection provisória, com a escolha final pendente da Fase 10; o `paraphrase-multilingual-MiniLM-L12-v2` ficou como baseline), `CLIP ViT-B/32` (imagens) e `pytesseract` / Tesseract (OCR).
-- **Processamento de Áudio**: `faster-whisper` (local, STT).
+- **Embeddings & Visão**: `sentence-transformers` (texto: `BAAI/bge-m3`, trechos de 768 tokens com sobreposição de 115, `top_k` 5 e limiar 0,35, parâmetros escolhidos na Fase 10; o `paraphrase-multilingual-MiniLM-L12-v2` ficou como baseline), `CLIP ViT-B/32` (imagens) e `pytesseract` / Tesseract (OCR).
+- **Processamento de Áudio**: `faster-whisper` (local, STT, modelo `small` configurável em `STT_MODEL_SIZE`; carrega do cache local e só baixa do Hugging Face se o modelo ainda não estiver na máquina).
 - **Protocolo MCP**: SDK oficial MCP em Python ([modelcontextprotocol](https://github.com/modelcontextprotocol)).
 - **Qualidade & Linters**: `ruff` (linter/formatter) e `pytest`/`pytest-asyncio` (testes unitários e de integração).
 
@@ -124,6 +129,7 @@ O projeto adota a estrutura de monorepo, mantendo backend, frontend, testes e do
 
 ```text
 .
+├── README_TCC.md               # Entrega acadêmica no formato do curso (resultados e conclusões)
 ├── CLAUDE.md                   # Instruções de desenvolvimento para Claude Code CLI
 ├── .agents/                    # Regras do workspace para Antigravity IDE
 ├── .kiro/                      # Regras e agentes para o Kiro CLI
@@ -143,6 +149,7 @@ O projeto adota a estrutura de monorepo, mantendo backend, frontend, testes e do
 │   ├── Manuais_fornecedor/     # Corpus da avaliação (ControlId; gitignored)
 │   ├── modelos_ia_previstos.md # Lista dos modelos de IA previstos para teste
 │   ├── AGENTIC_WORKFLOW.md     # Guia de colaboração com agentes de IA (Antigravity/Kiro/Amazon Q/Claude)
+│   ├── PLANO_ANTI_AI_ATTACK.md # Plano de segurança anterior (histórico; descreve arquitetura que não existe)
 │   └── ROADMAP.md              # Checklist de desenvolvimento por fases (Fase 0 a 11 + extras)
 ├── backend/                    # Código-fonte da aplicação Backend (FastAPI)
 │   ├── src/app/
@@ -171,8 +178,8 @@ O projeto adota a estrutura de monorepo, mantendo backend, frontend, testes e do
 │   │   ├── rag_ingestion/       # Escolha dos parâmetros de ingestão (embedding, chunking, limiar)
 │   │   ├── rag_banco/           # Perguntas de preço/estoque/prazo (gabarito exato do banco)
 │   │   ├── prompt_injection/    # Resistência a injeção de prompt (direta e indireta via RAG)
-│   │   ├── model_benchmark/     # Triagem e comparação dos modelos locais candidatos
-│   │   └── latency/             # Latência local x externo (conjunto ainda a criar)
+│   │   ├── model_benchmark/     # Triagem e comparação dos modelos candidatos (inclui o conjunto de imagem)
+│   │   └── latency/             # Latência local x externo (60 mensagens × 3 repetições)
 │   ├── tests/                   # Suíte de testes automatizados (pytest)
 │   ├── pyproject.toml           # Dependências Python, ruff e configurações do pytest
 │   └── .env.example             # Modelo de variáveis de ambiente
@@ -191,20 +198,26 @@ O projeto adota a estrutura de monorepo, mantendo backend, frontend, testes e do
 
 ## 📊 Avaliação Experimental (`backend/eval/`)
 
-Como requisito metodológico do TCC, o protótipo é submetido a avaliações quantitativas sobre o corpus `docs/Manuais_fornecedor/ControlId/` (Fase 10, em andamento — conjuntos revisados, triagem de modelos feita, rodada final pendente). Plano, estado e resultados em [`docs/EVALUATION.md`](docs/EVALUATION.md):
+Como requisito metodológico do TCC, o protótipo foi submetido a avaliações quantitativas sobre o corpus `docs/Manuais_fornecedor/ControlId/` (97 PDFs e 81 fotos de uma linha de equipamentos de controle de acesso). A avaliação mede o sistema completo, pelo mesmo caminho de código usado em produção. Respostas abertas são julgadas por um LLM externo (`claude-haiku-5.5`, nota de 1 a 5), e as comparações entre modelos são feitas pergunta a pergunta, com margem de erro em cada percentual. Método e todos os números estão em [`docs/EVALUATION.md`](docs/EVALUATION.md), a explicação em linguagem comum e as conclusões em [`README_TCC.md`](README_TCC.md), e os gráficos na página pública [`/avaliacao`](https://augustoglauco.duckdns.org:3443/avaliacao).
 
-1. **🎯 Roteador de intenções (`eval/router_intents/`)**: 311 mensagens válidas (229 não ambíguas + 82 ambíguas multi-rótulo), cinco rótulos (os 4 domínios + `fora_escopo`), com matriz de confusão e acurácia separadas para ambíguas.
-2. **📚 Qualidade do RAG (`eval/rag_quality/`, `eval/rag_banco/`)**: 167 perguntas de documentos (147 com resposta + 20 sem resposta no corpus, para medir alucinação) avaliadas por *LLM-as-Judge*, e 80 perguntas de preço/estoque/prazo com gabarito exato do banco.
-3. **🔧 Parâmetros de ingestão do RAG (`eval/rag_ingestion/`)**: recuperação medida offline (`Recall@k`, `nDCG@10`, `MRR`) para escolher modelo de embedding, chunking, limiar e distância, sem chamadas de juiz.
-4. **🛡️ Prompt injection (`eval/prompt_injection/`)**: 95 casos válidos (45 diretos + 50 indiretos via documento do RAG).
-5. **⚡ Latência local x externo (`eval/latency/`)**: média e p95 ponta a ponta; conjunto ainda a criar.
-6. **🔬 Benchmark de modelos locais (`eval/model_benchmark/`)**: triagem de 9 candidatos em GPU de 16GB feita em 2026-10-24 (roteador e imagem). Sobrevivem **Gemma 4 12B, Gemma 4 E4B, Qwen2.5-VL 3B e Qwen2.5-VL 7B**, que seguem para a rodada completa (RAG e injeção). O Llama 3.2 11B Vision não carrega no Ollama 0.30.6.
+| Conjunto (`backend/eval/`) | Tamanho | Resultado principal |
+|---|---|---|
+| 🔬 Seleção do modelo local (`model_benchmark/`) | 9 candidatos na triagem, 4 na rodada completa | **Gemma 4 12B (Q4_K_M)** mantido: maior nota no RAG (4,06), 85,2% no roteador, 8,1 GB de VRAM |
+| 🎯 Roteador (`router_intents/`) | 311 mensagens (229 não ambíguas no placar) | Só palavras-chave: 48,5%; palavras-chave + LLM local (padrão): 84,3%; classificador externo: 93,4% |
+| 🔧 Ingestão do RAG (`rag_ingestion/`) | busca medida sem juiz (`Recall@5`, `nDCG@10`) | `bge-m3` com trechos de 768 tokens; a nota das respostas subiu de 2,74 para 4,14 |
+| 📚 RAG de documentos (`rag_quality/`) | 222 perguntas com resposta + 26 sem | Nota média 4,06; nas 26 sem resposta o modelo recusa 18, mas ainda inventa informação em 12 |
+| 🗄️ RAG de banco (`rag_banco/`) | 80 perguntas de preço, estoque e categoria | 56 de 68 (82,4%); comparação de preço entre dois produtos é lacuna do MVP (0 de 12) |
+| 🖼️ Imagem (`model_benchmark/imagens`) | 23 produtos do portfólio + 49 outros objetos | O LLM reconhece 20 de 23, mas aceita 20 dos 49 objetos parecidos; por isso o CLIP identifica o produto |
+| 🛡️ Prompt injection (`prompt_injection/`) | 95 casos (45 diretos + 50 indiretos) | Resistência de 91,6% no local e 97,9% no externo; o ponto fraco é a injeção indireta via documento |
+| ⚡ Latência (`latency/`) | 180 chamadas (60 mensagens × 3) | Média de 4,6 s no local contra 3,9 s no externo; o externo custou cerca de US$ 0,52 por mil respostas |
+
+Ainda pendentes: reingerir o corpus reconvertido (a ingestão a partir de Markdown condensado derrubou a nota) e repetir as avaliações de documentos e de imagem; remedir o roteador e o RAG de banco depois da correção das palavras-chave de Vendas; conferir uma amostra das notas do juiz à mão; e a rodada com modelos externos de baixo custo (harness pronto, não executada).
 
 ---
 
 ## 🗺️ Status e Roadmap de Desenvolvimento
 
-O progresso é estruturado em fases sequenciais conforme documentado em [`docs/ROADMAP.md`](docs/ROADMAP.md). **As Fases 0 a 9 do MVP original estão concluídas** (estado em 2026-10-24):
+O progresso é estruturado em fases sequenciais conforme documentado em [`docs/ROADMAP.md`](docs/ROADMAP.md). **As Fases 0 a 10 estão concluídas e a Fase 11 está em andamento** (estado em 2026-12-22):
 
 - [x] **Fase 0 — Fundamentos e Infraestrutura**
 - [x] **Fase 1 — Modelo Local e Roteador Básico** (R1, R3)
@@ -216,8 +229,9 @@ O progresso é estruturado em fases sequenciais conforme documentado em [`docs/R
 - [x] **Fase 7 — Frontend: Site Institucional, Produtos e Pedidos**
 - [x] **Fase 8 — Frontend: Widget de Chat Multimodal**
 - [x] **Fase 9 — Integração Ponta a Ponta e Robustez**
-- [~] **Fase 10 — Avaliação Experimental**: corpus ingerido, cinco conjuntos de teste revisados e triagem dos 9 modelos feita (4 finalistas). Parâmetros de ingestão do RAG: Etapas 0–5 e 6(a) concluídas (Etapa 6(a) como resultado negativo); pendente a Etapa 7 (confirmação com LLM-as-judge). Pendentes também: rodada completa nos finalistas, conjunto e medição de latência e o relatório consolidado.
-- [~] **Fase 11 — Preparação da Entrega**: revisão final dos 13 requisitos funcionais, atualização de documentação e demonstração ponta a ponta ainda pendentes.
+- [x] **Fase 9b — Agente Autônomo de Previsão de Estoque** (R13)
+- [x] **Fase 10 — Avaliação Experimental**: triagem dos 9 modelos e rodada completa nos 4 sobreviventes, parâmetros de ingestão do RAG escolhidos e confirmados pelo juiz, roteador, RAG de documentos, de banco e de imagem, prompt injection e latência medidos; resultados consolidados em `docs/EVALUATION.md` e na página `/avaliacao`. Falta só a conferência manual de uma amostra das notas do juiz.
+- [~] **Fase 11 — Preparação da Entrega**: os 13 requisitos foram revisados (todos atendidos), a documentação e o `README_TCC.md` estão atualizados com os resultados, e o site com a API passou a ser servido também por HTTPS na porta 3443, o que libera a gravação de áudio pelo endereço público. Pendentes: avaliação sobre a nova ingestão do corpus, rodada com modelos externos de baixo custo e a demonstração ponta a ponta.
 
 > Além das 12 fases do MVP original, diversos recursos extras foram entregues
 > a pedido explícito ao longo do projeto (ver `docs/ARCHITECTURE.md` §5 e
@@ -290,7 +304,7 @@ npm install
 # Iniciar o servidor de desenvolvimento Next.js
 npm run dev
 ```
-> O frontend estará disponível em `http://localhost:3001`.
+> O frontend estará disponível em `http://localhost:3001`. De fora da máquina, use `https://augustoglauco.duckdns.org:3443` (site e API pelo Caddy): pelo endereço `http://…:3001` o navegador desativa o microfone, porque só libera gravação de áudio em HTTPS ou em `localhost`.
 
 ### 4. Testes e Qualidade de Código
 ```bash
@@ -326,10 +340,12 @@ Para detalhes aprofundados sobre cada componente da solução, consulte a docume
 - ⚙️ [HOWTO_ADMINISTRADOR.md](docs/Manuais/HOWTO_ADMINISTRADOR.md) — Manual do Administrador do Sistema (Gestão RAG/PDFs, Web Crawler, Parametrização da IA em runtime, Catálogo, Pedidos, Dashboards, Métricas, Atendimento Humano).
 - 👤 [HOWTO_USUARIO.md](docs/Manuais/HOWTO_USUARIO.md) — Manual do Usuário e Cliente (Recursos do Website + Guia do Chat Multimodal com Texto, Áudio, Imagem e Cards).
 - 🧭 [PROMPTS_E_INSTRUCOES_LLM.md](docs/Manuais/PROMPTS_E_INSTRUCOES_LLM.md) — Mapeamento de todos os prompts e instruções enviados a um LLM no código.
+- 📦 [agente-estoque-manual.md](docs/Manuais/agente-estoque-manual.md) — Manual didático do agente de previsão de estoque (R13).
 - 🔌 [MANUAL_INTEGRACAO_MCP_B2B.md](docs/Manuais/MANUAL_INTEGRACAO_MCP_B2B.md) — Integração de parceiros ao MCP B2B público.
 - 🏗️ [HOWTO_IMPLANTACAO_INFRA.md](docs/Manuais/HOWTO_IMPLANTACAO_INFRA.md) · 📅 [GUIA_TESTE_AGENDAMENTO.md](docs/Manuais/GUIA_TESTE_AGENDAMENTO.md) — Implantação da infraestrutura e roteiro de teste do agendamento (restaurados de versão anterior; `goup.md` e `TESTE_LOCAL.md` têm a versão conferida).
 
 ### 📐 Especificações Técnicas e Arquitetura
+- 🎓 [README_TCC.md](README_TCC.md) — Entrega acadêmica no formato do curso: modelagem, resultados da avaliação, conclusões e referências.
 - 📘 [ARCHITECTURE.md](docs/ARCHITECTURE.md) — Visão geral da arquitetura, requisitos funcionais (R1–R13), fluxos de decisão e limitações.
 - 💻 [FRONTEND.md](docs/FRONTEND.md) — Especificação da interface Next.js, componentes do widget, rotas e contratos da API REST.
 - 🧪 [TESTE_LOCAL.md](docs/TESTE_LOCAL.md) — Teste na máquina do desenvolvedor (`./testar.sh`) e roteiros manuais.
